@@ -37,6 +37,15 @@ import {
     arrayProcesory,
     arrayZasilacze
 } from "@/utils/arrays";
+import {
+    listaDyskiHDD,
+    listaDyskiSSD,
+    listaKartaGraficzna, listaObudowa,
+    listaPamiecRam,
+    listaPlytaGlowna,
+    listaProcesor,
+    listaZasilacze
+} from "@/components/SpecLists";
 
 
 const Obliczenia = () => {
@@ -576,146 +585,6 @@ const Obliczenia = () => {
 
     let idPlytaGlowna = 0;
 
-
-    let listaProcesor = () => {
-        const procesor = tablicaTOPProcesor.find(p => p.Cena <= DaneCenaProcesor);
-        if (!procesor) return null;
-
-        const details = [
-            `Manufacturer: ${procesor.Producent} ${procesor.Nazwa}`,
-            `Socket: ${procesor.Socket}`,
-            `Number of cores: ${procesor.IloscRdzeni}`,
-            `Minimum clock speed: ${procesor.TaktowanieMin}`,
-            `Maximum clock speed: ${procesor.TaktowanieMax}`,
-            `Integrated graphics card: ${procesor.Integra === 1 ? "Yes" : "No"}`,
-            `Unlocked multiplier: ${procesor.OdblokowanyMnoznik === 1 ? "Yes" : "No"}`,
-            `Power consumption: ${procesor.PobórMocy}W`,
-            `Price: ${procesor.Cena}PLN`
-        ];
-
-        return <SpecCard title="Processor" details={details}/>;
-    };
-
-    let listaKartaGraficzna = () => {
-        const karta = tablicaTOPKartaGraficzna.find(k => k.Cena <= DaneCenaKartaGraficzna);
-        if (!karta) return null;
-
-        const details = [
-            `Manufacturer: ${karta.Producent} ${karta.UkladGraficzny}`,
-            `Number of CUDA cores: ${karta.RdzenieCUDA}`,
-            `RayTracing support: ${karta.RayTracing == 1 ? "Yes" : "No"}`,
-            `VRAM size: ${karta.Pamiec}GB`,
-            `Memory type: ${karta.RodzajPamieci}`,
-            `Clock speed: ${karta.Taktowanie}MHz`,
-            `Power supply requirement: ${karta.MocZasilacza}W`,
-            `Warranty period: ${karta.Gwarancja} months`,
-            `Price: ${karta.Cena}PLN`
-        ];
-
-        return <SpecCard title="Graphics Card" details={details}/>;
-    };
-
-    let listaPlytaGlowna = () => {
-        const plyta = tablicaTOPPlytaGlowna.find(plyta =>
-            plyta.Gniazdo === tablicaTOPProcesor[idProcesor].Socket && plyta.Cena <= DaneCenaPlytaGlowna
-        );
-        if (!plyta) return null;
-
-        idPlytaGlowna = tablicaTOPPlytaGlowna.indexOf(plyta);
-
-        const details = [
-            `Manufacturer: ${plyta.Producent} ${plyta.Model}`,
-            `Socket type: ${plyta.Gniazdo}`,
-            `Memory type: ${plyta.TypPamieci}`,
-            `Number of RAM slots: ${plyta.LiczbaWejscRam}`,
-            `Number of SATA ports: ${plyta.ZlaczaSATA}`,
-            `Form factor: ${plyta.Format}`,
-            `Price: ${plyta.Cena}PLN`
-        ];
-
-        return <SpecCard title="Motherboard" details={details}/>;
-    };
-
-    let listaPamiecRam = () => {
-        const pamiec = tablicaTOPPamiecRam.find(pamiec =>
-            tablicaTOPPlytaGlowna[idPlytaGlowna].LiczbaWejscRam >= pamiec.LiczbaKosci && pamiec.Cena <= DaneCenaPamiecRam
-        );
-        if (!pamiec) return null;
-
-        const details = [
-            `Manufacturer: ${pamiec.Producent} ${pamiec.Model}`,
-            `Clock speed: ${pamiec.Taktowanie}MHz`,
-            `Latency: CL${pamiec.Opoznienie}`,
-            `Number of RAM sticks: ${pamiec.LiczbaKosci}x${pamiec.IloscPamieci / pamiec.LiczbaKosci}GB`,
-            `Price: ${pamiec.Cena}PLN`
-        ];
-
-        return <SpecCard title="RAM" details={details}/>;
-    };
-
-    let listaZasilacze = () => {
-        const zasilacz = tablicaTOPZasilacz.find(zasilacz =>
-            zasilacz.Moc >= tablicaTOPKartaGraficzna[idKartaGraficzna].MocZasilacza && zasilacz.Cena <= DaneCenaZasilacz
-        );
-        if (!zasilacz) return null;
-
-        const details = [
-            `Manufacturer: ${zasilacz.Producent} ${zasilacz.Nazwa}`,
-            `Certification: ${zasilacz.Certyfikat}`,
-            `Power: ${zasilacz.Moc}W`,
-            `Standard: ${zasilacz.Standard}`,
-            `Price: ${zasilacz.Cena}PLN`
-        ];
-
-        return <SpecCard title="Power Supply" details={details}/>;
-    };
-
-    let listaDyskiSSD = () => {
-        const dysk = tablicaTOPDyskSSD.find(dysk => dysk.Cena <= DaneCenaDyskSSD);
-        if (!dysk) return null;
-
-        const details = [
-            `Manufacturer: ${dysk.Producent} ${dysk.Nazwa}`,
-            `Type: ${dysk.Typ}`,
-            `Capacity: ${dysk.Pojemnosc}GB`,
-            `Price: ${dysk.Cena}PLN`
-        ];
-
-        return <SpecCard title="SSD" details={details}/>;
-    };
-
-    let listaDyskiHDD = () => {
-        const dysk = tablicaTOPDyskHDD.find(dysk => dysk.Cena <= DaneCenaDyskHDD);
-        if (!dysk) return null;
-
-        const details = [
-            `Manufacturer: ${dysk.Producent} ${dysk.Nazwa}`,
-            `Type: ${dysk.Typ}`,
-            `Capacity: ${dysk.Pojemnosc}TB`,
-            `Price: ${dysk.Cena}PLN`
-        ];
-
-        return <SpecCard title="HDD" details={details}/>;
-    };
-
-    let listaObudowa = () => {
-        const obudowa = tablicaTOPObudowa.find(obudowa =>
-            obudowa.Wielkosc >= tablicaTOPPlytaGlowna[idPlytaGlowna].Wielkosc && obudowa.Cena <= DaneCenaObudowa
-        );
-        if (!obudowa) return null;
-
-        const details = [
-            `Manufacturer: ${obudowa.Producent} ${obudowa.Nazwa}`,
-            `Standard: ${obudowa.Standard}`,
-            `Number of fans: ${obudowa.Wentylatory}`,
-            `Case lighting: ${obudowa.Podswietlenie ? "Yes" : "No"}`,
-            `Maximum number of fans: ${obudowa.MAXWentylatory}`,
-            `Glass side panel: ${obudowa.Szklo === 1 ? "Yes" : "No"}`,
-            `Price: ${obudowa.Cena} PLN`
-        ];
-
-        return <SpecCard title="Case" details={details}/>;
-    };
 
     let licznikWynikow = function () {
         const liczbaWynikow = document.querySelectorAll('.KartaWynik').length;
@@ -1315,14 +1184,14 @@ const Obliczenia = () => {
                         )}
                         <div className="p-4">
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                                {listaProcesor()}
-                                {listaKartaGraficzna()}
-                                {listaPlytaGlowna()}
-                                {listaPamiecRam()}
-                                {listaZasilacze()}
-                                {listaDyskiSSD()}
-                                {listaDyskiHDD()}
-                                {listaObudowa()}
+                                {listaProcesor(tablicaTOPProcesor, DaneCenaProcesor)}
+                                {listaKartaGraficzna(tablicaTOPKartaGraficzna, DaneCenaKartaGraficzna)}
+                                {listaPlytaGlowna(tablicaTOPPlytaGlowna, tablicaTOPProcesor, idProcesor, DaneCenaPlytaGlowna)}
+                                {listaPamiecRam(tablicaTOPPamiecRam, tablicaTOPPlytaGlowna, idPlytaGlowna, DaneCenaPamiecRam)}
+                                {listaZasilacze(tablicaTOPZasilacz, tablicaTOPKartaGraficzna, idKartaGraficzna, DaneCenaZasilacz)}
+                                {listaDyskiSSD(tablicaTOPDyskSSD, DaneCenaDyskSSD)}
+                                {listaDyskiHDD(tablicaTOPDyskHDD, DaneCenaDyskHDD)}
+                                {listaObudowa(tablicaTOPObudowa, tablicaTOPPlytaGlowna, idPlytaGlowna, DaneCenaObudowa)}
                             </div>
                         </div>
                         <div className="text-center mt-4">
