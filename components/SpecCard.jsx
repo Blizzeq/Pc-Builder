@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle, CardContent } from './components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent } from './ui/card';
 
 const SpecCard = ({ title, details }) => (
     <div className="w-full h-auto mt-4 KartaWynik">
