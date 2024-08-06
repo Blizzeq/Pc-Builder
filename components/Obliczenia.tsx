@@ -17,7 +17,6 @@ import {Label} from "@/components/ui/label";
 import {Slider} from "@/components/ui/slider";
 import {ScrollArea, ScrollBar} from "@/components/ui/scroll-area";
 import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious} from "@/components/ui/carousel";
-import SpecCard from "./SpecCard";
 import { motion } from 'framer-motion';
 import Image from "next/image";
 import Start from '../public/Configuration.webp';
