@@ -1,0 +1,122 @@
+export const cases = [
+  {
+    "idobudowy": 1,
+    "Producent": "iBOX",
+    "Nazwa": "Passion V5",
+    "Standard": "m-ATX",
+    "Cena": 179,
+    "Wentylatory": 3,
+    "Podswietlenie": 1,
+    "MAXWentylatory": 5,
+    "Szklo": 1,
+    "Wielkosc": 3
+  },
+  {
+    "idobudowy": 2,
+    "Producent": "SilentiumPC",
+    "Nazwa": "Signum SG1 TG",
+    "Standard": "ATX",
+    "Cena": 259,
+    "Wentylatory": 2,
+    "Podswietlenie": 0,
+    "MAXWentylatory": 8,
+    "Szklo": 1,
+    "Wielkosc": 5
+  },
+  {
+    "idobudowy": 3,
+    "Producent": "Phanteks",
+    "Nazwa": "Enthoo Pro",
+    "Standard": "ATX",
+    "Cena": 629,
+    "Wentylatory": 2,
+    "Podswietlenie": 0,
+    "MAXWentylatory": 8,
+    "Szklo": 0,
+    "Wielkosc": 5
+  },
+  {
+    "idobudowy": 4,
+    "Producent": "Silver Monkey",
+    "Nazwa": "X Cage",
+    "Standard": "ATX",
+    "Cena": 399,
+    "Wentylatory": 4,
+    "Podswietlenie": 1,
+    "MAXWentylatory": 6,
+    "Szklo": 1,
+    "Wielkosc": 5
+  },
+  {
+    "idobudowy": 5,
+    "Producent": "be quiet!",
+    "Nazwa": "Pure Base 500DX",
+    "Standard": "ATX",
+    "Cena": 499,
+    "Wentylatory": 3,
+    "Podswietlenie": 1,
+    "MAXWentylatory": 6,
+    "Szklo": 1,
+    "Wielkosc": 5
+  },
+  {
+    "idobudowy": 6,
+    "Producent": "Corsair",
+    "Nazwa": "Crystal Series 570X",
+    "Standard": "ATX",
+    "Cena": 649,
+    "Wentylatory": 3,
+    "Podswietlenie": 1,
+    "MAXWentylatory": 6,
+    "Szklo": 1,
+    "Wielkosc": 5
+  },
+  {
+    "idobudowy": 7,
+    "Producent": "MSI",
+    "Nazwa": "MAG Vampiric 100R",
+    "Standard": "ATX",
+    "Cena": 369,
+    "Wentylatory": 2,
+    "Podswietlenie": 1,
+    "MAXWentylatory": 6,
+    "Szklo": 1,
+    "Wielkosc": 5
+  },
+  {
+    "idobudowy": 8,
+    "Producent": "KRUX",
+    "Nazwa": "SPIKE",
+    "Standard": "ATX",
+    "Cena": 189,
+    "Wentylatory": 1,
+    "Podswietlenie": 1,
+    "MAXWentylatory": 8,
+    "Szklo": 1,
+    "Wielkosc": 5
+  },
+  {
+    "idobudowy": 9,
+    "Producent": "Genesis",
+    "Nazwa": "Irid 505",
+    "Standard": "ATX",
+    "Cena": 219,
+    "Wentylatory": 2,
+    "Podswietlenie": 0,
+    "MAXWentylatory": 6,
+    "Szklo": 1,
+    "Wielkosc": 5
+  },
+  {
+    "idobudowy": 10,
+    "Producent": "Genesis",
+    "Nazwa": "Titan 660 Plus",
+    "Standard": "ATX",
+    "Cena": 199,
+    "Wentylatory": 4,
+    "Podswietlenie": 0,
+    "MAXWentylatory": 6,
+    "Szklo": 1,
+    "Wielkosc": 5
+  }
+]
