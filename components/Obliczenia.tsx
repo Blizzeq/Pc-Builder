@@ -18,7 +18,6 @@ import {Slider} from "@/components/ui/slider";
 import {ScrollArea, ScrollBar} from "@/components/ui/scroll-area";
 import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious} from "@/components/ui/carousel";
 import SpecCard from "./SpecCard";
-import {cn} from '@/lib/utils';
 import { motion } from 'framer-motion';
 import Image from "next/image";
 import Start from '../public/Configuration.webp';
@@ -27,31 +26,22 @@ import Easy from '../public/EasyToUse.webp';
 import Advanced from '../public/AdvancedCustomization.webp';
 import Performance from '../public/Performance.webp';
 import Prices from '../public/Prices.webp';
-import Components from '../public/Components.webp';
 import {findMax, findMin} from "@/utils/findMinMax";
+import {fadeIn, slideIn} from "@/lib/animations";
+import {
+    arrayDyskiHDD,
+    arrayDyskiSSD,
+    arrayKartyGraficzne, arrayObudowy,
+    arrayPamieciRam,
+    arrayPlytyGlowne,
+    arrayProcesory,
+    arrayZasilacze
+} from "@/utils/arrays";
 
 
 const Obliczenia = () => {
 
-    const fadeIn = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1 }
-    };
 
-    const slideIn = {
-        hidden: { x: -100, opacity: 0 },
-        visible: { x: 0, opacity: 1
-        }
-    };
-
-    const arrayProcesory: Processor[] = [];
-    const arrayZasilacze: PowerSupply[] = [];
-    const arrayPlytyGlowne: Motherboard[] = [];
-    const arrayPamieciRam: RAM[] = [];
-    const arrayObudowy: Case[] = [];
-    const arrayKartyGraficzne: GraphicsCard[] = [];
-    const arrayDyskiSSD: SSD[] = [];
-    const arrayDyskiHDD: HDD[] = [];
 
     const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -149,10 +139,6 @@ const Obliczenia = () => {
     const [ileWynikow, setIleWynikow] = useState(0);
     const [czyWyszukano, setCzyWyszukano] = useState(false);
 
-
-    const Wyszukaj = function () {
-        setCzyWyszukano(true);
-    }
 
 
     //PROCESOR
