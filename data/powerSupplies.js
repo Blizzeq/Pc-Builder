@@ -88,5 +88,215 @@ export const powerSupplies = [
     "Standard": "ATX",
     "Sprawnosc": 5,
     "Cena": 549
+  },
+  {
+    "idzasilacze": 10,
+    "Producent": "Cooler Master",
+    "Nazwa": "V750 Gold V2",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 750,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 149
+  },
+  {
+    "idzasilacze": 11,
+    "Producent": "EVGA",
+    "Nazwa": "SuperNOVA 850 G7",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 850,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 189
+  },
+  {
+    "idzasilacze": 12,
+    "Producent": "MSI",
+    "Nazwa": "MEG Ai1000P PCIe 5",
+    "Certyfikat": "80 Plus Platinum",
+    "Moc": 1000,
+    "Standard": "ATX",
+    "Sprawnosc": 7,
+    "Cena": 299
+  },
+  {
+    "idzasilacze": 13,
+    "Producent": "Corsair",
+    "Nazwa": "RM750x",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 750,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 139
+  },
+  {
+    "idzasilacze": 14,
+    "Producent": "Seasonic",
+    "Nazwa": "PRIME TX-1000",
+    "Certyfikat": "80 Plus Titanium",
+    "Moc": 1000,
+    "Standard": "ATX",
+    "Sprawnosc": 7,
+    "Cena": 329
+  },
+  {
+    "idzasilacze": 15,
+    "Producent": "be quiet!",
+    "Nazwa": "Dark Power 13",
+    "Certyfikat": "80 Plus Platinum",
+    "Moc": 1000,
+    "Standard": "ATX",
+    "Sprawnosc": 7,
+    "Cena": 259
+  },
+  {
+    "idzasilacze": 16,
+    "Producent": "Thermaltake",
+    "Nazwa": "Smart BM2",
+    "Certyfikat": "80 Plus Bronze",
+    "Moc": 750,
+    "Standard": "ATX",
+    "Sprawnosc": 1,
+    "Cena": 99
+  },
+  {
+    "idzasilacze": 17,
+    "Producent": "Corsair",
+    "Nazwa": "HX1200",
+    "Certyfikat": "80 Plus Platinum",
+    "Moc": 1200,
+    "Standard": "ATX",
+    "Sprawnosc": 7,
+    "Cena": 299
+  },
+  {
+    "idzasilacze": 18,
+    "Producent": "Gigabyte",
+    "Nazwa": "Aorus P850W",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 850,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 179
+  },
+  {
+    "idzasilacze": 19,
+    "Producent": "SilverStone",
+    "Nazwa": "SX1000",
+    "Certyfikat": "80 Plus Platinum",
+    "Moc": 1000,
+    "Standard": "SFX",
+    "Sprawnosc": 7,
+    "Cena": 349
+  },
+  {
+    "idzasilacze": 20,
+    "Producent": "Cooler Master",
+    "Nazwa": "MWE Gold 650",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 650,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 89
+  },
+  {
+    "idzasilacze": 21,
+    "Producent": "Corsair",
+    "Nazwa": "AX1600i",
+    "Certyfikat": "80 Plus Titanium",
+    "Moc": 1600,
+    "Standard": "ATX",
+    "Sprawnosc": 7,
+    "Cena": 459
+  },
+  {
+    "idzasilacze": 22,
+    "Producent": "FSP",
+    "Nazwa": "Hydro G Pro",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 850,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 149
+  },
+  {
+    "idzasilacze": 23,
+    "Producent": "Seasonic",
+    "Nazwa": "Focus PX-850",
+    "Certyfikat": "80 Plus Platinum",
+    "Moc": 850,
+    "Standard": "ATX",
+    "Sprawnosc": 7,
+    "Cena": 199
+  },
+  {
+    "idzasilacze": 24,
+    "Producent": "EVGA",
+    "Nazwa": "SuperNOVA 1600 T2",
+    "Certyfikat": "80 Plus Titanium",
+    "Moc": 1600,
+    "Standard": "ATX",
+    "Sprawnosc": 7,
+    "Cena": 399
+  },
+  {
+    "idzasilacze": 25,
+    "Producent": "Thermaltake",
+    "Nazwa": "Toughpower GF1 850W",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 850,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 159
+  },
+  {
+    "idzasilacze": 26,
+    "Producent": "Corsair",
+    "Nazwa": "RM850",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 850,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 129
+  },
+  {
+    "idzasilacze": 27,
+    "Producent": "SilverStone",
+    "Nazwa": "Strider Gold S",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 1500,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 379
+  },
+  {
+    "idzasilacze": 28,
+    "Producent": "ASUS",
+    "Nazwa": "ROG Thor 850W",
+    "Certyfikat": "80 Plus Platinum",
+    "Moc": 850,
+    "Standard": "ATX",
+    "Sprawnosc": 7,
+    "Cena": 249
+  },
+  {
+    "idzasilacze": 29,
+    "Producent": "EVGA",
+    "Nazwa": "SuperNOVA G5",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 750,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 139
+  },
+  {
+    "idzasilacze": 30,
+    "Producent": "MSI",
+    "Nazwa": "MPG A850GF",
+    "Certyfikat": "80 Plus Gold",
+    "Moc": 850,
+    "Standard": "ATX",
+    "Sprawnosc": 5,
+    "Cena": 179
   }
 ]
