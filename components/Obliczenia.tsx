@@ -43,8 +43,6 @@ import {
     listaProcesor,
     listaZasilacze
 } from "@/components/SpecLists";
-import { debounce } from "next/dist/server/utils";
-
 
 const Obliczenia = () => {
 
@@ -616,19 +614,6 @@ const Obliczenia = () => {
         }
     };
 
-    const handleKeyDown2 = (event: KeyboardEvent) => {
-        if (event.key === 'Enter') {
-            buttonRef.current?.click();
-        }
-    };
-
-    useEffect(() => {
-        window.addEventListener('keydown', handleKeyDown2);
-        return () => {
-            window.removeEventListener('keydown', handleKeyDown2);
-        };
-    }, []);
-
     useEffect(() => {
         window.addEventListener('keydown', handleKeyDown);
         return () => {
@@ -648,10 +633,8 @@ const Obliczenia = () => {
         metodaSAWObudowa();
         licznikWynikow();
         setCzyWyszukano(true);
-        console.log(ileWynikow);
     };
 
-    // Funkcja do ustawienia losowych wartości sliderów
     const handleRandom = () => {
         setDaneIloscRdzeniProcesor(Math.floor(Math.random() * 101));
         setDaneIntegraProcesor(Math.floor(Math.random() * 101));
@@ -856,8 +839,8 @@ const Obliczenia = () => {
                         </Button>
                         <Button
                             onClick={handleRandom}
-                            variant="tan"
-                            className="px-6 py-3 text-white rounded-md shadow-lg hover:bg-tan-600 transition duration-300 transform hover:-translate-y-1"
+                            variant="default"
+                            className="px-6 py-3 text-white rounded-md shadow-lg bg-yellow-500 transition duration-300 transform hover:-translate-y-1"
                         >
                             RANDOM
                         </Button>
@@ -913,10 +896,16 @@ const Obliczenia = () => {
                                             onValueChange={(e) => setDaneCenaProcesor(e[0])} className={'my-2'} />
                                     <p>{DaneCenaProcesor} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick2('tab1')} disabled={licznikWalidacja1 !== 0}
-                                        className={`mt-4 ${licznikWalidacja1 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
-                                    {licznikWalidacja1 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
-                                </Button>
+                                <div className="flex mt-4">
+                                    <Button onClick={() => handleVerticalClick2('tab1')} disabled={licznikWalidacja1 !== 0}
+                                            className={`mt-4 ${licznikWalidacja1 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                        {licznikWalidacja1 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
+                                    </Button>
+                                    <Button onClick={handleRandom}
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                        RANDOM
+                                    </Button>
+                                </div>
                             </div>
                         </TabsContent>
                         <TabsContent value="tab1" className="mt-4">
@@ -957,10 +946,16 @@ const Obliczenia = () => {
                                             onValueChange={(e) => setDaneCenaKartaGraficzna(e[0])} className={'my-2'} />
                                     <p>{DaneCenaKartaGraficzna} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick3('tab2')} disabled={licznikWalidacja2 !== 0}
-                                        className={`mt-4 ${licznikWalidacja2 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
-                                    {licznikWalidacja2 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
-                                </Button>
+                                <div className="flex mt-4">
+                                    <Button onClick={() => handleVerticalClick3('tab2')} disabled={licznikWalidacja2 !== 0}
+                                            className={`mt-4 ${licznikWalidacja2 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                        {licznikWalidacja2 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
+                                    </Button>
+                                    <Button onClick={handleRandom}
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                        RANDOM
+                                    </Button>
+                                </div>
                             </div>
                         </TabsContent>
                         <TabsContent value="tab2" className="mt-4">
@@ -987,10 +982,16 @@ const Obliczenia = () => {
                                             onValueChange={(e) => setDaneCenaPlytaGlowna(e[0])} className={'my-2'} />
                                     <p>{DaneCenaPlytaGlowna} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick4('tab3')} disabled={licznikWalidacja3 !== 0}
-                                        className={`mt-4 ${licznikWalidacja3 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
-                                    {licznikWalidacja3 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
-                                </Button>
+                                <div className="flex mt-4">
+                                    <Button onClick={() => handleVerticalClick4('tab3')} disabled={licznikWalidacja3 !== 0}
+                                            className={`mt-4 ${licznikWalidacja3 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                        {licznikWalidacja3 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
+                                    </Button>
+                                    <Button onClick={handleRandom}
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                        RANDOM
+                                    </Button>
+                                </div>
                             </div>
                         </TabsContent>
                         <TabsContent value="tab3" className="mt-4">
@@ -1021,10 +1022,16 @@ const Obliczenia = () => {
                                             onValueChange={(e) => setDaneCenaPamiecRam(e[0])} className={'my-2'} />
                                     <p>{DaneCenaPamiecRam} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick5('tab4')} disabled={licznikWalidacja4 !== 0}
-                                        className={`mt-4 ${licznikWalidacja4 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
-                                    {licznikWalidacja4 !== 0 ? 'DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
-                                </Button>
+                                <div className="flex mt-4">
+                                    <Button onClick={() => handleVerticalClick5('tab4')} disabled={licznikWalidacja4 !== 0}
+                                            className={`mt-4 ${licznikWalidacja4 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                        {licznikWalidacja4 !== 0 ? 'DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
+                                    </Button>
+                                    <Button onClick={handleRandom}
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                        RANDOM
+                                    </Button>
+                                </div>
                             </div>
                         </TabsContent>
                         <TabsContent value="tab4" className="mt-4">
@@ -1049,10 +1056,16 @@ const Obliczenia = () => {
                                             onValueChange={(e) => setDaneCenaZasilacz(e[0])} className={'my-2'} />
                                     <p>{DaneCenaZasilacz} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick6('tab5')} disabled={licznikWalidacja5 !== 0}
-                                        className={`mt-4 ${licznikWalidacja5 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
-                                    {licznikWalidacja5 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
-                                </Button>
+                                <div className="flex mt-4">
+                                    <Button onClick={() => handleVerticalClick6('tab5')} disabled={licznikWalidacja5 !== 0}
+                                            className={`mt-4 ${licznikWalidacja5 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                        {licznikWalidacja5 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
+                                    </Button>
+                                    <Button onClick={handleRandom}
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                        RANDOM
+                                    </Button>
+                                </div>
                             </div>
                         </TabsContent>
                         <TabsContent value="tab5" className="mt-4">
@@ -1077,10 +1090,16 @@ const Obliczenia = () => {
                                             className={'my-2'} />
                                     <p>{DaneCenaDyskSSD} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick7('tab6')} disabled={licznikWalidacja6 !== 0}
-                                        className={`mt-4 ${licznikWalidacja6 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
-                                    {licznikWalidacja6 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
-                                </Button>
+                                <div className="flex mt-4">
+                                    <Button onClick={() => handleVerticalClick7('tab6')} disabled={licznikWalidacja6 !== 0}
+                                            className={`mt-4 ${licznikWalidacja6 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                        {licznikWalidacja6 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
+                                    </Button>
+                                    <Button onClick={handleRandom}
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                        RANDOM
+                                    </Button>
+                                </div>
                             </div>
                         </TabsContent>
                         <TabsContent value="tab6" className="mt-4">
@@ -1105,10 +1124,16 @@ const Obliczenia = () => {
                                             className={'my-2'} />
                                     <p>{DaneCenaDyskHDD} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick8('tab7')} disabled={licznikWalidacja7 !== 0}
-                                        className={`mt-4 ${licznikWalidacja7 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
-                                    {licznikWalidacja7 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
-                                </Button>
+                                <div className="flex mt-4">
+                                    <Button onClick={() => handleVerticalClick8('tab7')} disabled={licznikWalidacja7 !== 0}
+                                            className={`mt-4 ${licznikWalidacja7 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                        {licznikWalidacja7 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
+                                    </Button>
+                                    <Button onClick={handleRandom}
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                        RANDOM
+                                    </Button>
+                                </div>
                             </div>
                         </TabsContent>
                         <TabsContent value="tab7" className="mt-4">
@@ -1153,10 +1178,16 @@ const Obliczenia = () => {
                                             className={'my-2'} />
                                     <p>{DaneCenaObudowa} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick9('tab8')} disabled={licznikWalidacja8 !== 0}
-                                        className={`mt-4 ${licznikWalidacja8 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
-                                    {licznikWalidacja8 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
-                                </Button>
+                                <div className="flex mt-4">
+                                    <Button onClick={() => handleVerticalClick9('tab8')} disabled={licznikWalidacja8 !== 0}
+                                            className={`mt-4 ${licznikWalidacja8 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                        {licznikWalidacja8 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
+                                    </Button>
+                                    <Button onClick={handleRandom}
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                        RANDOM
+                                    </Button>
+                                </div>
                             </div>
                         </TabsContent>
                     </Tabs>
@@ -1327,3 +1358,4 @@ const Obliczenia = () => {
 
 
 export default Obliczenia;
+
