@@ -45,6 +45,7 @@ import {
     listaProcesor,
     listaZasilacze
 } from "@/components/SpecLists";
+import {debounce} from "next/dist/server/utils";
 
 
 const Obliczenia = () => {
@@ -656,6 +657,7 @@ const Obliczenia = () => {
         console.log(ileWynikow);
     };
 
+
     return (
         <div className="container mx-auto p-4 space-y-8">
             <div className="space-y-8 p-4 sm:p-6 md:p-8 lg:p-12">
@@ -867,7 +869,7 @@ const Obliczenia = () => {
                                             onValueChange={(e) => setDaneCenaProcesor(e[0])}/>
                                     <p>{DaneCenaProcesor} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick2('tab2')} disabled={licznikWalidacja1 !== 0}
+                                <Button onClick={() => handleVerticalClick2('tab1')} disabled={licznikWalidacja1 !== 0}
                                         className={`mt-4 ${licznikWalidacja1 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
                                     {licznikWalidacja1 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                 </Button>
@@ -907,7 +909,7 @@ const Obliczenia = () => {
                                             onValueChange={(e) => setDaneCenaKartaGraficzna(e[0])}/>
                                     <p>{DaneCenaKartaGraficzna} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick3('tab3')} disabled={licznikWalidacja2 !== 0}
+                                <Button onClick={() => handleVerticalClick3('tab2')} disabled={licznikWalidacja2 !== 0}
                                         className={`mt-4 ${licznikWalidacja2 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
                                     {licznikWalidacja2 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                 </Button>
@@ -935,7 +937,7 @@ const Obliczenia = () => {
                                             onValueChange={(e) => setDaneCenaPlytaGlowna(e[0])}/>
                                     <p>{DaneCenaPlytaGlowna} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick4('tab4')} disabled={licznikWalidacja3 !== 0}
+                                <Button onClick={() => handleVerticalClick4('tab3')} disabled={licznikWalidacja3 !== 0}
                                         className={`mt-4 ${licznikWalidacja3 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
                                     {licznikWalidacja3 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                 </Button>
@@ -969,7 +971,7 @@ const Obliczenia = () => {
                                             onValueChange={(e) => setDaneCenaPamiecRam(e[0])}/>
                                     <p>{DaneCenaPamiecRam} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick5('tab5')} disabled={licznikWalidacja4 !== 0}
+                                <Button onClick={() => handleVerticalClick5('tab4')} disabled={licznikWalidacja4 !== 0}
                                         className={`mt-4 ${licznikWalidacja4 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
                                     {licznikWalidacja4 !== 0 ? 'DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                 </Button>
@@ -997,7 +999,7 @@ const Obliczenia = () => {
                                             onValueChange={(e) => setDaneCenaZasilacz(e[0])}/>
                                     <p>{DaneCenaZasilacz} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick6('tab6')} disabled={licznikWalidacja5 !== 0}
+                                <Button onClick={() => handleVerticalClick6('tab5')} disabled={licznikWalidacja5 !== 0}
                                         className={`mt-4 ${licznikWalidacja5 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
                                     {licznikWalidacja5 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                 </Button>
@@ -1024,7 +1026,7 @@ const Obliczenia = () => {
                                             step={1} onValueChange={(e) => setDaneCenaDyskSSD(e[0])}/>
                                     <p>{DaneCenaDyskSSD} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick7('tab7')} disabled={licznikWalidacja6 !== 0}
+                                <Button onClick={() => handleVerticalClick7('tab6')} disabled={licznikWalidacja6 !== 0}
                                         className={`mt-4 ${licznikWalidacja6 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
                                     {licznikWalidacja6 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                 </Button>
@@ -1051,7 +1053,7 @@ const Obliczenia = () => {
                                             step={1} onValueChange={(e) => setDaneCenaDyskHDD(e[0])}/>
                                     <p>{DaneCenaDyskHDD} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick8('tab8')} disabled={licznikWalidacja7 !== 0}
+                                <Button onClick={() => handleVerticalClick8('tab7')} disabled={licznikWalidacja7 !== 0}
                                         className={`mt-4 ${licznikWalidacja7 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
                                     {licznikWalidacja7 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                 </Button>
@@ -1096,7 +1098,7 @@ const Obliczenia = () => {
                                             step={1} onValueChange={(e) => setDaneCenaObudowa(e[0])}/>
                                     <p>{DaneCenaObudowa} zł</p>
                                 </div>
-                                <Button onClick={() => handleVerticalClick9('tab1')} disabled={licznikWalidacja8 !== 0}
+                                <Button onClick={() => handleVerticalClick9('tab8')} disabled={licznikWalidacja8 !== 0}
                                         className={`mt-4 ${licznikWalidacja8 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded`}>
                                     {licznikWalidacja8 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                 </Button>
