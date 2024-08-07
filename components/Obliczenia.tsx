@@ -17,7 +17,7 @@ import {Label} from "@/components/ui/label";
 import {Slider} from "@/components/ui/slider";
 import {ScrollArea, ScrollBar} from "@/components/ui/scroll-area";
 import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious} from "@/components/ui/carousel";
-import { motion } from 'framer-motion';
+import {motion} from 'framer-motion';
 import Image from "next/image";
 import Start from '../public/Configuration.webp';
 import Customize from '../public/Customize.webp';
@@ -49,7 +49,6 @@ import {debounce} from "next/dist/server/utils";
 
 
 const Obliczenia = () => {
-
 
 
     const buttonRef = useRef<HTMLButtonElement>(null);
@@ -147,7 +146,6 @@ const Obliczenia = () => {
     const [licznikWalidacja8, setLicznikWalidacja8] = useState(0);
     const [ileWynikow, setIleWynikow] = useState(0);
     const [czyWyszukano, setCzyWyszukano] = useState(false);
-
 
 
     //PROCESOR
@@ -756,55 +754,55 @@ const Obliczenia = () => {
                     </ScrollArea>
                 </motion.div>
 
-                    <Carousel className="relative">
-                        <CarouselContent className="flex">
-                            {[{
-                                title: "Advanced Customization",
-                                description: "Tailor every aspect of your PC to meet your exact needs with our advanced customization options.",
-                                image: Advanced,
-                                button: "Explore Now"
+                <Carousel className="relative">
+                    <CarouselContent className="flex">
+                        {[{
+                            title: "Advanced Customization",
+                            description: "Tailor every aspect of your PC to meet your exact needs with our advanced customization options.",
+                            image: Advanced,
+                            button: "Explore Now"
+                        },
+                            {
+                                title: "Optimized Performance",
+                                description: "Ensure your PC delivers top performance with components perfectly matched to your needs.",
+                                image: Customize,
+                                button: "Optimize Now"
                             },
-                                {
-                                    title: "Optimized Performance",
-                                    description: "Ensure your PC delivers top performance with components perfectly matched to your needs.",
-                                    image: Customize,
-                                    button: "Optimize Now"
-                                },
-                                {
-                                    title: "Affordable Prices",
-                                    description: "Find the best components at the most affordable prices. Get the best value for your money.",
-                                    image: Prices,
-                                    button: "Discover Deals"
-                                }].map((card, index) => (
-                                <CarouselItem key={index} className="min-w-full">
-                                    <motion.div initial="hidden" animate="visible" variants={fadeIn}
-                                                transition={{duration: 0.5, delay: index * 0.2}}>
-                                        <Card
-                                            className="flex flex-col items-center text-center bg-gray-100 shadow-lg rounded-lg p-6 h-full">
-                                            <CardHeader
-                                                className="flex flex-col items-center text-center flex-grow rounded-md">
-                                                <CardTitle
-                                                    className="text-2xl font-bold text-white">{card.title}</CardTitle>
-                                                <CardDescription className="mt-2 text-gray-400">
-                                                    {card.description}
-                                                </CardDescription>
-                                            </CardHeader>
-                                            <CardContent
-                                                className="flex flex-col items-center justify-center flex-grow">
-                                                <Image src={card.image} alt={card.title} width={128} height={128}
-                                                       className="mt-4 object-cover rounded-full"/>
-                                                <Button onClick={zapiszDanedoTablicy} className="mt-4" variant={'tan'}>
-                                                    {card.button}
-                                                </Button>
-                                            </CardContent>
-                                        </Card>
-                                    </motion.div>
-                                </CarouselItem>
-                            ))}
-                        </CarouselContent>
-                        <CarouselPrevious/>
-                        <CarouselNext/>
-                    </Carousel>
+                            {
+                                title: "Affordable Prices",
+                                description: "Find the best components at the most affordable prices. Get the best value for your money.",
+                                image: Prices,
+                                button: "Discover Deals"
+                            }].map((card, index) => (
+                            <CarouselItem key={index} className="min-w-full">
+                                <motion.div initial="hidden" animate="visible" variants={fadeIn}
+                                            transition={{duration: 0.5, delay: index * 0.2}}>
+                                    <Card
+                                        className="flex flex-col items-center text-center bg-gray-100 shadow-lg rounded-lg p-6 h-full">
+                                        <CardHeader
+                                            className="flex flex-col items-center text-center flex-grow rounded-md">
+                                            <CardTitle
+                                                className="text-2xl font-bold text-white">{card.title}</CardTitle>
+                                            <CardDescription className="mt-2 text-gray-400">
+                                                {card.description}
+                                            </CardDescription>
+                                        </CardHeader>
+                                        <CardContent
+                                            className="flex flex-col items-center justify-center flex-grow">
+                                            <Image src={card.image} alt={card.title} width={128} height={128}
+                                                   className="mt-4 object-cover rounded-full"/>
+                                            <Button onClick={zapiszDanedoTablicy} className="mt-4" variant={'tan'}>
+                                                {card.button}
+                                            </Button>
+                                        </CardContent>
+                                    </Card>
+                                </motion.div>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious/>
+                    <CarouselNext/>
+                </Carousel>
             </div>
 
             <div className="bg-white rounded-lg animate-fade-in">
@@ -841,32 +839,33 @@ const Obliczenia = () => {
                                 <div className="mt-4">
                                     <Label>How much do you care about the number of cores?</Label>
                                     <Slider defaultValue={[DaneIloscRdzeniProcesor]} max={100} step={1}
-                                            onValueChange={(e) => setDaneIloscRdzeniProcesor(e[0])}/>
+                                            onValueChange={(e) => setDaneIloscRdzeniProcesor(e[0])} className={'my-2'}/>
                                     <p>{DaneIloscRdzeniProcesor / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How much do you care about the processor having an integrated graphics card?</Label>
+                                    <Label>How much do you care about the processor having an integrated graphics
+                                        card?</Label>
                                     <Slider defaultValue={[DaneIntegraProcesor]} max={100} step={1}
-                                            onValueChange={(e) => setDaneIntegraProcesor(e[0])}/>
+                                            onValueChange={(e) => setDaneIntegraProcesor(e[0])} className={'my-2'}/>
                                     <p>{DaneIntegraProcesor / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How much do you care about overclocking your processor?</Label>
                                     <Slider defaultValue={[DanePodkrecanieProcesor]} max={100} step={1}
-                                            onValueChange={(e) => setDanePodkrecanieProcesor(e[0])}/>
+                                            onValueChange={(e) => setDanePodkrecanieProcesor(e[0])} className={'my-2'}/>
                                     <p>{DanePodkrecanieProcesor / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How important is saving CPU power to you?</Label>
                                     <Slider defaultValue={[DaneOszczednoscProcesor]} max={100} step={1}
-                                            onValueChange={(e) => setDaneOszczednoscProcesor(e[0])}/>
+                                            onValueChange={(e) => setDaneOszczednoscProcesor(e[0])} className={'my-2'}/>
                                     <p>{DaneOszczednoscProcesor / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>Select the maximum processor price</Label>
                                     <Slider defaultValue={[DaneCenaProcesor]} min={MINCenaProcesor}
                                             max={MAXCenaProcesor} step={1}
-                                            onValueChange={(e) => setDaneCenaProcesor(e[0])}/>
+                                            onValueChange={(e) => setDaneCenaProcesor(e[0])} className={'my-2'}/>
                                     <p>{DaneCenaProcesor} zł</p>
                                 </div>
                                 <Button onClick={() => handleVerticalClick2('tab1')} disabled={licznikWalidacja1 !== 0}
@@ -881,32 +880,36 @@ const Obliczenia = () => {
                                 <div className="mt-4">
                                     <Label>How much do you care about the number of CUDA cores?</Label>
                                     <Slider defaultValue={[DaneIloscRdzeniKartaGraficzna]} max={100} step={1}
-                                            onValueChange={(e) => setDaneIloscRdzeniKartaGraficzna(e[0])}/>
+                                            onValueChange={(e) => setDaneIloscRdzeniKartaGraficzna(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DaneIloscRdzeniKartaGraficzna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How much do you care about your graphics card supporting Ray Tracing?</Label>
                                     <Slider defaultValue={[DaneRayTracingKartaGraficzna]} max={100} step={1}
-                                            onValueChange={(e) => setDaneRayTracingKartaGraficzna(e[0])}/>
+                                            onValueChange={(e) => setDaneRayTracingKartaGraficzna(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DaneRayTracingKartaGraficzna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How much do you care about VRAM?</Label>
                                     <Slider defaultValue={[DanePamiecVRAMKartaGraficzna]} max={100} step={1}
-                                            onValueChange={(e) => setDanePamiecVRAMKartaGraficzna(e[0])}/>
+                                            onValueChange={(e) => setDanePamiecVRAMKartaGraficzna(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DanePamiecVRAMKartaGraficzna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How important is graphics card power saving to you?</Label>
                                     <Slider defaultValue={[DaneOszczednoscKartaGraficzna]} max={100} step={1}
-                                            onValueChange={(e) => setDaneOszczednoscKartaGraficzna(e[0])}/>
+                                            onValueChange={(e) => setDaneOszczednoscKartaGraficzna(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DaneOszczednoscKartaGraficzna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>Select the maximum graphics card price</Label>
                                     <Slider defaultValue={[DaneCenaKartaGraficzna]} min={MINCenaKartaGraficzna}
                                             max={MAXCenaKartaGraficzna} step={1}
-                                            onValueChange={(e) => setDaneCenaKartaGraficzna(e[0])}/>
+                                            onValueChange={(e) => setDaneCenaKartaGraficzna(e[0])} className={'my-2'}/>
                                     <p>{DaneCenaKartaGraficzna} zł</p>
                                 </div>
                                 <Button onClick={() => handleVerticalClick3('tab2')} disabled={licznikWalidacja2 !== 0}
@@ -921,20 +924,22 @@ const Obliczenia = () => {
                                 <div className="mt-4">
                                     <Label>How much do you care about the number of RAM slots?</Label>
                                     <Slider defaultValue={[DaneIloscGniazdRamPlytaGlowna]} max={100} step={1}
-                                            onValueChange={(e) => setDaneIloscGniazdRamPlytaGlowna(e[0])}/>
+                                            onValueChange={(e) => setDaneIloscGniazdRamPlytaGlowna(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DaneIloscGniazdRamPlytaGlowna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How much do you care about the number of SATA connectors?</Label>
                                     <Slider defaultValue={[DaneIloscZlaczSataPlytaGlowna]} max={100} step={1}
-                                            onValueChange={(e) => setDaneIloscZlaczSataPlytaGlowna(e[0])}/>
+                                            onValueChange={(e) => setDaneIloscZlaczSataPlytaGlowna(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DaneIloscZlaczSataPlytaGlowna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>Select the maximum motherboard price</Label>
                                     <Slider defaultValue={[DaneCenaPlytaGlowna]} min={MINCenaPlytaGlowna}
                                             max={MAXCenaPlytaGlowna} step={1}
-                                            onValueChange={(e) => setDaneCenaPlytaGlowna(e[0])}/>
+                                            onValueChange={(e) => setDaneCenaPlytaGlowna(e[0])} className={'my-2'}/>
                                     <p>{DaneCenaPlytaGlowna} zł</p>
                                 </div>
                                 <Button onClick={() => handleVerticalClick4('tab3')} disabled={licznikWalidacja3 !== 0}
@@ -949,26 +954,26 @@ const Obliczenia = () => {
                                 <div className="mt-4">
                                     <Label>How much do you care about the amount of RAM?</Label>
                                     <Slider defaultValue={[DaneIloscPamieciRam]} max={100} step={1}
-                                            onValueChange={(e) => setDaneIloscPamieciRam(e[0])}/>
+                                            onValueChange={(e) => setDaneIloscPamieciRam(e[0])} className={'my-2'}/>
                                     <p>{DaneIloscPamieciRam / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How much do you care about RAM latency speed?</Label>
                                     <Slider defaultValue={[DaneOpoznieniePamiecRam]} max={100} step={1}
-                                            onValueChange={(e) => setDaneOpoznieniePamiecRam(e[0])}/>
+                                            onValueChange={(e) => setDaneOpoznieniePamiecRam(e[0])} className={'my-2'}/>
                                     <p>{DaneOpoznieniePamiecRam / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How much do you care about RAM clock speeds?</Label>
                                     <Slider defaultValue={[DaneTaktowaniePamiecRam]} max={100} step={1}
-                                            onValueChange={(e) => setDaneTaktowaniePamiecRam(e[0])}/>
+                                            onValueChange={(e) => setDaneTaktowaniePamiecRam(e[0])} className={'my-2'}/>
                                     <p>{DaneTaktowaniePamiecRam / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>Select the maximum RAM price</Label>
                                     <Slider defaultValue={[DaneCenaPamiecRam]} min={MINCenaPamiecRam}
                                             max={MAXCenaPamiecRam} step={1}
-                                            onValueChange={(e) => setDaneCenaPamiecRam(e[0])}/>
+                                            onValueChange={(e) => setDaneCenaPamiecRam(e[0])} className={'my-2'}/>
                                     <p>{DaneCenaPamiecRam} zł</p>
                                 </div>
                                 <Button onClick={() => handleVerticalClick5('tab4')} disabled={licznikWalidacja4 !== 0}
@@ -983,20 +988,20 @@ const Obliczenia = () => {
                                 <div className="mt-4">
                                     <Label>How important is the efficiency of your power supply to you?</Label>
                                     <Slider defaultValue={[DaneSprawnoscZasilacz]} max={100} step={1}
-                                            onValueChange={(e) => setDaneSprawnoscZasilacz(e[0])}/>
+                                            onValueChange={(e) => setDaneSprawnoscZasilacz(e[0])} className={'my-2'}/>
                                     <p>{DaneSprawnoscZasilacz / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How much do you care about the maximum power of the power supply?</Label>
                                     <Slider defaultValue={[DaneMocZasilacz]} max={100} step={1}
-                                            onValueChange={(e) => setDaneMocZasilacz(e[0])}/>
+                                            onValueChange={(e) => setDaneMocZasilacz(e[0])} className={'my-2'}/>
                                     <p>{DaneMocZasilacz / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>Select the maximum power supply price</Label>
                                     <Slider defaultValue={[DaneCenaZasilacz]} min={MINCenaZasilacz}
                                             max={MAXCenaZasilacz} step={1}
-                                            onValueChange={(e) => setDaneCenaZasilacz(e[0])}/>
+                                            onValueChange={(e) => setDaneCenaZasilacz(e[0])} className={'my-2'}/>
                                     <p>{DaneCenaZasilacz} zł</p>
                                 </div>
                                 <Button onClick={() => handleVerticalClick6('tab5')} disabled={licznikWalidacja5 !== 0}
@@ -1011,19 +1016,20 @@ const Obliczenia = () => {
                                 <div className="mt-4">
                                     <Label>How important is disk capacity to you?</Label>
                                     <Slider defaultValue={[DanePojemnoscDyskSSD]} max={100} step={1}
-                                            onValueChange={(e) => setDanePojemnoscDyskSSD(e[0])}/>
+                                            onValueChange={(e) => setDanePojemnoscDyskSSD(e[0])} className={'my-2'}/>
                                     <p>{DanePojemnoscDyskSSD / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How important is disk performance to you?</Label>
                                     <Slider defaultValue={[DaneWydajnoscDyskSSD]} max={100} step={1}
-                                            onValueChange={(e) => setDaneWydajnoscDyskSSD(e[0])}/>
+                                            onValueChange={(e) => setDaneWydajnoscDyskSSD(e[0])} className={'my-2'}/>
                                     <p>{DaneWydajnoscDyskSSD / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>Select the maximum SSD price</Label>
                                     <Slider defaultValue={[DaneCenaDyskSSD]} min={MINCenaDyskSSD} max={MAXCenaDyskSSD}
-                                            step={1} onValueChange={(e) => setDaneCenaDyskSSD(e[0])}/>
+                                            step={1} onValueChange={(e) => setDaneCenaDyskSSD(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DaneCenaDyskSSD} zł</p>
                                 </div>
                                 <Button onClick={() => handleVerticalClick7('tab6')} disabled={licznikWalidacja6 !== 0}
@@ -1038,19 +1044,20 @@ const Obliczenia = () => {
                                 <div className="mt-4">
                                     <Label>How important is disk capacity to you?</Label>
                                     <Slider defaultValue={[DanePojemnoscDyskHDD]} max={100} step={1}
-                                            onValueChange={(e) => setDanePojemnoscDyskHDD(e[0])}/>
+                                            onValueChange={(e) => setDanePojemnoscDyskHDD(e[0])} className={'my-2'}/>
                                     <p>{DanePojemnoscDyskHDD / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How important is disk performance to you?</Label>
                                     <Slider defaultValue={[DaneWydajnoscDyskHDD]} max={100} step={1}
-                                            onValueChange={(e) => setDaneWydajnoscDyskHDD(e[0])}/>
+                                            onValueChange={(e) => setDaneWydajnoscDyskHDD(e[0])} className={'my-2'}/>
                                     <p>{DaneWydajnoscDyskHDD / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>Select the maximum HDD price</Label>
                                     <Slider defaultValue={[DaneCenaDyskHDD]} min={MINCenaDyskHDD} max={MAXCenaDyskHDD}
-                                            step={1} onValueChange={(e) => setDaneCenaDyskHDD(e[0])}/>
+                                            step={1} onValueChange={(e) => setDaneCenaDyskHDD(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DaneCenaDyskHDD} zł</p>
                                 </div>
                                 <Button onClick={() => handleVerticalClick8('tab7')} disabled={licznikWalidacja7 !== 0}
@@ -1065,37 +1072,40 @@ const Obliczenia = () => {
                                 <div className="mt-4">
                                     <Label>How important is the number of fans in the case to you?</Label>
                                     <Slider defaultValue={[DaneWentylatoryObudowa]} max={100} step={1}
-                                            onValueChange={(e) => setDaneWentylatoryObudowa(e[0])}/>
+                                            onValueChange={(e) => setDaneWentylatoryObudowa(e[0])} className={'my-2'}/>
                                     <p>{DaneWentylatoryObudowa / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How important is it to you that the case is illuminated?</Label>
                                     <Slider defaultValue={[DanePodswietlenieObudowa]} max={100} step={1}
-                                            onValueChange={(e) => setDanePodswietlenieObudowa(e[0])}/>
+                                            onValueChange={(e) => setDanePodswietlenieObudowa(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DanePodswietlenieObudowa / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How important is it to you to be able to upgrade your case?</Label>
                                     <Slider defaultValue={[DaneMAXWentylatoryObudowa]} max={100} step={1}
-                                            onValueChange={(e) => setDaneMAXWentylatoryObudowa(e[0])}/>
+                                            onValueChange={(e) => setDaneMAXWentylatoryObudowa(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DaneMAXWentylatoryObudowa / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How important is it to you that the case has a glass side panel?</Label>
                                     <Slider defaultValue={[DaneSzkloObudowa]} max={100} step={1}
-                                            onValueChange={(e) => setDaneSzkloObudowa(e[0])}/>
+                                            onValueChange={(e) => setDaneSzkloObudowa(e[0])} className={'my-2'}/>
                                     <p>{DaneSzkloObudowa / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>How important is it for you that the housing is large?</Label>
                                     <Slider defaultValue={[DaneWielkoscObudowa]} max={100} step={1}
-                                            onValueChange={(e) => setDaneWielkoscObudowa(e[0])}/>
+                                            onValueChange={(e) => setDaneWielkoscObudowa(e[0])} className={'my-2'}/>
                                     <p>{DaneWielkoscObudowa / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
                                     <Label>Select the maximum case price</Label>
                                     <Slider defaultValue={[DaneCenaObudowa]} min={MINCenaObudowa} max={MAXCenaObudowa}
-                                            step={1} onValueChange={(e) => setDaneCenaObudowa(e[0])}/>
+                                            step={1} onValueChange={(e) => setDaneCenaObudowa(e[0])}
+                                            className={'my-2'}/>
                                     <p>{DaneCenaObudowa} zł</p>
                                 </div>
                                 <Button onClick={() => handleVerticalClick9('tab8')} disabled={licznikWalidacja8 !== 0}
@@ -1110,80 +1120,140 @@ const Obliczenia = () => {
 
             <div className="mt-4">
                 {czyWyszukano && (
-                    <div>
+                    <div className="flex flex-col lg:flex-row">
                         {ileWynikow !== 0 && (
-                            <Card className="mb-3 bg-gray-100">
-                                <CardHeader className={`tytulKarta ${ileWynikow !== 8 ? 'bg-red-500 text-white animate-pulse' : 'bg-cyan-700 text-black'}`}>
+                            <Card className="mb-3 bg-gray-100 w-full lg:w-1/4 lg:mr-4">
+                                <CardHeader
+                                    className={`tytulKarta ${
+                                        ileWynikow !== 8
+                                            ? "bg-red-500 text-white animate-pulse"
+                                            : "bg-cyan-700 text-black"
+                                    }`}
+                                >
                                     <CardTitle className="flex items-center">
                                         {ileWynikow !== 8 && (
-                                            <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"></path>
+                                            <svg
+                                                className="w-24 h-24 mr-2"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth="2"
+                                                    d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"
+                                                ></path>
                                             </svg>
                                         )}
-                                        {ileWynikow === 8 ? 'YOU ARE NOT SATISFIED? TRY TO CHANGE THE RATINGS OF THE COMPONENTS' : 'THE COMPONENT\'S PRICE IS SET TOO LOW. CHANGE THE PRICE TO GET THE CORRECT RESULTS'}
+                                        {ileWynikow === 8
+                                            ? "YOU ARE NOT SATISFIED? TRY TO CHANGE THE RATINGS OF THE COMPONENTS"
+                                            : "THE COMPONENT'S PRICE IS SET TOO LOW. CHANGE THE PRICE TO GET THE CORRECT RESULTS"}
                                     </CardTitle>
                                 </CardHeader>
                                 <CardContent className="tekstKarta" id="kartaFINAL">
                                     <div className="mt-4">
                                         <Label>Select the maximum processor price</Label>
-                                        <Slider defaultValue={[DaneCenaProcesor]} min={MINCenaProcesor}
-                                                max={MAXCenaProcesor} step={1}
-                                                onValueChange={(e) => setDaneCenaProcesor(e[0])}/>
+                                        <Slider
+                                            defaultValue={[DaneCenaProcesor]}
+                                            min={MINCenaProcesor}
+                                            max={MAXCenaProcesor}
+                                            step={1}
+                                            onValueChange={(e) => setDaneCenaProcesor(e[0])}
+                                            className={'my-2'}
+                                        />
                                         <p>{DaneCenaProcesor} zł</p>
                                     </div>
+
                                     <div className="mt-4">
                                         <Label>Select the maximum graphics card price</Label>
-                                        <Slider defaultValue={[DaneCenaKartaGraficzna]} min={MINCenaKartaGraficzna}
-                                                max={MAXCenaKartaGraficzna} step={1}
-                                                onValueChange={(e) => setDaneCenaKartaGraficzna(e[0])}/>
+                                        <Slider
+                                            defaultValue={[DaneCenaKartaGraficzna]}
+                                            min={MINCenaKartaGraficzna}
+                                            max={MAXCenaKartaGraficzna}
+                                            step={1}
+                                            onValueChange={(e) => setDaneCenaKartaGraficzna(e[0])}
+                                            className={'my-2'}
+                                        />
                                         <p>{DaneCenaKartaGraficzna} zł</p>
                                     </div>
                                     <div className="mt-4">
                                         <Label>Select the maximum motherboard price</Label>
-                                        <Slider defaultValue={[DaneCenaPlytaGlowna]} min={MINCenaPlytaGlowna}
-                                                max={MAXCenaPlytaGlowna} step={1}
-                                                onValueChange={(e) => setDaneCenaPlytaGlowna(e[0])}/>
+                                        <Slider
+                                            defaultValue={[DaneCenaPlytaGlowna]}
+                                            min={MINCenaPlytaGlowna}
+                                            max={MAXCenaPlytaGlowna}
+                                            step={1}
+                                            onValueChange={(e) => setDaneCenaPlytaGlowna(e[0])}
+                                            className={'my-2'}
+                                        />
                                         <p>{DaneCenaPlytaGlowna} zł</p>
                                     </div>
                                     <div className="mt-4">
                                         <Label>Select the maximum RAM price</Label>
-                                        <Slider defaultValue={[DaneCenaPamiecRam]} min={MINCenaPamiecRam}
-                                                max={MAXCenaPamiecRam} step={1}
-                                                onValueChange={(e) => setDaneCenaPamiecRam(e[0])}/>
+                                        <Slider
+                                            defaultValue={[DaneCenaPamiecRam]}
+                                            min={MINCenaPamiecRam}
+                                            max={MAXCenaPamiecRam}
+                                            step={1}
+                                            onValueChange={(e) => setDaneCenaPamiecRam(e[0])}
+                                            className={'my-2'}
+                                        />
                                         <p>{DaneCenaPamiecRam} zł</p>
                                     </div>
                                     <div className="mt-4">
                                         <Label>Select the maximum power supply price</Label>
-                                        <Slider defaultValue={[DaneCenaZasilacz]} min={MINCenaZasilacz}
-                                                max={MAXCenaZasilacz} step={1}
-                                                onValueChange={(e) => setDaneCenaZasilacz(e[0])}/>
+                                        <Slider
+                                            defaultValue={[DaneCenaZasilacz]}
+                                            min={MINCenaZasilacz}
+                                            max={MAXCenaZasilacz}
+                                            step={1}
+                                            onValueChange={(e) => setDaneCenaZasilacz(e[0])}
+                                            className={'my-2'}
+                                        />
                                         <p>{DaneCenaZasilacz} zł</p>
                                     </div>
                                     <div className="mt-4">
                                         <Label>Select the maximum SSD price</Label>
-                                        <Slider defaultValue={[DaneCenaDyskSSD]} min={MINCenaDyskSSD}
-                                                max={MAXCenaDyskSSD} step={1}
-                                                onValueChange={(e) => setDaneCenaDyskSSD(e[0])}/>
+                                        <Slider
+                                            defaultValue={[DaneCenaDyskSSD]}
+                                            min={MINCenaDyskSSD}
+                                            max={MAXCenaDyskSSD}
+                                            step={1}
+                                            onValueChange={(e) => setDaneCenaDyskSSD(e[0])}
+                                            className={'my-2'}
+                                        />
                                         <p>{DaneCenaDyskSSD} zł</p>
                                     </div>
                                     <div className="mt-4">
                                         <Label>Select the maximum HDD price</Label>
-                                        <Slider defaultValue={[DaneCenaDyskHDD]} min={MINCenaDyskHDD}
-                                                max={MAXCenaDyskHDD} step={1}
-                                                onValueChange={(e) => setDaneCenaDyskHDD(e[0])}/>
+                                        <Slider
+                                            defaultValue={[DaneCenaDyskHDD]}
+                                            min={MINCenaDyskHDD}
+                                            max={MAXCenaDyskHDD}
+                                            step={1}
+                                            onValueChange={(e) => setDaneCenaDyskHDD(e[0])}
+                                            className={'my-2'}
+                                        />
                                         <p>{DaneCenaDyskHDD} zł</p>
                                     </div>
                                     <div className="mt-4">
                                         <Label>Select the maximum case price</Label>
-                                        <Slider defaultValue={[DaneCenaObudowa]} min={MINCenaObudowa}
-                                                max={MAXCenaObudowa} step={1}
-                                                onValueChange={(e) => setDaneCenaObudowa(e[0])}/>
+                                        <Slider
+                                            defaultValue={[DaneCenaObudowa]}
+                                            min={MINCenaObudowa}
+                                            max={MAXCenaObudowa}
+                                            step={1}
+                                            onValueChange={(e) => setDaneCenaObudowa(e[0])}
+                                            className={'my-2'}
+                                        />
                                         <p>{DaneCenaObudowa} zł</p>
                                     </div>
                                 </CardContent>
                             </Card>
                         )}
-                        <div className="p-4">
+                        <div className="flex-1 p-4">
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                                 {listaProcesor(tablicaTOPProcesor, DaneCenaProcesor)}
                                 {listaKartaGraficzna(tablicaTOPKartaGraficzna, DaneCenaKartaGraficzna)}
@@ -1195,14 +1265,16 @@ const Obliczenia = () => {
                                 {listaObudowa(tablicaTOPObudowa, tablicaTOPPlytaGlowna, idPlytaGlowna, DaneCenaObudowa)}
                             </div>
                         </div>
-                        <div className="text-center mt-4">
-                            <Button onClick={() => window.location.reload()}
-                                    className="bg-cyan-700 text-white px-4 py-2 rounded hover:bg-blue-600">
-                                CONFIGURE AGAIN
-                            </Button>
-                        </div>
                     </div>
                 )}
+                <div className="text-center mt-4">
+                    <Button
+                        onClick={() => window.location.reload()}
+                        className="bg-cyan-700 text-white px-4 py-2 rounded"
+                    >
+                        CONFIGURE AGAIN
+                    </Button>
+                </div>
             </div>
         </div>
     )
