@@ -43,6 +43,15 @@ import {
     listaProcesor,
     listaZasilacze
 } from "@/components/SpecLists";
+import {useProcessorCalculations} from "@/ComponentsCalculations/ProcessorCalculations";
+import {useGraphicsCardCalculations} from "@/ComponentsCalculations/GraphicsCardCalculations";
+import {useMotherboardCalculations} from "@/ComponentsCalculations/MotherboardCalculations";
+import {useRAMCalculations} from "@/ComponentsCalculations/RAMCalculations";
+import {usePowerSupplyCalculations} from "@/ComponentsCalculations/PowerSupplyCalculations";
+import {useSSDCalculations} from "@/ComponentsCalculations/SSDCalculations";
+import {useHDDCalculations} from "@/ComponentsCalculations/HDDCalculations";
+import {useCaseCalculations} from "@/ComponentsCalculations/CaseCalculations";
+import {handleRandom} from "@/utils/RandomDataGenerator";
 
 const Obliczenia = () => {
 
@@ -141,167 +150,85 @@ const Obliczenia = () => {
     const [ileWynikow, setIleWynikow] = useState(0);
     const [czyWyszukano, setCzyWyszukano] = useState(false);
 
-
     //PROCESOR
-    const [DaneIloscRdzeniProcesor, setDaneIloscRdzeniProcesor] = useState(50);
-    const [DaneIntegraProcesor, setDaneIntegraProcesor] = useState(50);
-    const [DanePodkrecanieProcesor, setDanePodkrecanieProcesor] = useState(50);
-    const [DaneOszczednoscProcesor, setDaneOszczednoscProcesor] = useState(50);
-    const [DaneCenaProcesor, setDaneCenaProcesor] = useState(2019);
+    const {
+        DaneIloscRdzeniProcesor,
+        setDaneIloscRdzeniProcesor,
+        DaneIntegraProcesor,
+        setDaneIntegraProcesor,
+        DanePodkrecanieProcesor,
+        setDanePodkrecanieProcesor,
+        DaneOszczednoscProcesor,
+        setDaneOszczednoscProcesor,
+        DaneCenaProcesor,
+        setDaneCenaProcesor,
+        MAXiloscRdzeniProcesor,
+        setMAXiloscRdzeniProcesor,
+        MAXIntegraProcesor,
+        setMAXIntegraProcesor,
+        MAXPodkrecanieProcesor,
+        setMAXPodkrecanieProcesor,
+        MINOszczednoscProcesor,
+        setMINOszczednoscProcesor,
+        MINCenaProcesor,
+        setMINCenaProcesor,
+        MAXCenaProcesor,
+        setMAXCenaProcesor,
+        tablicaTOPProcesor,
+        metodaSAWProcesor
+    } = useProcessorCalculations();
 
-    const [MAXiloscRdzeniProcesor, setMAXiloscRdzeniProcesor] = useState(0);
-    const [MAXIntegraProcesor, setMAXIntegraProcesor] = useState(0);
-    const [MAXPodkrecanieProcesor, setMAXPodkrecanieProcesor] = useState(0);
-    const [MINOszczednoscProcesor, setMINOszczednoscProcesor] = useState(0);
-    const [MINCenaProcesor, setMINCenaProcesor] = useState(0);
-    const [MAXCenaProcesor, setMAXCenaProcesor] = useState(0);
-    useEffect(() => {
-        if (MINCenaProcesor !== 0 && MAXCenaProcesor !== 0) {
-            const middleCenaProcesor = (MINCenaProcesor + MAXCenaProcesor) / 2;
-            setDaneCenaProcesor(middleCenaProcesor);
-        }
-    }, [MINCenaProcesor, MAXCenaProcesor]);
-    const [tablicaTOPProcesor, setTablicaTopProcesor] = useState<ProcessorWithWynik[]>([]);
-
-    const sumaSuwakProcesor = [DaneIloscRdzeniProcesor, DaneIntegraProcesor, DanePodkrecanieProcesor, DaneOszczednoscProcesor].reduce((a, b) => a + b, 0);
-
-    interface ProcessorWithWynik extends Processor {
-        Wynik: number;
-    }
-
-    const arrayIloscRdzeniProcesorRatio: number[] = [];
-    const arrayIntegraProcesorRatio: number[] = [];
-    const arrayPodkrecanieProcesorRatio: number[] = [];
-    const arrayOszczednoscProcesorRatio: number[] = [];
-
-
-    const metodaSAWProcesor = () => {
-        arrayProcesory.forEach(procesor => {
-            arrayIloscRdzeniProcesorRatio.push((procesor.IloscRdzeni / MAXiloscRdzeniProcesor) * (DaneIloscRdzeniProcesor / sumaSuwakProcesor));
-            arrayIntegraProcesorRatio.push((procesor.Integra / MAXIntegraProcesor) * (DaneIntegraProcesor / sumaSuwakProcesor));
-            arrayPodkrecanieProcesorRatio.push((procesor.OdblokowanyMnoznik / MAXPodkrecanieProcesor) * (DanePodkrecanieProcesor / sumaSuwakProcesor));
-            arrayOszczednoscProcesorRatio.push((MINOszczednoscProcesor / procesor.PobórMocy) * (DaneOszczednoscProcesor / sumaSuwakProcesor));
-        });
-
-        const arrayWynikiSAWProcesor: ProcessorWithWynik[] = arrayProcesory.map((procesor, i) => ({
-            Wynik: arrayIloscRdzeniProcesorRatio[i] + arrayIntegraProcesorRatio[i] + arrayPodkrecanieProcesorRatio[i] + arrayOszczednoscProcesorRatio[i],
-            ...procesor
-        }));
-
-        arrayWynikiSAWProcesor.sort((a, b) => b.Wynik - a.Wynik);
-
-        setTablicaTopProcesor(arrayWynikiSAWProcesor);
-    };
-
-
-    // KARTA GRAFICZNA
-    const [DaneIloscRdzeniKartaGraficzna, setDaneIloscRdzeniKartaGraficzna] = useState(50);
-    const [DaneRayTracingKartaGraficzna, setDaneRayTracingKartaGraficzna] = useState(50);
-    const [DanePamiecVRAMKartaGraficzna, setDanePamiecVRAMKartaGraficzna] = useState(50);
-    const [DaneOszczednoscKartaGraficzna, setDaneOszczednoscKartaGraficzna] = useState(50);
-    const [DaneCenaKartaGraficzna, setDaneCenaKartaGraficzna] = useState(0);
-
-    const [MAXiloscRdzeniKartaGraficzna, setMAXiloscRdzeniKartaGraficzna] = useState(0);
-    const [MAXRayTracingKartaGraficzna, setMAXRayTracingKartaGraficzna] = useState(0);
-    const [MAXPamiecVRAMKartaGraficzna, setMAXPamiecVRAMKartaGraficzna] = useState(0);
-    const [MINOszczednoscKartaGraficzna, setMINOszczednoscKartaGraficzna] = useState(0);
-    const [MINCenaKartaGraficzna, setMINCenaKartaGraficzna] = useState(0);
-    const [MAXCenaKartaGraficzna, setMAXCenaKartaGraficzna] = useState(0);
-
-    useEffect(() => {
-        if (MINCenaKartaGraficzna !== 0 && MAXCenaKartaGraficzna !== 0) {
-            const middleCenaKartaGraficzna = (MINCenaKartaGraficzna + MAXCenaKartaGraficzna) / 2;
-            setDaneCenaKartaGraficzna(middleCenaKartaGraficzna);
-        }
-    }, [MINCenaKartaGraficzna, MAXCenaKartaGraficzna]);
-
-    const [tablicaTOPKartaGraficzna, setTablicaTOPKartaGraficzna] = useState<GraphicsCardWithWynik[]>([]);
-
-    const sumaSuwakKartaGraficzna = [DaneIloscRdzeniKartaGraficzna, DaneRayTracingKartaGraficzna, DanePamiecVRAMKartaGraficzna, DaneOszczednoscKartaGraficzna].reduce((a, b) => a + b, 0);
-
-    interface GraphicsCardWithWynik extends GraphicsCard {
-        Wynik: number;
-    }
-
-    const arrayIloscRdzeniKartaGraficznaRatio: number[] = [];
-    const arrayRayTracingKartaGraficznaRatio: number[] = [];
-    const arrayPamiecVRAMKartaGraficznaRatio: number[] = [];
-    const arrayOszczednoscKartaGraficznaRatio: number[] = [];
-
-    const arrayWynikiSAWKartaGraficzna: GraphicsCardWithWynik[] = [];
-
-    const metodaSAWKartaGraficzna = () => {
-        arrayIloscRdzeniKartaGraficznaRatio.length = 0;
-        arrayRayTracingKartaGraficznaRatio.length = 0;
-        arrayPamiecVRAMKartaGraficznaRatio.length = 0;
-        arrayOszczednoscKartaGraficznaRatio.length = 0;
-        arrayWynikiSAWKartaGraficzna.length = 0;
-
-        arrayKartyGraficzne.forEach(karta => {
-            arrayIloscRdzeniKartaGraficznaRatio.push((karta.RdzenieCUDA / MAXiloscRdzeniKartaGraficzna) * (DaneIloscRdzeniKartaGraficzna / sumaSuwakKartaGraficzna));
-            arrayRayTracingKartaGraficznaRatio.push((karta.RayTracing / MAXRayTracingKartaGraficzna) * (DaneRayTracingKartaGraficzna / sumaSuwakKartaGraficzna));
-            arrayPamiecVRAMKartaGraficznaRatio.push((karta.Pamiec / MAXPamiecVRAMKartaGraficzna) * (DanePamiecVRAMKartaGraficzna / sumaSuwakKartaGraficzna));
-            arrayOszczednoscKartaGraficznaRatio.push((MINOszczednoscKartaGraficzna / karta.MocZasilacza) * (DaneOszczednoscKartaGraficzna / sumaSuwakKartaGraficzna));
-        });
-
-        arrayKartyGraficzne.forEach((karta, i) => {
-            arrayWynikiSAWKartaGraficzna.push({
-                Wynik: arrayIloscRdzeniKartaGraficznaRatio[i] + arrayRayTracingKartaGraficznaRatio[i] + arrayPamiecVRAMKartaGraficznaRatio[i] + arrayOszczednoscKartaGraficznaRatio[i],
-                ...karta
-            });
-        });
-
-        arrayWynikiSAWKartaGraficzna.sort((a, b) => b.Wynik - a.Wynik);
-
-        setTablicaTOPKartaGraficzna(arrayWynikiSAWKartaGraficzna);
-    };
-
-    //PLYTAGŁÓWNA
-    const [DaneIloscGniazdRamPlytaGlowna, setDaneIloscGniazdRamPlytaGlowna] = useState(50);
-    const [DaneIloscZlaczSataPlytaGlowna, setDaneIloscZlaczSataPlytaGlowna] = useState(50);
-    const [DaneCenaPlytaGlowna, setDaneCenaPlytaGlowna] = useState(0);
-
-    const [MAXIloscGniazdRamPlytaGlowna, setMAXIloscGniazdRamPlytaGlowna] = useState(0);
-    const [MAXIloscZlaczSataPlytaGlowna, setMAXIloscZlaczSataPlytaGlowna] = useState(0);
-    const [MINCenaPlytaGlowna, setMINCenaPlytaGlowna] = useState(0);
-    const [MAXCenaPlytaGlowna, setMAXCenaPlytaGlowna] = useState(0);
-
-    useEffect(() => {
-        if (MINCenaPlytaGlowna !== 0 && MAXCenaPlytaGlowna !== 0) {
-            const middleCenaPlytaGlowna = (MINCenaPlytaGlowna + MAXCenaPlytaGlowna) / 2;
-            setDaneCenaPlytaGlowna(middleCenaPlytaGlowna);
-        }
-    }, [MINCenaPlytaGlowna, MAXCenaPlytaGlowna]);
-
-    const [tablicaTOPPlytaGlowna, setTablicaTOPPlytaGlowna] = useState<MotherboardWithWynik[]>([]);
-
-    interface MotherboardWithWynik extends Motherboard {
-        Wynik: number;
-    }
-
-    const sumaSuwakPlytaGlowna = DaneIloscGniazdRamPlytaGlowna + DaneIloscZlaczSataPlytaGlowna;
-
-    const arrayIloscGniazdRamPlytaGlowna: number[] = [];
-    const arrayIloscZlaczSataPlytaGlowna: number[] = [];
-
-    const metodaSAWPlytaGlowna = () => {
-        arrayPlytyGlowne.forEach(plyta => {
-            arrayIloscGniazdRamPlytaGlowna.push((plyta.LiczbaWejscRam / MAXIloscGniazdRamPlytaGlowna) * (DaneIloscGniazdRamPlytaGlowna / sumaSuwakPlytaGlowna));
-            arrayIloscZlaczSataPlytaGlowna.push((plyta.ZlaczaSATA / MAXIloscZlaczSataPlytaGlowna) * (DaneIloscZlaczSataPlytaGlowna / sumaSuwakPlytaGlowna));
-        });
-
-        const arrayWynikiSAWPlytaGlowna: MotherboardWithWynik[] = arrayPlytyGlowne.map((plyta, i) => ({
-            Wynik: arrayIloscGniazdRamPlytaGlowna[i] + arrayIloscZlaczSataPlytaGlowna[i],
-            ...plyta
-        }));
-
-        arrayWynikiSAWPlytaGlowna.sort((a, b) => b.Wynik - a.Wynik);
-
-        setTablicaTOPPlytaGlowna(arrayWynikiSAWPlytaGlowna);
-    };
+    //KARTA GRAFICZNA
+    const {
+        DaneIloscRdzeniKartaGraficzna,
+        setDaneIloscRdzeniKartaGraficzna,
+        DaneRayTracingKartaGraficzna,
+        setDaneRayTracingKartaGraficzna,
+        DanePamiecVRAMKartaGraficzna,
+        setDanePamiecVRAMKartaGraficzna,
+        DaneOszczednoscKartaGraficzna,
+        setDaneOszczednoscKartaGraficzna,
+        DaneCenaKartaGraficzna,
+        setDaneCenaKartaGraficzna,
+        MAXiloscRdzeniKartaGraficzna,
+        setMAXiloscRdzeniKartaGraficzna,
+        MAXRayTracingKartaGraficzna,
+        setMAXRayTracingKartaGraficzna,
+        MAXPamiecVRAMKartaGraficzna,
+        setMAXPamiecVRAMKartaGraficzna,
+        MINOszczednoscKartaGraficzna,
+        setMINOszczednoscKartaGraficzna,
+        MINCenaKartaGraficzna,
+        setMINCenaKartaGraficzna,
+        MAXCenaKartaGraficzna,
+        setMAXCenaKartaGraficzna,
+        tablicaTOPKartaGraficzna,
+        metodaSAWKartaGraficzna
+    } = useGraphicsCardCalculations();
 
 
-    //TABSYFONT
+    //PLYTA GLOWNA
+    const {
+        DaneIloscGniazdRamPlytaGlowna,
+        setDaneIloscGniazdRamPlytaGlowna,
+        DaneIloscZlaczSataPlytaGlowna,
+        setDaneIloscZlaczSataPlytaGlowna,
+        DaneCenaPlytaGlowna,
+        setDaneCenaPlytaGlowna,
+        MAXIloscGniazdRamPlytaGlowna,
+        setMAXIloscGniazdRamPlytaGlowna,
+        MAXIloscZlaczSataPlytaGlowna,
+        setMAXIloscZlaczSataPlytaGlowna,
+        MINCenaPlytaGlowna,
+        setMINCenaPlytaGlowna,
+        MAXCenaPlytaGlowna,
+        setMAXCenaPlytaGlowna,
+        tablicaTOPPlytaGlowna,
+        metodaSAWPlytaGlowna
+    } = useMotherboardCalculations();
+
+
+    //TABS
     const [verticalActive, setVerticalActive] = useState<string>('tab0');
 
     const handleVerticalClicks = (value: string, licznikSetter?: React.Dispatch<React.SetStateAction<number>>) => {
@@ -334,242 +261,120 @@ const Obliczenia = () => {
 
 
     //PAMIECRAM
-    const [DaneIloscPamieciRam, setDaneIloscPamieciRam] = useState(50);
-    const [DaneOpoznieniePamiecRam, setDaneOpoznieniePamiecRam] = useState(50);
-    const [DaneTaktowaniePamiecRam, setDaneTaktowaniePamiecRam] = useState(50);
-    const [DaneCenaPamiecRam, setDaneCenaPamiecRam] = useState(0);
-
-    const [MAXIloscPamieciRam, setMAXIloscPamieciRam] = useState(0);
-    const [MINOpoznieniePamiecRam, setMINOpoznieniePamiecRam] = useState(0);
-    const [MAXTaktowaniePamiecRam, setMAXTaktowaniePamiecRam] = useState(0);
-    const [MINCenaPamiecRam, setMINCenaPamiecRam] = useState(0);
-    const [MAXCenaPamiecRam, setMAXCenaPamiecRam] = useState(0);
-
-    useEffect(() => {
-        if (MINCenaPamiecRam !== 0 && MAXCenaPamiecRam !== 0) {
-            const middleCenaPamiecRam = (MINCenaPamiecRam + MAXCenaPamiecRam) / 2;
-            setDaneCenaPamiecRam(middleCenaPamiecRam);
-        }
-    }, [MINCenaPamiecRam, MAXCenaPamiecRam]);
-
-    const [tablicaTOPPamiecRam, setTablicaTOPPamiecRam] = useState<RAMWithWynik[]>([]);
-
-    interface RAMWithWynik extends RAM {
-        Wynik: number;
-    }
-
-    const sumaSuwakPamiecRam = [DaneIloscPamieciRam, DaneOpoznieniePamiecRam, DaneTaktowaniePamiecRam].reduce((a, b) => a + b, 0);
-
-    const arrayIloscPamieciRam: number[] = [];
-    const arrayOpoznieniePamiecRam: number[] = [];
-    const arrayTaktowaniePamiecRam: number[] = [];
-
-    const metodaSAWPamiecRAM = () => {
-
-        arrayPamieciRam.forEach(pamiec => {
-            arrayIloscPamieciRam.push((parseInt(pamiec.IloscPamieci.toString()) / MAXIloscPamieciRam) * (DaneIloscPamieciRam / sumaSuwakPamiecRam));
-            arrayOpoznieniePamiecRam.push((MINOpoznieniePamiecRam / parseInt(pamiec.Opoznienie.toString())) * (DaneOpoznieniePamiecRam / sumaSuwakPamiecRam));
-            arrayTaktowaniePamiecRam.push((parseInt(pamiec.Taktowanie.toString()) / MAXTaktowaniePamiecRam) * (DaneTaktowaniePamiecRam / sumaSuwakPamiecRam));
-        });
-
-        const arrayWynikiSAWPamiecRam: RAMWithWynik[] = arrayPamieciRam.map((pamiec, i) => ({
-            Wynik: arrayIloscPamieciRam[i] + arrayOpoznieniePamiecRam[i] + arrayTaktowaniePamiecRam[i],
-            ...pamiec
-        }));
-
-        arrayWynikiSAWPamiecRam.sort((a, b) => b.Wynik - a.Wynik);
-
-        setTablicaTOPPamiecRam(arrayWynikiSAWPamiecRam);
-    };
+    const {
+        DaneIloscPamieciRam,
+        setDaneIloscPamieciRam,
+        DaneOpoznieniePamiecRam,
+        setDaneOpoznieniePamiecRam,
+        DaneTaktowaniePamiecRam,
+        setDaneTaktowaniePamiecRam,
+        DaneCenaPamiecRam,
+        setDaneCenaPamiecRam,
+        MAXIloscPamieciRam,
+        setMAXIloscPamieciRam,
+        MINOpoznieniePamiecRam,
+        setMINOpoznieniePamiecRam,
+        MAXTaktowaniePamiecRam,
+        setMAXTaktowaniePamiecRam,
+        MINCenaPamiecRam,
+        setMINCenaPamiecRam,
+        MAXCenaPamiecRam,
+        setMAXCenaPamiecRam,
+        tablicaTOPPamiecRam,
+        metodaSAWPamiecRAM
+    } = useRAMCalculations();
 
     //ZASILACZ
-    const [DaneSprawnoscZasilacz, setDaneSprawnoscZasilacz] = useState(50);
-    const [DaneMocZasilacz, setDaneMocZasilacz] = useState(50);
-    const [DaneCenaZasilacz, setDaneCenaZasilacz] = useState(574);
-
-    const [MaxSprawnoscZasilacz, setMaxSprawnoscZasilacz] = useState(0);
-    const [MaxMocZasilacz, setMaxMocZasilacz] = useState(0);
-    const [MINCenaZasilacz, setMINCenaZasilacz] = useState(0);
-    const [MAXCenaZasilacz, setMAXCenaZasilacz] = useState(0);
-
-    useEffect(() => {
-        if (MINCenaZasilacz !== 0 && MAXCenaZasilacz !== 0) {
-            const middleCenaZasilacz = (MINCenaZasilacz + MAXCenaZasilacz) / 2;
-            setDaneCenaZasilacz(middleCenaZasilacz);
-        }
-    }, [MINCenaZasilacz, MAXCenaZasilacz]);
-
-    const [tablicaTOPZasilacz, setTablicaTOPZasilacz] = useState<PowerSupplyWithWynik[]>([]);
-
-    interface PowerSupplyWithWynik extends PowerSupply {
-        Wynik: number;
-    }
-
-    const sumaSuwakZasilacz = DaneSprawnoscZasilacz + DaneMocZasilacz;
-
-    const arraySprawnoscZasilacz: number[] = [];
-    const arrayMocZasilacz: number[] = [];
-
-    const metodaSAWZasilacz = () => {
-
-        arrayZasilacze.forEach(zasilacz => {
-            arraySprawnoscZasilacz.push((zasilacz.Sprawnosc / MaxSprawnoscZasilacz) * (DaneSprawnoscZasilacz / sumaSuwakZasilacz));
-            arrayMocZasilacz.push((zasilacz.Moc / MaxMocZasilacz) * (DaneMocZasilacz / sumaSuwakZasilacz));
-        });
-
-        const arrayWynikiZasilacz: PowerSupplyWithWynik[] = arrayZasilacze.map((zasilacz, i) => ({
-            Wynik: arraySprawnoscZasilacz[i] + arrayMocZasilacz[i],
-            ...zasilacz
-        }));
-
-        arrayWynikiZasilacz.sort((a, b) => b.Wynik - a.Wynik);
-
-        setTablicaTOPZasilacz(arrayWynikiZasilacz);
-    };
+    const {
+        DaneSprawnoscZasilacz,
+        setDaneSprawnoscZasilacz,
+        DaneMocZasilacz,
+        setDaneMocZasilacz,
+        DaneCenaZasilacz,
+        setDaneCenaZasilacz,
+        MaxSprawnoscZasilacz,
+        setMaxSprawnoscZasilacz,
+        MaxMocZasilacz,
+        setMaxMocZasilacz,
+        MINCenaZasilacz,
+        setMINCenaZasilacz,
+        MAXCenaZasilacz,
+        setMAXCenaZasilacz,
+        tablicaTOPZasilacz,
+        metodaSAWZasilacz
+    } = usePowerSupplyCalculations();
 
     //DYSKSSD
-    const [DanePojemnoscDyskSSD, setDanePojemnoscDyskSSD] = useState(50);
-    const [DaneWydajnoscDyskSSD, setDaneWydajnoscDyskSSD] = useState(50);
-    const [DaneCenaDyskSSD, setDaneCenaDyskSSD] = useState(596);
-
-    const [MAXPojemnoscDyskSSD, setMAXPojemnoscDyskSSD] = useState(0);
-    const [MAXWydajnoscDyskSSD, setMAXWydajnoscDyskSSD] = useState(0);
-    const [MINCenaDyskSSD, setMINCenaDyskSSD] = useState(0);
-    const [MAXCenaDyskSSD, setMAXCenaDyskSSD] = useState(0);
-
-    useEffect(() => {
-        if (MINCenaDyskSSD !== 0 && MAXCenaDyskSSD !== 0) {
-            const middleCenaDyskSSD = (MINCenaDyskSSD + MAXCenaDyskSSD) / 2;
-            setDaneCenaDyskSSD(middleCenaDyskSSD);
-        }
-    }, [MINCenaDyskSSD, MAXCenaDyskSSD]);
-
-    const [tablicaTOPDyskSSD, setTablicaTOPDyskSSD] = useState<SSDWithWynik[]>([]);
-
-    interface SSDWithWynik extends SSD {
-        Wynik: number;
-    }
-
-    const sumaSuwakDyskSSD = DanePojemnoscDyskSSD + DaneWydajnoscDyskSSD;
-
-    const arrayPojemnoscDyskSSD: number[] = [];
-    const arrayWydajnoscDyskSSD: number[] = [];
-
-    const metodaSAWDyskSSD = () => {
-        arrayDyskiSSD.forEach(dysk => {
-            arrayPojemnoscDyskSSD.push((dysk.Pojemnosc / MAXPojemnoscDyskSSD) * (DanePojemnoscDyskSSD / sumaSuwakDyskSSD));
-            arrayWydajnoscDyskSSD.push((dysk.Wydajnosc / MAXWydajnoscDyskSSD) * (DaneWydajnoscDyskSSD / sumaSuwakDyskSSD));
-        });
-
-        const arrayWynikiDyskSSD: SSDWithWynik[] = arrayDyskiSSD.map((dysk, i) => ({
-            Wynik: arrayPojemnoscDyskSSD[i] + arrayWydajnoscDyskSSD[i],
-            ...dysk
-        }));
-
-        arrayWynikiDyskSSD.sort((a, b) => b.Wynik - a.Wynik);
-
-        setTablicaTOPDyskSSD(arrayWynikiDyskSSD);
-    };
+    const {
+        DanePojemnoscDyskSSD,
+        setDanePojemnoscDyskSSD,
+        DaneWydajnoscDyskSSD,
+        setDaneWydajnoscDyskSSD,
+        DaneCenaDyskSSD,
+        setDaneCenaDyskSSD,
+        MAXPojemnoscDyskSSD,
+        setMAXPojemnoscDyskSSD,
+        MAXWydajnoscDyskSSD,
+        setMAXWydajnoscDyskSSD,
+        MINCenaDyskSSD,
+        setMINCenaDyskSSD,
+        MAXCenaDyskSSD,
+        setMAXCenaDyskSSD,
+        tablicaTOPDyskSSD,
+        metodaSAWDyskSSD
+    } = useSSDCalculations();
 
     //DYSKHDD
-    const [DanePojemnoscDyskHDD, setDanePojemnoscDyskHDD] = useState(50);
-    const [DaneWydajnoscDyskHDD, setDaneWydajnoscDyskHDD] = useState(50);
-    const [DaneCenaDyskHDD, setDaneCenaDyskHDD] = useState(687);
-
-    const [MAXPojemnoscDyskHDD, setMAXPojemnoscDyskHDD] = useState(0);
-    const [MAXWydajnoscDyskHDD, setMAXWydajnoscDyskHDD] = useState(0);
-    const [MINCenaDyskHDD, setMINCenaDyskHDD] = useState(0);
-    const [MAXCenaDyskHDD, setMAXCenaDyskHDD] = useState(0);
-
-    useEffect(() => {
-        if (MINCenaDyskHDD !== 0 && MAXCenaDyskHDD !== 0) {
-            const middleCenaDyskHDD = (MINCenaDyskHDD + MAXCenaDyskHDD) / 2;
-            setDaneCenaDyskHDD(middleCenaDyskHDD);
-        }
-    }, [MINCenaDyskHDD, MAXCenaDyskHDD]);
-
-    const [tablicaTOPDyskHDD, setTablicaTOPDyskHDD] = useState<HDDWithWynik[]>([]);
-
-    interface HDDWithWynik extends HDD {
-        Wynik: number;
-    }
-
-    const sumaSuwakDyskHDD = DanePojemnoscDyskHDD + DaneWydajnoscDyskHDD;
-
-    const arrayPojemnoscDyskHDD: number[] = [];
-    const arrayWydajnoscDyskHDD: number[] = [];
-
-    const metodaSAWDyskHDD = () => {
-        arrayDyskiHDD.forEach(dysk => {
-            arrayPojemnoscDyskHDD.push((dysk.Pojemnosc / MAXPojemnoscDyskHDD) * (DanePojemnoscDyskHDD / sumaSuwakDyskHDD));
-            arrayWydajnoscDyskHDD.push((dysk.Predkosc / MAXWydajnoscDyskHDD) * (DaneWydajnoscDyskHDD / sumaSuwakDyskHDD));
-        });
-
-        const arrayWynikiDyskHDD: HDDWithWynik[] = arrayDyskiHDD.map((dysk, i) => ({
-            Wynik: arrayPojemnoscDyskHDD[i] + arrayWydajnoscDyskHDD[i],
-            ...dysk
-        }));
-
-        arrayWynikiDyskHDD.sort((a, b) => b.Wynik - a.Wynik);
-
-        setTablicaTOPDyskHDD(arrayWynikiDyskHDD);
-    };
+    const {
+        DanePojemnoscDyskHDD,
+        setDanePojemnoscDyskHDD,
+        DaneWydajnoscDyskHDD,
+        setDaneWydajnoscDyskHDD,
+        DaneCenaDyskHDD,
+        setDaneCenaDyskHDD,
+        MAXPojemnoscDyskHDD,
+        setMAXPojemnoscDyskHDD,
+        MAXWydajnoscDyskHDD,
+        setMAXWydajnoscDyskHDD,
+        MINCenaDyskHDD,
+        setMINCenaDyskHDD,
+        MAXCenaDyskHDD,
+        setMAXCenaDyskHDD,
+        tablicaTOPDyskHDD,
+        metodaSAWDyskHDD
+    } = useHDDCalculations();
 
     //OBUDOWY
-    const [DaneWentylatoryObudowa, setDaneWentylatoryObudowa] = useState(50);
-    const [DanePodswietlenieObudowa, setDanePodswietlenieObudowa] = useState(50);
-    const [DaneMAXWentylatoryObudowa, setDaneMAXWentylatoryObudowa] = useState(50);
-    const [DaneSzkloObudowa, setDaneSzkloObudowa] = useState(50);
-    const [DaneWielkoscObudowa, setDaneWielkoscObudowa] = useState(50);
-    const [DaneCenaObudowa, setDaneCenaObudowa] = useState(414);
-
-    const [MAXWentylatoryObudowa, setMAXWentylatoryObudowa] = useState(0);
-    const [MAXPodswietlenieObudowa, setMAXPodswietlenieObudowa] = useState(0);
-    const [MAXMAXWentylatoryObudowa, setMAXMAXWentylatoryObudowa] = useState(0);
-    const [MAXSzkloObudowa, setMAXSzkloObudowa] = useState(0);
-    const [MAXWielkoscObudowa, setMAXWielkoscObudowa] = useState(0);
-    const [MINCenaObudowa, setMINCenaObudowa] = useState(0);
-    const [MAXCenaObudowa, setMAXCenaObudowa] = useState(0);
-
-    useEffect(() => {
-        if (MINCenaObudowa !== 0 && MAXCenaObudowa !== 0) {
-            const middleCenaObudowa = (MINCenaObudowa + MAXCenaObudowa) / 2;
-            setDaneCenaObudowa(middleCenaObudowa);
-        }
-    }, [MINCenaObudowa, MAXCenaObudowa]);
-
-    const [tablicaTOPObudowa, setTablicaTOPObudowa] = useState<CaseWithWynik[]>([]);
-
-    interface CaseWithWynik extends Case {
-        Wynik: number;
-    }
-
-    const sumaSuwakObudowa = [DaneWentylatoryObudowa, DanePodswietlenieObudowa, DaneMAXWentylatoryObudowa, DaneSzkloObudowa, DaneWielkoscObudowa].reduce((a, b) => a + b, 0);
-
-    const arrayWentylatoryObudowa: number[] = [];
-    const arrayPodswietlenieObudowa: number[] = [];
-    const arrayMAXWentylatoryObudowa: number[] = [];
-    const arraySzkloObudowa: number[] = [];
-    const arrayWielkoscObudowa: number[] = [];
-
-    const metodaSAWObudowa = () => {
-        arrayObudowy.forEach(obudowa => {
-            arrayWentylatoryObudowa.push((obudowa.Wentylatory / MAXWentylatoryObudowa) * (DaneWentylatoryObudowa / sumaSuwakObudowa));
-            arrayPodswietlenieObudowa.push((obudowa.Podswietlenie / MAXPodswietlenieObudowa) * (DanePodswietlenieObudowa / sumaSuwakObudowa));
-            arrayMAXWentylatoryObudowa.push((obudowa.MAXWentylatory / MAXMAXWentylatoryObudowa) * (DaneMAXWentylatoryObudowa / sumaSuwakObudowa));
-            arraySzkloObudowa.push((obudowa.Szklo / MAXSzkloObudowa) * (DaneSzkloObudowa / sumaSuwakObudowa));
-            arrayWielkoscObudowa.push((obudowa.Wielkosc / MAXWielkoscObudowa) * (DaneWielkoscObudowa / sumaSuwakObudowa));
-        });
-
-        const arrayWynikiObudowa: CaseWithWynik[] = arrayObudowy.map((obudowa, i) => ({
-            Wynik: arrayWentylatoryObudowa[i] + arrayPodswietlenieObudowa[i] + arrayMAXWentylatoryObudowa[i] + arraySzkloObudowa[i] + arrayWielkoscObudowa[i],
-            ...obudowa
-        }));
-
-        arrayWynikiObudowa.sort((a, b) => b.Wynik - a.Wynik);
-
-        setTablicaTOPObudowa(arrayWynikiObudowa);
-    };
+    const {
+        DaneWentylatoryObudowa,
+        setDaneWentylatoryObudowa,
+        DanePodswietlenieObudowa,
+        setDanePodswietlenieObudowa,
+        DaneMAXWentylatoryObudowa,
+        setDaneMAXWentylatoryObudowa,
+        DaneSzkloObudowa,
+        setDaneSzkloObudowa,
+        DaneWielkoscObudowa,
+        setDaneWielkoscObudowa,
+        DaneCenaObudowa,
+        setDaneCenaObudowa,
+        MAXWentylatoryObudowa,
+        setMAXWentylatoryObudowa,
+        MAXPodswietlenieObudowa,
+        setMAXPodswietlenieObudowa,
+        MAXMAXWentylatoryObudowa,
+        setMAXMAXWentylatoryObudowa,
+        MAXSzkloObudowa,
+        setMAXSzkloObudowa,
+        MAXWielkoscObudowa,
+        setMAXWielkoscObudowa,
+        MINCenaObudowa,
+        setMINCenaObudowa,
+        MAXCenaObudowa,
+        setMAXCenaObudowa,
+        tablicaTOPObudowa,
+        metodaSAWObudowa
+    } = useCaseCalculations();
 
     let idProcesor = 0;
 
@@ -635,46 +440,57 @@ const Obliczenia = () => {
         setCzyWyszukano(true);
     };
 
-    const handleRandom = () => {
-        setDaneIloscRdzeniProcesor(Math.floor(Math.random() * 101));
-        setDaneIntegraProcesor(Math.floor(Math.random() * 101));
-        setDanePodkrecanieProcesor(Math.floor(Math.random() * 101));
-        setDaneOszczednoscProcesor(Math.floor(Math.random() * 101));
-        setDaneCenaProcesor(MINCenaProcesor + Math.floor(Math.random() * (MAXCenaProcesor - MINCenaProcesor + 1)));
-
-        setDaneIloscRdzeniKartaGraficzna(Math.floor(Math.random() * 101));
-        setDaneRayTracingKartaGraficzna(Math.floor(Math.random() * 101));
-        setDanePamiecVRAMKartaGraficzna(Math.floor(Math.random() * 101));
-        setDaneOszczednoscKartaGraficzna(Math.floor(Math.random() * 101));
-        setDaneCenaKartaGraficzna(MINCenaKartaGraficzna + Math.floor(Math.random() * (MAXCenaKartaGraficzna - MINCenaKartaGraficzna + 1)));
-
-        setDaneIloscGniazdRamPlytaGlowna(Math.floor(Math.random() * 101));
-        setDaneIloscZlaczSataPlytaGlowna(Math.floor(Math.random() * 101));
-        setDaneCenaPlytaGlowna(MINCenaPlytaGlowna + Math.floor(Math.random() * (MAXCenaPlytaGlowna - MINCenaPlytaGlowna + 1)));
-
-        setDaneIloscPamieciRam(Math.floor(Math.random() * 101));
-        setDaneOpoznieniePamiecRam(Math.floor(Math.random() * 101));
-        setDaneTaktowaniePamiecRam(Math.floor(Math.random() * 101));
-        setDaneCenaPamiecRam(MINCenaPamiecRam + Math.floor(Math.random() * (MAXCenaPamiecRam - MINCenaPamiecRam + 1)));
-
-        setDaneSprawnoscZasilacz(Math.floor(Math.random() * 101));
-        setDaneMocZasilacz(Math.floor(Math.random() * 101));
-        setDaneCenaZasilacz(MINCenaZasilacz + Math.floor(Math.random() * (MAXCenaZasilacz - MINCenaZasilacz + 1)));
-
-        setDanePojemnoscDyskSSD(Math.floor(Math.random() * 101));
-        setDaneWydajnoscDyskSSD(Math.floor(Math.random() * 101));
-        setDaneCenaDyskSSD(MINCenaDyskSSD + Math.floor(Math.random() * (MAXCenaDyskSSD - MINCenaDyskSSD + 1)));
-
-        setDanePojemnoscDyskHDD(Math.floor(Math.random() * 101));
-        setDaneWydajnoscDyskHDD(Math.floor(Math.random() * 101));
-        setDaneCenaDyskHDD(MINCenaDyskHDD + Math.floor(Math.random() * (MAXCenaDyskHDD - MINCenaDyskHDD + 1)));
-
-        setDaneWentylatoryObudowa(Math.floor(Math.random() * 101));
-        setDanePodswietlenieObudowa(Math.floor(Math.random() * 101));
-        setDaneMAXWentylatoryObudowa(Math.floor(Math.random() * 101));
-        setDaneSzkloObudowa(Math.floor(Math.random() * 101));
-        setDaneWielkoscObudowa(Math.floor(Math.random() * 101));
-        setDaneCenaObudowa(MINCenaObudowa + Math.floor(Math.random() * (MAXCenaObudowa - MINCenaObudowa + 1)));
+    const handleRandomClick = () => {
+        handleRandom(
+            setDaneIloscRdzeniProcesor,
+            setDaneIntegraProcesor,
+            setDanePodkrecanieProcesor,
+            setDaneOszczednoscProcesor,
+            setDaneCenaProcesor,
+            MINCenaProcesor,
+            MAXCenaProcesor,
+            setDaneIloscRdzeniKartaGraficzna,
+            setDaneRayTracingKartaGraficzna,
+            setDanePamiecVRAMKartaGraficzna,
+            setDaneOszczednoscKartaGraficzna,
+            setDaneCenaKartaGraficzna,
+            MINCenaKartaGraficzna,
+            MAXCenaKartaGraficzna,
+            setDaneIloscGniazdRamPlytaGlowna,
+            setDaneIloscZlaczSataPlytaGlowna,
+            setDaneCenaPlytaGlowna,
+            MINCenaPlytaGlowna,
+            MAXCenaPlytaGlowna,
+            setDaneIloscPamieciRam,
+            setDaneOpoznieniePamiecRam,
+            setDaneTaktowaniePamiecRam,
+            setDaneCenaPamiecRam,
+            MINCenaPamiecRam,
+            MAXCenaPamiecRam,
+            setDaneSprawnoscZasilacz,
+            setDaneMocZasilacz,
+            setDaneCenaZasilacz,
+            MINCenaZasilacz,
+            MAXCenaZasilacz,
+            setDanePojemnoscDyskSSD,
+            setDaneWydajnoscDyskSSD,
+            setDaneCenaDyskSSD,
+            MINCenaDyskSSD,
+            MAXCenaDyskSSD,
+            setDanePojemnoscDyskHDD,
+            setDaneWydajnoscDyskHDD,
+            setDaneCenaDyskHDD,
+            MINCenaDyskHDD,
+            MAXCenaDyskHDD,
+            setDaneWentylatoryObudowa,
+            setDanePodswietlenieObudowa,
+            setDaneMAXWentylatoryObudowa,
+            setDaneSzkloObudowa,
+            setDaneWielkoscObudowa,
+            setDaneCenaObudowa,
+            MINCenaObudowa,
+            MAXCenaObudowa
+        );
     };
 
     return (
@@ -838,7 +654,7 @@ const Obliczenia = () => {
                             SEARCH FOR COMPUTER CONFIGURATIONS
                         </Button>
                         <Button
-                            onClick={handleRandom}
+                            onClick={handleRandomClick}
                             variant="default"
                             className="px-6 py-3 text-white rounded-md shadow-lg bg-yellow-500 transition duration-300 transform hover:-translate-y-1"
                         >
@@ -901,7 +717,7 @@ const Obliczenia = () => {
                                             className={`mt-4 ${licznikWalidacja1 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
                                         {licznikWalidacja1 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
-                                    <Button onClick={handleRandom}
+                                    <Button onClick={handleRandomClick}
                                             className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
                                         RANDOM
                                     </Button>
@@ -951,7 +767,7 @@ const Obliczenia = () => {
                                             className={`mt-4 ${licznikWalidacja2 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
                                         {licznikWalidacja2 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
-                                    <Button onClick={handleRandom}
+                                    <Button onClick={handleRandomClick}
                                             className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
                                         RANDOM
                                     </Button>
@@ -987,7 +803,7 @@ const Obliczenia = () => {
                                             className={`mt-4 ${licznikWalidacja3 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
                                         {licznikWalidacja3 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
-                                    <Button onClick={handleRandom}
+                                    <Button onClick={handleRandomClick}
                                             className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
                                         RANDOM
                                     </Button>
@@ -1027,7 +843,7 @@ const Obliczenia = () => {
                                             className={`mt-4 ${licznikWalidacja4 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
                                         {licznikWalidacja4 !== 0 ? 'DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
-                                    <Button onClick={handleRandom}
+                                    <Button onClick={handleRandomClick}
                                             className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
                                         RANDOM
                                     </Button>
@@ -1061,7 +877,7 @@ const Obliczenia = () => {
                                             className={`mt-4 ${licznikWalidacja5 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
                                         {licznikWalidacja5 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
-                                    <Button onClick={handleRandom}
+                                    <Button onClick={handleRandomClick}
                                             className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
                                         RANDOM
                                     </Button>
@@ -1095,7 +911,7 @@ const Obliczenia = () => {
                                             className={`mt-4 ${licznikWalidacja6 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
                                         {licznikWalidacja6 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
-                                    <Button onClick={handleRandom}
+                                    <Button onClick={handleRandomClick}
                                             className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
                                         RANDOM
                                     </Button>
@@ -1129,7 +945,7 @@ const Obliczenia = () => {
                                             className={`mt-4 ${licznikWalidacja7 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
                                         {licznikWalidacja7 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
-                                    <Button onClick={handleRandom}
+                                    <Button onClick={handleRandomClick}
                                             className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
                                         RANDOM
                                     </Button>
@@ -1183,7 +999,7 @@ const Obliczenia = () => {
                                             className={`mt-4 ${licznikWalidacja8 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
                                         {licznikWalidacja8 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
-                                    <Button onClick={handleRandom}
+                                    <Button onClick={handleRandomClick}
                                             className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
                                         RANDOM
                                     </Button>

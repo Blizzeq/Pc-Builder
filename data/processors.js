@@ -387,7 +387,7 @@ export const processors = [
     "Integra": 1,
     "OdblokowanyMnoznik": 0,
     "PobórMocy": 60,
-    "Cena": 699
+    "Cena": 629
   },
   {
     "idProcesor": 31,
@@ -400,7 +400,7 @@ export const processors = [
     "Integra": 0,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 120,
-    "Cena": 599
+    "Cena": 3049
   },
   {
     "idProcesor": 32,
@@ -413,7 +413,7 @@ export const processors = [
     "Integra": 1,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 125,
-    "Cena": 549
+    "Cena": 2749
   },
   {
     "idProcesor": 33,
@@ -426,7 +426,7 @@ export const processors = [
     "Integra": 0,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 120,
-    "Cena": 499
+    "Cena": 2399
   },
   {
     "idProcesor": 34,
@@ -439,7 +439,7 @@ export const processors = [
     "Integra": 1,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 125,
-    "Cena": 409
+    "Cena": 2399
   },
   {
     "idProcesor": 35,
@@ -452,7 +452,7 @@ export const processors = [
     "Integra": 0,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 170,
-    "Cena": 569
+    "Cena": 3599
   },
   {
     "idProcesor": 36,
@@ -465,7 +465,7 @@ export const processors = [
     "Integra": 1,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 125,
-    "Cena": 319
+    "Cena": 1459
   },
   {
     "idProcesor": 37,
@@ -478,7 +478,7 @@ export const processors = [
     "Integra": 0,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 105,
-    "Cena": 349
+    "Cena": 1849
   },
   {
     "idProcesor": 38,
@@ -491,7 +491,7 @@ export const processors = [
     "Integra": 0,
     "OdblokowanyMnoznik": 0,
     "PobórMocy": 65,
-    "Cena": 220
+    "Cena": 899
   },
   {
     "idProcesor": 39,
@@ -504,7 +504,7 @@ export const processors = [
     "Integra": 0,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 105,
-    "Cena": 2449
+    "Cena": 1249
   },
   {
     "idProcesor": 40,
@@ -530,7 +530,7 @@ export const processors = [
     "Integra": 0,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 170,
-    "Cena": 699
+    "Cena": 3649
   },
   {
     "idProcesor": 42,
@@ -543,7 +543,7 @@ export const processors = [
     "Integra": 1,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 125,
-    "Cena": 589
+    "Cena": 2749
   },
   {
     "idProcesor": 43,
@@ -556,7 +556,7 @@ export const processors = [
     "Integra": 0,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 105,
-    "Cena": 249
+    "Cena": 1249
   },
   {
     "idProcesor": 44,
@@ -569,7 +569,7 @@ export const processors = [
     "Integra": 1,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 125,
-    "Cena": 319
+    "Cena": 1459
   },
   {
     "idProcesor": 45,
@@ -582,7 +582,7 @@ export const processors = [
     "Integra": 0,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 105,
-    "Cena": 449
+    "Cena": 1899
   },
   {
     "idProcesor": 46,
@@ -595,6 +595,6 @@ export const processors = [
     "Integra": 1,
     "OdblokowanyMnoznik": 1,
     "PobórMocy": 125,
-    "Cena": 319
+    "Cena": 1459
   }
 ]

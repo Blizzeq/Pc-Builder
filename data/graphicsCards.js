@@ -10,7 +10,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 768,
     "MocZasilacza": 300,
     "Gwarancja": 36,
-    "Cena": 999
+    "Cena": 899
   },
   {
     "idKartyGraficzne": 2,
@@ -23,7 +23,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1408,
     "MocZasilacza": 450,
     "Gwarancja": 36,
-    "Cena": 1799
+    "Cena": 1549
   },
   {
     "idKartyGraficzne": 3,
@@ -36,7 +36,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1536,
     "MocZasilacza": 450,
     "Gwarancja": 36,
-    "Cena": 1999
+    "Cena": 1799
   },
   {
     "idKartyGraficzne": 4,
@@ -49,7 +49,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1408,
     "MocZasilacza": 450,
     "Gwarancja": 36,
-    "Cena": 1999
+    "Cena": 1649
   },
   {
     "idKartyGraficzne": 5,
@@ -62,7 +62,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1408,
     "MocZasilacza": 450,
     "Gwarancja": 36,
-    "Cena": 2099
+    "Cena": 1699
   },
   {
     "idKartyGraficzne": 6,
@@ -75,7 +75,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 2560,
     "MocZasilacza": 450,
     "Gwarancja": 36,
-    "Cena": 2199
+    "Cena": 2099
   },
   {
     "idKartyGraficzne": 7,
@@ -88,7 +88,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 2176,
     "MocZasilacza": 500,
     "Gwarancja": 36,
-    "Cena": 2599
+    "Cena": 1999
   },
   {
     "idKartyGraficzne": 8,
@@ -101,7 +101,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 3584,
     "MocZasilacza": 550,
     "Gwarancja": 36,
-    "Cena": 3099
+    "Cena": 2899
   },
   {
     "idKartyGraficzne": 9,
@@ -114,7 +114,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 3584,
     "MocZasilacza": 650,
     "Gwarancja": 36,
-    "Cena": 3399
+    "Cena": 2999
   },
   {
     "idKartyGraficzne": 10,
@@ -127,7 +127,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 4864,
     "MocZasilacza": 600,
     "Gwarancja": 36,
-    "Cena": 3499
+    "Cena": 3199
   },
   {
     "idKartyGraficzne": 11,
@@ -140,7 +140,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 5888,
     "MocZasilacza": 650,
     "Gwarancja": 36,
-    "Cena": 4299
+    "Cena": 3699
   },
   {
     "idKartyGraficzne": 12,
@@ -153,7 +153,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 6144,
     "MocZasilacza": 750,
     "Gwarancja": 36,
-    "Cena": 4599
+    "Cena": 4099
   },
   {
     "idKartyGraficzne": 13,
@@ -166,7 +166,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 6144,
     "MocZasilacza": 750,
     "Gwarancja": 36,
-    "Cena": 4799
+    "Cena": 4199
   },
   {
     "idKartyGraficzne": 14,
@@ -179,7 +179,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 8704,
     "MocZasilacza": 750,
     "Gwarancja": 36,
-    "Cena": 5799
+    "Cena": 4999
   },
   {
     "idKartyGraficzne": 15,
@@ -192,7 +192,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1024,
     "MocZasilacza": 400,
     "Gwarancja": 36,
-    "Cena": 969
+    "Cena": 899
   },
   {
     "idKartyGraficzne": 16,
@@ -205,7 +205,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1792,
     "MocZasilacza": 500,
     "Gwarancja": 36,
-    "Cena": 2029
+    "Cena": 1799
   },
   {
     "idKartyGraficzne": 17,
@@ -218,7 +218,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1024,
     "MocZasilacza": 400,
     "Gwarancja": 36,
-    "Cena": 1199
+    "Cena": 999
   },
   {
     "idKartyGraficzne": 18,
@@ -231,7 +231,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1024,
     "MocZasilacza": 500,
     "Gwarancja": 36,
-    "Cena": 1259
+    "Cena": 1099
   },
   {
     "idKartyGraficzne": 19,
@@ -244,7 +244,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 2048,
     "MocZasilacza": 500,
     "Gwarancja": 36,
-    "Cena": 2499
+    "Cena": 1999
   },
   {
     "idKartyGraficzne": 20,
@@ -257,7 +257,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 2048,
     "MocZasilacza": 750,
     "Gwarancja": 36,
-    "Cena": 2299
+    "Cena": 2099
   },
   {
     "idKartyGraficzne": 21,
@@ -270,7 +270,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1024,
     "MocZasilacza": 500,
     "Gwarancja": 36,
-    "Cena": 1079
+    "Cena": 979
   },
   {
     "idKartyGraficzne": 22,
@@ -283,7 +283,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 4608,
     "MocZasilacza": 750,
     "Gwarancja": 36,
-    "Cena": 4909
+    "Cena": 4399
   },
   {
     "idKartyGraficzne": 23,
@@ -296,7 +296,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1024,
     "MocZasilacza": 400,
     "Gwarancja": 36,
-    "Cena": 1499
+    "Cena": 1199
   },
   {
     "idKartyGraficzne": 24,
@@ -309,7 +309,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1792,
     "MocZasilacza": 500,
     "Gwarancja": 36,
-    "Cena": 2299
+    "Cena": 1899
   },
   {
     "idKartyGraficzne": 25,
@@ -322,7 +322,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 1792,
     "MocZasilacza": 500,
     "Gwarancja": 36,
-    "Cena": 1999
+    "Cena": 1799
   },
   {
     "idKartyGraficzne": 26,
@@ -348,7 +348,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 4352,
     "MocZasilacza": 750,
     "Gwarancja": 36,
-    "Cena": 2899
+    "Cena": 2699
   },
   {
     "idKartyGraficzne": 28,
@@ -361,7 +361,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 9728,
     "MocZasilacza": 750,
     "Gwarancja": 36,
-    "Cena": 7299
+    "Cena": 7199
   },
   {
     "idKartyGraficzne": 29,
@@ -387,7 +387,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 5376,
     "MocZasilacza": 750,
     "Gwarancja": 36,
-    "Cena": 5499
+    "Cena": 5199
   },
   {
     "idKartyGraficzne": 31,
@@ -400,7 +400,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 7680,
     "MocZasilacza": 750,
     "Gwarancja": 36,
-    "Cena": 4099
+    "Cena": 3799
   },
   {
     "idKartyGraficzne": 32,
@@ -426,7 +426,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 2048,
     "MocZasilacza": 450,
     "Gwarancja": 36,
-    "Cena": 1599
+    "Cena": 1499
   },
   {
     "idKartyGraficzne": 34,
@@ -439,7 +439,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 4864,
     "MocZasilacza": 650,
     "Gwarancja": 36,
-    "Cena": 2199
+    "Cena": 2299
   },
   {
     "idKartyGraficzne": 35,
@@ -452,7 +452,7 @@ export const graphicsCards = [
     "RdzenieCUDA": 2560,
     "MocZasilacza": 450,
     "Gwarancja": 36,
-    "Cena": 2199
+    "Cena": 1999
   },
   {
     "idKartyGraficzne": 36,
