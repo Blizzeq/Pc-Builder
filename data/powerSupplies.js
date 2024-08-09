@@ -27,7 +27,7 @@ export const powerSupplies = [
     "Moc": 750,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 219
+    "Cena": 450
   },
   {
     "idzasilacze": 4,
@@ -97,7 +97,7 @@ export const powerSupplies = [
     "Moc": 750,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 149
+    "Cena": 550
   },
   {
     "idzasilacze": 11,
@@ -107,7 +107,7 @@ export const powerSupplies = [
     "Moc": 850,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 189
+    "Cena": 900
   },
   {
     "idzasilacze": 12,
@@ -117,7 +117,7 @@ export const powerSupplies = [
     "Moc": 1000,
     "Standard": "ATX",
     "Sprawnosc": 7,
-    "Cena": 299
+    "Cena": 1100
   },
   {
     "idzasilacze": 13,
@@ -127,7 +127,7 @@ export const powerSupplies = [
     "Moc": 750,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 139
+    "Cena": 600
   },
   {
     "idzasilacze": 14,
@@ -137,7 +137,7 @@ export const powerSupplies = [
     "Moc": 1000,
     "Standard": "ATX",
     "Sprawnosc": 7,
-    "Cena": 329
+    "Cena": 1200
   },
   {
     "idzasilacze": 15,
@@ -147,7 +147,7 @@ export const powerSupplies = [
     "Moc": 1000,
     "Standard": "ATX",
     "Sprawnosc": 7,
-    "Cena": 259
+    "Cena": 1000
   },
   {
     "idzasilacze": 16,
@@ -157,7 +157,7 @@ export const powerSupplies = [
     "Moc": 750,
     "Standard": "ATX",
     "Sprawnosc": 1,
-    "Cena": 99
+    "Cena": 350
   },
   {
     "idzasilacze": 17,
@@ -167,7 +167,7 @@ export const powerSupplies = [
     "Moc": 1200,
     "Standard": "ATX",
     "Sprawnosc": 7,
-    "Cena": 299
+    "Cena": 1100
   },
   {
     "idzasilacze": 18,
@@ -177,7 +177,7 @@ export const powerSupplies = [
     "Moc": 850,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 179
+    "Cena": 600
   },
   {
     "idzasilacze": 19,
@@ -187,7 +187,7 @@ export const powerSupplies = [
     "Moc": 1000,
     "Standard": "SFX",
     "Sprawnosc": 7,
-    "Cena": 349
+    "Cena": 1200
   },
   {
     "idzasilacze": 20,
@@ -197,7 +197,7 @@ export const powerSupplies = [
     "Moc": 650,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 89
+    "Cena": 350
   },
   {
     "idzasilacze": 21,
@@ -207,7 +207,7 @@ export const powerSupplies = [
     "Moc": 1600,
     "Standard": "ATX",
     "Sprawnosc": 7,
-    "Cena": 459
+    "Cena": 2700
   },
   {
     "idzasilacze": 22,
@@ -217,7 +217,7 @@ export const powerSupplies = [
     "Moc": 850,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 149
+    "Cena": 550
   },
   {
     "idzasilacze": 23,
@@ -227,7 +227,7 @@ export const powerSupplies = [
     "Moc": 850,
     "Standard": "ATX",
     "Sprawnosc": 7,
-    "Cena": 199
+    "Cena": 800
   },
   {
     "idzasilacze": 24,
@@ -237,7 +237,7 @@ export const powerSupplies = [
     "Moc": 1600,
     "Standard": "ATX",
     "Sprawnosc": 7,
-    "Cena": 399
+    "Cena": 1700
   },
   {
     "idzasilacze": 25,
@@ -247,7 +247,7 @@ export const powerSupplies = [
     "Moc": 850,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 159
+    "Cena": 500
   },
   {
     "idzasilacze": 26,
@@ -257,7 +257,7 @@ export const powerSupplies = [
     "Moc": 850,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 129
+    "Cena": 600
   },
   {
     "idzasilacze": 27,
@@ -267,7 +267,7 @@ export const powerSupplies = [
     "Moc": 1500,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 379
+    "Cena": 1500
   },
   {
     "idzasilacze": 28,
@@ -277,7 +277,7 @@ export const powerSupplies = [
     "Moc": 850,
     "Standard": "ATX",
     "Sprawnosc": 7,
-    "Cena": 249
+    "Cena": 1200
   },
   {
     "idzasilacze": 29,
@@ -287,7 +287,7 @@ export const powerSupplies = [
     "Moc": 750,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 139
+    "Cena": 600
   },
   {
     "idzasilacze": 30,
@@ -297,6 +297,6 @@ export const powerSupplies = [
     "Moc": 850,
     "Standard": "ATX",
     "Sprawnosc": 5,
-    "Cena": 179
+    "Cena": 700
   }
 ]

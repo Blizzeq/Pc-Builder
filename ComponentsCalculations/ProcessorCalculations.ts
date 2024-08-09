@@ -7,7 +7,7 @@ export const useProcessorCalculations = () => {
     const [DaneIntegraProcesor, setDaneIntegraProcesor] = useState(50);
     const [DanePodkrecanieProcesor, setDanePodkrecanieProcesor] = useState(50);
     const [DaneOszczednoscProcesor, setDaneOszczednoscProcesor] = useState(50);
-    const [DaneCenaProcesor, setDaneCenaProcesor] = useState(2019);
+    const [DaneCenaProcesor, setDaneCenaProcesor] = useState(2094);
 
     const [MAXiloscRdzeniProcesor, setMAXiloscRdzeniProcesor] = useState(0);
     const [MAXIntegraProcesor, setMAXIntegraProcesor] = useState(0);

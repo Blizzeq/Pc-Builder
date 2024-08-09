@@ -376,12 +376,6 @@ const Obliczenia = () => {
         metodaSAWObudowa
     } = useCaseCalculations();
 
-    let idProcesor = 0;
-
-    let idKartaGraficzna = 0;
-
-    let idPlytaGlowna = 0;
-
 
     let licznikWynikow = function () {
         const liczbaWynikow = document.querySelectorAll('.KartaWynik').length;
@@ -1149,12 +1143,12 @@ const Obliczenia = () => {
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                                 {listaProcesor(tablicaTOPProcesor, DaneCenaProcesor)}
                                 {listaKartaGraficzna(tablicaTOPKartaGraficzna, DaneCenaKartaGraficzna)}
-                                {listaPlytaGlowna(tablicaTOPPlytaGlowna, tablicaTOPProcesor, idProcesor, DaneCenaPlytaGlowna)}
-                                {listaPamiecRam(tablicaTOPPamiecRam, tablicaTOPPlytaGlowna, idPlytaGlowna, DaneCenaPamiecRam)}
-                                {listaZasilacze(tablicaTOPZasilacz, tablicaTOPKartaGraficzna, idKartaGraficzna, DaneCenaZasilacz)}
+                                {listaPlytaGlowna(tablicaTOPPlytaGlowna, tablicaTOPProcesor, DaneCenaPlytaGlowna, DaneCenaProcesor)}
+                                {listaPamiecRam(tablicaTOPPamiecRam, tablicaTOPPlytaGlowna, DaneCenaPamiecRam, tablicaTOPProcesor, DaneCenaPlytaGlowna, DaneCenaProcesor)}
+                                {listaZasilacze(tablicaTOPZasilacz, tablicaTOPKartaGraficzna, DaneCenaZasilacz, DaneCenaKartaGraficzna)}
                                 {listaDyskiSSD(tablicaTOPDyskSSD, DaneCenaDyskSSD)}
                                 {listaDyskiHDD(tablicaTOPDyskHDD, DaneCenaDyskHDD)}
-                                {listaObudowa(tablicaTOPObudowa, tablicaTOPPlytaGlowna, idPlytaGlowna, DaneCenaObudowa)}
+                                {listaObudowa(tablicaTOPObudowa, tablicaTOPPlytaGlowna, DaneCenaObudowa, tablicaTOPProcesor, DaneCenaPlytaGlowna, DaneCenaProcesor)}
                             </div>
                         </div>
                     </div>

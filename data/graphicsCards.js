@@ -528,7 +528,7 @@ export const graphicsCards = [
     "RodzajPamieci": "GDDR6",
     "Taktowanie": 2491,
     "RdzenieCUDA": 1792,
-    "MocZasilacza": 550,
+    "MocZasilacza": 120,
     "Gwarancja": 36,
     "Cena": 1799
   }

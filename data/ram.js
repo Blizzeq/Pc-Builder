@@ -106,7 +106,7 @@ export const ram = [
     "Taktowanie": 6000,
     "Opoznienie": 36,
     "LiczbaKosci": 2,
-    "Cena": 249,
+    "Cena": 1200,
     "IloscPamieci": 32
   },
   {
@@ -116,7 +116,7 @@ export const ram = [
     "Taktowanie": 4800,
     "Opoznienie": 40,
     "LiczbaKosci": 2,
-    "Cena": 189,
+    "Cena": 600,
     "IloscPamieci": 32
   },
   {
@@ -126,7 +126,7 @@ export const ram = [
     "Taktowanie": 5200,
     "Opoznienie": 38,
     "LiczbaKosci": 2,
-    "Cena": 649,
+    "Cena": 1300,
     "IloscPamieci": 64
   },
   {
@@ -136,7 +136,7 @@ export const ram = [
     "Taktowanie": 6200,
     "Opoznienie": 36,
     "LiczbaKosci": 2,
-    "Cena": 279,
+    "Cena": 1100,
     "IloscPamieci": 32
   },
   {
@@ -146,7 +146,7 @@ export const ram = [
     "Taktowanie": 6400,
     "Opoznienie": 32,
     "LiczbaKosci": 2,
-    "Cena": 339,
+    "Cena": 2500,
     "IloscPamieci": 96
   },
   {
@@ -156,7 +156,7 @@ export const ram = [
     "Taktowanie": 4800,
     "Opoznienie": 40,
     "LiczbaKosci": 2,
-    "Cena": 129,
+    "Cena": 500,
     "IloscPamieci": 32
   },
   {
@@ -166,7 +166,7 @@ export const ram = [
     "Taktowanie": 5200,
     "Opoznienie": 38,
     "LiczbaKosci": 2,
-    "Cena": 319,
+    "Cena": 900,
     "IloscPamieci": 32
   },
   {
@@ -176,7 +176,7 @@ export const ram = [
     "Taktowanie": 6000,
     "Opoznienie": 36,
     "LiczbaKosci": 2,
-    "Cena": 299,
+    "Cena": 1800,
     "IloscPamieci": 64
   },
   {
@@ -186,7 +186,7 @@ export const ram = [
     "Taktowanie": 6000,
     "Opoznienie": 36,
     "LiczbaKosci": 2,
-    "Cena": 229,
+    "Cena": 1100,
     "IloscPamieci": 32
   },
   {
@@ -196,7 +196,7 @@ export const ram = [
     "Taktowanie": 7200,
     "Opoznienie": 38,
     "LiczbaKosci": 2,
-    "Cena": 399,
+    "Cena": 1200,
     "IloscPamieci": 32
   },
   {
@@ -206,7 +206,7 @@ export const ram = [
     "Taktowanie": 6000,
     "Opoznienie": 36,
     "LiczbaKosci": 2,
-    "Cena": 299,
+    "Cena": 650,
     "IloscPamieci": 32
   },
   {
@@ -216,7 +216,7 @@ export const ram = [
     "Taktowanie": 3200,
     "Opoznienie": 16,
     "LiczbaKosci": 2,
-    "Cena": 249,
+    "Cena": 450,
     "IloscPamieci": 32
   },
   {
@@ -226,7 +226,7 @@ export const ram = [
     "Taktowanie": 3200,
     "Opoznienie": 16,
     "LiczbaKosci": 2,
-    "Cena": 159,
+    "Cena": 350,
     "IloscPamieci": 16
   },
   {
@@ -236,7 +236,7 @@ export const ram = [
     "Taktowanie": 3600,
     "Opoznienie": 18,
     "LiczbaKosci": 2,
-    "Cena": 179,
+    "Cena": 370,
     "IloscPamieci": 16
   },
   {
@@ -246,7 +246,7 @@ export const ram = [
     "Taktowanie": 4000,
     "Opoznienie": 20,
     "LiczbaKosci": 2,
-    "Cena": 299,
+    "Cena": 650,
     "IloscPamieci": 32
   },
   {
@@ -256,7 +256,7 @@ export const ram = [
     "Taktowanie": 3600,
     "Opoznienie": 18,
     "LiczbaKosci": 2,
-    "Cena": 399,
+    "Cena": 1500,
     "IloscPamieci": 64
   },
   {
@@ -266,7 +266,7 @@ export const ram = [
     "Taktowanie": 4000,
     "Opoznienie": 18,
     "LiczbaKosci": 2,
-    "Cena": 449,
+    "Cena": 1900,
     "IloscPamieci": 64
   },
   {
@@ -276,7 +276,7 @@ export const ram = [
     "Taktowanie": 3600,
     "Opoznienie": 18,
     "LiczbaKosci": 2,
-    "Cena": 179,
+    "Cena": 550,
     "IloscPamieci": 32
   },
   {
@@ -286,7 +286,7 @@ export const ram = [
     "Taktowanie": 4400,
     "Opoznienie": 19,
     "LiczbaKosci": 2,
-    "Cena": 329,
+    "Cena": 850,
     "IloscPamieci": 32
   },
   {
@@ -296,7 +296,7 @@ export const ram = [
     "Taktowanie": 4400,
     "Opoznienie": 19,
     "LiczbaKosci": 2,
-    "Cena": 349,
+    "Cena": 800,
     "IloscPamieci": 32
   }
 ]

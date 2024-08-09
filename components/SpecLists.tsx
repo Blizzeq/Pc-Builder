@@ -1,6 +1,6 @@
 import React from 'react';
 import SpecCard from './SpecCard';
-import { Processor, GraphicsCard, Motherboard, RAM, PowerSupply, SSD, HDD, Case } from "@/types";
+import {Processor, GraphicsCard, Motherboard, RAM, PowerSupply, SSD, HDD, Case} from "@/types";
 
 export const listaProcesor = (tablicaTOPProcesor: Processor[], DaneCenaProcesor: number) => {
     const procesor = tablicaTOPProcesor.find((p: Processor) => p.Cena <= DaneCenaProcesor);
@@ -40,11 +40,15 @@ export const listaKartaGraficzna = (tablicaTOPKartaGraficzna: GraphicsCard[], Da
     return <SpecCard title="Graphics Card" details={details}/>;
 };
 
-export const listaPlytaGlowna = (tablicaTOPPlytaGlowna: Motherboard[], tablicaTOPProcesor: Processor[], idProcesor: number, DaneCenaPlytaGlowna: number) => {
+export const listaPlytaGlowna = (tablicaTOPPlytaGlowna: Motherboard[], tablicaTOPProcesor: Processor[], DaneCenaPlytaGlowna: number, DaneCenaProcesor: number) => {
+    const procesor = tablicaTOPProcesor.find((p: Processor) => p.Cena <= DaneCenaProcesor);
+    if (!procesor) return null;
+
     const plyta = tablicaTOPPlytaGlowna.find((plyta: Motherboard) =>
-        plyta.Gniazdo === tablicaTOPProcesor[idProcesor].Socket && plyta.Cena <= DaneCenaPlytaGlowna
+        plyta.Gniazdo === procesor.Socket && plyta.Cena <= DaneCenaPlytaGlowna
     );
     if (!plyta) return null;
+
 
     const details = [
         `Manufacturer: ${plyta.Producent} ${plyta.Model}`,
@@ -59,9 +63,17 @@ export const listaPlytaGlowna = (tablicaTOPPlytaGlowna: Motherboard[], tablicaTO
     return <SpecCard title="Motherboard" details={details}/>;
 };
 
-export const listaPamiecRam = (tablicaTOPPamiecRam: RAM[], tablicaTOPPlytaGlowna: Motherboard[], idPlytaGlowna: number, DaneCenaPamiecRam: number) => {
+export const listaPamiecRam = (tablicaTOPPamiecRam: RAM[], tablicaTOPPlytaGlowna: Motherboard[], DaneCenaPamiecRam: number, tablicaTOPProcesor: Processor[], DaneCenaPlytaGlowna: number, DaneCenaProcesor: number) => {
+    const procesor = tablicaTOPProcesor.find((p: Processor) => p.Cena <= DaneCenaProcesor);
+    if (!procesor) return null;
+
+    const plyta = tablicaTOPPlytaGlowna.find((plyta: Motherboard) =>
+        plyta.Gniazdo === procesor.Socket && plyta.Cena <= DaneCenaPlytaGlowna
+    );
+    if (!plyta) return null;
+
     const pamiec = tablicaTOPPamiecRam.find((pamiec: RAM) =>
-        tablicaTOPPlytaGlowna[idPlytaGlowna].LiczbaWejscRam >= pamiec.LiczbaKosci && pamiec.Cena <= DaneCenaPamiecRam
+        plyta.LiczbaWejscRam >= pamiec.LiczbaKosci && pamiec.Cena <= DaneCenaPamiecRam
     );
     if (!pamiec) return null;
 
@@ -76,9 +88,12 @@ export const listaPamiecRam = (tablicaTOPPamiecRam: RAM[], tablicaTOPPlytaGlowna
     return <SpecCard title="RAM" details={details}/>;
 };
 
-export const listaZasilacze = (tablicaTOPZasilacz: PowerSupply[], tablicaTOPKartaGraficzna: GraphicsCard[], idKartaGraficzna: number, DaneCenaZasilacz: number) => {
+export const listaZasilacze = (tablicaTOPZasilacz: PowerSupply[], tablicaTOPKartaGraficzna: GraphicsCard[],  DaneCenaZasilacz: number, DaneCenaKartaGraficzna: number) => {
+    const karta = tablicaTOPKartaGraficzna.find((k: GraphicsCard) => k.Cena <= DaneCenaKartaGraficzna);
+    if (!karta) return null;
+
     const zasilacz = tablicaTOPZasilacz.find((zasilacz: PowerSupply) =>
-        zasilacz.Moc >= tablicaTOPKartaGraficzna[idKartaGraficzna].MocZasilacza && zasilacz.Cena <= DaneCenaZasilacz
+        zasilacz.Moc >= karta.MocZasilacza && zasilacz.Cena <= DaneCenaZasilacz
     );
     if (!zasilacz) return null;
 
@@ -121,9 +136,16 @@ export const listaDyskiHDD = (tablicaTOPDyskHDD: HDD[], DaneCenaDyskHDD: number)
     return <SpecCard title="HDD" details={details}/>;
 };
 
-export const listaObudowa = (tablicaTOPObudowa: Case[], tablicaTOPPlytaGlowna: Motherboard[], idPlytaGlowna: number, DaneCenaObudowa: number) => {
+export const listaObudowa = (tablicaTOPObudowa: Case[], tablicaTOPPlytaGlowna: Motherboard[], DaneCenaObudowa: number, tablicaTOPProcesor:Processor[], DaneCenaProcesor: number, DaneCenaPlytaGlowna: number ) => {
+    const procesor = tablicaTOPProcesor.find((p: Processor) => p.Cena <= DaneCenaProcesor);
+    if (!procesor) return null;
+
+    const plyta = tablicaTOPPlytaGlowna.find((plyta: Motherboard) =>
+        plyta.Gniazdo === procesor.Socket && plyta.Cena <= DaneCenaPlytaGlowna
+    );
+    if (!plyta) return null;
     const obudowa = tablicaTOPObudowa.find((obudowa: Case) =>
-        obudowa.Wielkosc >= tablicaTOPPlytaGlowna[idPlytaGlowna].Wielkosc && obudowa.Cena <= DaneCenaObudowa
+        obudowa.Standard === plyta.Format && obudowa.Cena <= DaneCenaObudowa
     );
     if (!obudowa) return null;
 
@@ -136,6 +158,5 @@ export const listaObudowa = (tablicaTOPObudowa: Case[], tablicaTOPPlytaGlowna: M
         `Glass side panel: ${obudowa.Szklo === 1 ? "Yes" : "No"}`,
         `Price: ${obudowa.Cena} PLN`
     ];
-
     return <SpecCard title="Case" details={details}/>;
 };

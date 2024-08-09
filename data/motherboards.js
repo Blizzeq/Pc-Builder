@@ -8,7 +8,7 @@ export const motherboards = [
         "LiczbaWejscRam": 2,
         "ZlaczaSATA": 4,
         "Format": "mATX",
-        "Cena": 309,
+        "Cena": 400 ,
         "Wielkosc": 3
     },
     {
@@ -20,7 +20,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "mATX",
-        "Cena": 389,
+        "Cena": 450,
         "Wielkosc": 3
     },
     {
@@ -32,7 +32,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "mATX",
-        "Cena": 469,
+        "Cena": 500,
         "Wielkosc": 3
     },
     {
@@ -44,7 +44,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 4,
         "Format": "mATX",
-        "Cena": 719,
+        "Cena": 800,
         "Wielkosc": 3
     },
     {
@@ -56,7 +56,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "mATX",
-        "Cena": 739,
+        "Cena": 850,
         "Wielkosc": 3
     },
     {
@@ -68,7 +68,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 1049,
+        "Cena": 1150,
         "Wielkosc": 5
     },
     {
@@ -80,7 +80,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 4,
         "Format": "ATX",
-        "Cena": 419,
+        "Cena": 450,
         "Wielkosc": 5
     },
     {
@@ -92,7 +92,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 629,
+        "Cena": 650,
         "Wielkosc": 5
     },
     {
@@ -104,7 +104,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 579,
+        "Cena": 600,
         "Wielkosc": 5
     },
     {
@@ -116,7 +116,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 4,
         "Format": "mATX",
-        "Cena": 939,
+        "Cena": 950,
         "Wielkosc": 3
     },
     {
@@ -128,7 +128,7 @@ export const motherboards = [
         "LiczbaWejscRam": 2,
         "ZlaczaSATA": 4,
         "Format": "mATX",
-        "Cena": 579,
+        "Cena": 600,
         "Wielkosc": 3
     },
     {
@@ -140,7 +140,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 959,
+        "Cena": 1000,
         "Wielkosc": 5
     },
     {
@@ -152,7 +152,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 4,
         "Format": "mATX",
-        "Cena": 639,
+        "Cena": 650,
         "Wielkosc": 3
     },
     {
@@ -164,7 +164,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 4,
         "Format": "ATX",
-        "Cena": 1299,
+        "Cena": 1300,
         "Wielkosc": 5
     },
     {
@@ -176,7 +176,7 @@ export const motherboards = [
         "LiczbaWejscRam": 8,
         "ZlaczaSATA": 8,
         "Format": "ATX",
-        "Cena": 1889,
+        "Cena": 1900,
         "Wielkosc": 5
     },
     {
@@ -200,7 +200,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 859,
+        "Cena": 900,
         "Wielkosc": 5
     },
     {
@@ -248,7 +248,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 400,
+        "Cena": 200,
         "Wielkosc": 5
     },
     {
@@ -260,7 +260,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "E-ATX",
-        "Cena": 599,
+        "Cena": 2600,
         "Wielkosc": 5
     },
     {
@@ -272,7 +272,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 499,
+        "Cena": 2000,
         "Wielkosc": 5
     },
     {
@@ -284,7 +284,7 @@ export const motherboards = [
         "LiczbaWejscRam": 2,
         "ZlaczaSATA": 4,
         "Format": "Mini-ITX",
-        "Cena": 349,
+        "Cena": 1500,
         "Wielkosc": 3
     },
     {
@@ -296,7 +296,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 8,
         "Format": "ATX",
-        "Cena": 299,
+        "Cena": 1500,
         "Wielkosc": 5
     },
     {
@@ -308,7 +308,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 329,
+        "Cena": 1700,
         "Wielkosc": 5
     },
     {
@@ -320,7 +320,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 469,
+        "Cena": 1800,
         "Wielkosc": 5
     },
     {
@@ -332,7 +332,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 8,
         "Format": "E-ATX",
-        "Cena": 699,
+        "Cena": 3200,
         "Wielkosc": 5
     },
     {
@@ -344,7 +344,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 399,
+        "Cena": 1600,
         "Wielkosc": 5
     },
     {
@@ -356,7 +356,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 249,
+        "Cena": 1000,
         "Wielkosc": 5
     },
     {
@@ -368,7 +368,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 4,
         "Format": "mATX",
-        "Cena": 199,
+        "Cena": 900,
         "Wielkosc": 3
     },
     {
@@ -380,7 +380,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 179,
+        "Cena": 800,
         "Wielkosc": 5
     },
     {
@@ -392,7 +392,7 @@ export const motherboards = [
         "LiczbaWejscRam": 2,
         "ZlaczaSATA": 4,
         "Format": "Mini-ITX",
-        "Cena": 299,
+        "Cena": 1600,
         "Wielkosc": 3
     },
     {
@@ -404,7 +404,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 379,
+        "Cena": 1800,
         "Wielkosc": 5
     },
     {
@@ -416,7 +416,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 6,
         "Format": "ATX",
-        "Cena": 169,
+        "Cena": 1200,
         "Wielkosc": 5
     },
     {
@@ -428,7 +428,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 4,
         "Format": "ATX",
-        "Cena": 289,
+        "Cena": 1300,
         "Wielkosc": 5
     },
     {
@@ -440,7 +440,7 @@ export const motherboards = [
         "LiczbaWejscRam": 4,
         "ZlaczaSATA": 8,
         "Format": "ATX",
-        "Cena": 429,
+        "Cena": 2200,
         "Wielkosc": 5
     },
 ]
