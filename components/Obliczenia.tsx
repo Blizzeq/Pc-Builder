@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, {useEffect, useState, useRef, useCallback} from 'react';
 import { cases } from '@/data/cases';
 import { processors } from '@/data/processors';
 import { powerSupplies } from '@/data/powerSupplies';
@@ -57,7 +57,7 @@ const Obliczenia = () => {
 
     const buttonRef = useRef<HTMLButtonElement>(null);
 
-    const zapiszDanedoTablicy = () => {
+    const zapiszDanedoTablicy = useCallback(() => {
         try {
             cases.forEach(item => arrayObudowy.push(item));
             processors.forEach(item => arrayProcesory.push(item));
@@ -72,7 +72,7 @@ const Obliczenia = () => {
         } catch (error) {
             console.error(error);
         }
-    };
+    }, []);
 
 
     const WyszukajMAXMINWartosc = () => {
@@ -377,10 +377,10 @@ const Obliczenia = () => {
     } = useCaseCalculations();
 
 
-    let licznikWynikow = function () {
+    const licznikWynikow = useCallback(() => {
         const liczbaWynikow = document.querySelectorAll('.KartaWynik').length;
         setIleWynikow(liczbaWynikow);
-    };
+    }, []);
 
     useEffect(() => {
         licznikWynikow()
@@ -388,9 +388,9 @@ const Obliczenia = () => {
 
     useEffect(() => {
         zapiszDanedoTablicy();
-    }, [licznikWalidacja1, licznikWalidacja2, licznikWalidacja3, licznikWalidacja4, licznikWalidacja5, licznikWalidacja6, licznikWalidacja7, licznikWalidacja8, czyWyszukano]);
+    }, [zapiszDanedoTablicy, licznikWalidacja1, licznikWalidacja2, licznikWalidacja3, licznikWalidacja4, licznikWalidacja5, licznikWalidacja6, licznikWalidacja7, licznikWalidacja8, czyWyszukano]);
 
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const handleKeyDown = useCallback((event: KeyboardEvent) => {
         if (event.key === 'Enter') {
             const currentTabIndex = parseInt(verticalActive.replace('tab', ''));
             if (currentTabIndex === 0 && licznikWalidacja1 === 0) {
@@ -411,14 +411,14 @@ const Obliczenia = () => {
                 handleVerticalClick(currentTabIndex, setLicznikWalidacja8);
             }
         }
-    };
+    }, [verticalActive, licznikWalidacja1, licznikWalidacja2, licznikWalidacja3, licznikWalidacja4, licznikWalidacja5, licznikWalidacja6, licznikWalidacja7, licznikWalidacja8]);
 
     useEffect(() => {
         window.addEventListener('keydown', handleKeyDown);
         return () => {
             window.removeEventListener('keydown', handleKeyDown);
         };
-    }, [verticalActive, licznikWalidacja1, licznikWalidacja2, licznikWalidacja3, licznikWalidacja4, licznikWalidacja5, licznikWalidacja6, licznikWalidacja7, licznikWalidacja8]);
+    }, [handleKeyDown]);
 
     const handleSearch = () => {
         zapiszDanedoTablicy();
@@ -549,7 +549,7 @@ const Obliczenia = () => {
                             <p className="text-gray-600 mt-2">
                                 Our interactive application makes it easy to configure your computer, allowing you to
                                 focus
-                                on what's important – getting the best performance for your tasks.
+                                on what&apos;s important – getting the best performance for your tasks.
                             </p>
                             <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-2">Our Features</h3>
                             <ul className="list-disc list-inside text-gray-600">
@@ -561,12 +561,12 @@ const Obliczenia = () => {
                             </ul>
                             <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-2">Customer Testimonials</h3>
                             <p className="text-gray-600 mt-2">
-                                "The best PC building experience I've ever had! The recommendations were spot on and the
-                                performance is incredible." - John Doe
+                                &quot;The best PC building experience I&apos;ve ever had! The recommendations were spot on and the
+                                performance is incredible.&quot; - John Doe
                             </p>
                             <p className="text-gray-600 mt-2">
-                                "I loved the ease of use and the expert advice. My new computer handles all my tasks
-                                effortlessly." - Jane Smith
+                                &quot;I loved the ease of use and the expert advice. My new computer handles all my tasks
+                                effortlessly.&quot; - Jane Smith
                             </p>
                             <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-2">Our Commitment</h3>
                             <p className="text-gray-600 mt-2">
@@ -578,7 +578,7 @@ const Obliczenia = () => {
                             <p className="text-gray-600 mt-2">
                                 Have any questions? Reach out to our support team at support@custompcbuilder.com or call
                                 us
-                                at (123) 456-7890. We're here to help!
+                                at (123) 456-7890. We&apos;re here to help!
                             </p>
                         </div>
                         <ScrollBar />
