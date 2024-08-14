@@ -549,7 +549,7 @@ const Obliczenia = () => {
                             <p className="text-gray-600 mt-2">
                                 Our interactive application makes it easy to configure your computer, allowing you to
                                 focus
-                                on what's important – getting the best performance for your tasks.
+                                on what&apos;s important – getting the best performance for your tasks.
                             </p>
                             <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-2">Our Features</h3>
                             <ul className="list-disc list-inside text-gray-600">
@@ -561,12 +561,14 @@ const Obliczenia = () => {
                             </ul>
                             <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-2">Customer Testimonials</h3>
                             <p className="text-gray-600 mt-2">
-                                "The best PC building experience I've ever had! The recommendations were spot on and the
-                                performance is incredible." - John Doe
+                                &quot;The best PC building experience I&apos;ve ever had! The recommendations were spot
+                                on and the
+                                performance is incredible.&quot; - John Doe
                             </p>
                             <p className="text-gray-600 mt-2">
-                                "I loved the ease of use and the expert advice. My new computer handles all my tasks
-                                effortlessly." - Jane Smith
+                                &quot;I loved the ease of use and the expert advice. My new computer handles all my
+                                tasks
+                                effortlessly.&quot; - Jane Smith
                             </p>
                             <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-2">Our Commitment</h3>
                             <p className="text-gray-600 mt-2">
@@ -578,10 +580,10 @@ const Obliczenia = () => {
                             <p className="text-gray-600 mt-2">
                                 Have any questions? Reach out to our support team at support@custompcbuilder.com or call
                                 us
-                                at (123) 456-7890. We're here to help!
+                                at (123) 456-7890. We&apos;re here to help!
                             </p>
                         </div>
-                        <ScrollBar />
+                        <ScrollBar/>
                     </ScrollArea>
                 </motion.div>
 
@@ -607,7 +609,7 @@ const Obliczenia = () => {
                             }].map((card, index) => (
                             <CarouselItem key={index} className="min-w-full">
                                 <motion.div initial="hidden" animate="visible" variants={fadeIn}
-                                            transition={{ duration: 0.5, delay: index * 0.2 }}>
+                                            transition={{duration: 0.5, delay: index * 0.2}}>
                                     <Card
                                         className="flex flex-col items-center text-center bg-gray-100 shadow-lg rounded-lg p-6 h-full">
                                         <CardHeader
@@ -621,7 +623,7 @@ const Obliczenia = () => {
                                         <CardContent
                                             className="flex flex-col items-center justify-center flex-grow">
                                             <Image src={card.image} alt={card.title} width={128} height={128}
-                                                   className="mt-4 object-cover rounded-full" />
+                                                   className="mt-4 object-cover rounded-full"/>
                                             <Button onClick={zapiszDanedoTablicy} className="mt-4" variant={'tan'}>
                                                 {card.button}
                                             </Button>
