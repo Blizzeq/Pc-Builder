@@ -71,6 +71,7 @@ const Obliczenia = () => {
             WyszukajMAXMINWartosc();
         } catch (error) {
             console.error(error);
+
         }
     };
 
