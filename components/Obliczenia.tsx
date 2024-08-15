@@ -7,7 +7,6 @@ import { ram } from '@/data/ram';
 import { graphicsCards } from '@/data/graphicsCards';
 import { ssds } from '@/data/ssds';
 import { hdds } from '@/data/hdds';
-import { Case, GraphicsCard, HDD, Motherboard, PowerSupply, Processor, RAM, SSD } from "@/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -495,7 +494,7 @@ const Obliczenia = () => {
                     initial="hidden"
                     animate="visible"
                     variants={fadeIn}
-                    transition={{ duration: 0.5 }}
+                    transition={{duration: 0.5}}
                 >
                     {[{
                         title: "Personal Computer Configuration",
@@ -515,20 +514,23 @@ const Obliczenia = () => {
                             image: Easy,
                             button: "Get Started"
                         }].map((card, index) => (
-                        <motion.div key={index} variants={slideIn} transition={{ duration: 0.5, delay: index * 0.2 }}
+                        <motion.div key={index} variants={slideIn} transition={{duration: 0.5, delay: index * 0.2}}
                                     className="h-full">
                             <Card
-                                className="flex flex-col items-center text-center bg-gray-100 shadow-lg rounded-lg p-6 h-full">
+                                className="flex flex-col items-center text-center bg-coolGray dark:bg-midnightBlue shadow-custom-light hover:shadow-custom-dark rounded-custom-lg p-6 h-full transition-shadow duration-200">
                                 <CardHeader className="flex flex-col items-center text-center flex-grow rounded-md">
-                                    <CardTitle className="text-2xl font-bold text-white">{card.title}</CardTitle>
-                                    <CardDescription className="mt-2 text-gray-400">
+                                    <CardTitle className="text-2xl font-bold text-electricBlue dark:text-blue-950">
+                                        {card.title}
+                                    </CardTitle>
+                                    <CardDescription className="mt-2 text-coolGray dark:text-alabasterWhite">
                                         {card.description}
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent className="flex flex-col items-center justify-center flex-grow">
                                     <Image src={card.image} alt={card.title} width={128} height={128}
-                                           className="mt-4 object-cover rounded-full" />
-                                    <Button onClick={zapiszDanedoTablicy} className="mt-4">
+                                           className="mt-4 object-cover rounded-full"/>
+                                    <Button onClick={zapiszDanedoTablicy}
+                                            className="mt-4 bg-electricBlue text-white px-6 py-3 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200">
                                         {card.button}
                                     </Button>
                                 </CardContent>
@@ -538,49 +540,51 @@ const Obliczenia = () => {
                 </motion.div>
 
                 <motion.div initial="hidden" animate="visible" variants={fadeIn}
-                            transition={{ duration: 0.5, delay: 0.2 }}>
-                    <ScrollArea className="h-64 overflow-y-auto bg-gray-100 shadow-lg rounded-lg p-6">
+                            transition={{duration: 0.5, delay: 0.2}}>
+                    <ScrollArea
+                        className="h-64 overflow-y-auto bg-coolGray dark:bg-midnightBlue shadow-custom-light rounded-custom-lg p-6">
                         <div className="p-4">
-                            <h2 className="text-2xl font-semibold text-gray-800 mb-4">Why Choose Us?</h2>
-                            <p className="text-gray-600">
+                            <h2 className="text-2xl font-semibold text-electricBlue dark:text-electricBlue/90 mb-4">Why
+                                Choose Us?</h2>
+                            <p className="text-midnightBlue dark:text-alabasterWhite">
                                 Experience the best performance with our custom-built PCs. We provide a wide range of
                                 components to choose from, ensuring that your computer meets all your needs.
                             </p>
-                            <p className="text-gray-600 mt-2">
+                            <p className="text-midnightBlue dark:text-alabasterWhite mt-2">
                                 Our interactive application makes it easy to configure your computer, allowing you to
-                                focus
-                                on what&apos;s important – getting the best performance for your tasks.
+                                focus on what&apos;s important – getting the best performance for your tasks.
                             </p>
-                            <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-2">Our Features</h3>
-                            <ul className="list-disc list-inside text-gray-600">
+                            <h3 className="text-xl font-semibold text-electricBlue dark:text-electricBlue/90 mt-6 mb-2">Our
+                                Features</h3>
+                            <ul className="list-disc list-inside text-midnightBlue dark:text-alabasterWhite">
                                 <li>High-quality components from top brands</li>
                                 <li>Easy-to-use configuration tool</li>
                                 <li>Expert recommendations</li>
                                 <li>Competitive pricing</li>
                                 <li>Fast and reliable shipping</li>
                             </ul>
-                            <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-2">Customer Testimonials</h3>
-                            <p className="text-gray-600 mt-2">
+                            <h3 className="text-xl font-semibold text-electricBlue dark:text-electricBlue/90 mt-6 mb-2">Customer
+                                Testimonials</h3>
+                            <p className="text-midnightBlue dark:text-alabasterWhite mt-2">
                                 &quot;The best PC building experience I&apos;ve ever had! The recommendations were spot
                                 on and the
                                 performance is incredible.&quot; - John Doe
                             </p>
-                            <p className="text-gray-600 mt-2">
+                            <p className="text-midnightBlue dark:text-alabasterWhite mt-2">
                                 &quot;I loved the ease of use and the expert advice. My new computer handles all my
-                                tasks
-                                effortlessly.&quot; - Jane Smith
+                                tasks effortlessly.&quot; - Jane Smith
                             </p>
-                            <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-2">Our Commitment</h3>
-                            <p className="text-gray-600 mt-2">
+                            <h3 className="text-xl font-semibold text-electricBlue dark:text-electricBlue/90 mt-6 mb-2">Our
+                                Commitment</h3>
+                            <p className="text-midnightBlue dark:text-alabasterWhite mt-2">
                                 We are committed to providing the best custom-built PCs tailored to your specific needs.
-                                Our
-                                team of experts is always available to assist you in making the right choice.
+                                Our team of experts is always available to assist you in making the right choice.
                             </p>
-                            <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-2">Contact Us</h3>
-                            <p className="text-gray-600 mt-2">
+                            <h3 className="text-xl font-semibold text-electricBlue dark:text-electricBlue/90 mt-6 mb-2">Contact
+                                Us</h3>
+                            <p className="text-midnightBlue dark:text-alabasterWhite mt-2">
                                 Have any questions? Reach out to our support team at support@custompcbuilder.com or call
-                                us
-                                at (123) 456-7890. We&apos;re here to help!
+                                us at (123) 456-7890. We&apos;re here to help!
                             </p>
                         </div>
                         <ScrollBar/>
@@ -611,12 +615,13 @@ const Obliczenia = () => {
                                 <motion.div initial="hidden" animate="visible" variants={fadeIn}
                                             transition={{duration: 0.5, delay: index * 0.2}}>
                                     <Card
-                                        className="flex flex-col items-center text-center bg-gray-100 shadow-lg rounded-lg p-6 h-full">
+                                        className="flex flex-col items-center text-center bg-coolGray dark:bg-midnightBlue shadow-custom-light hover:shadow-custom-dark rounded-custom-lg p-6 h-full transition-shadow duration-200">
                                         <CardHeader
                                             className="flex flex-col items-center text-center flex-grow rounded-md">
                                             <CardTitle
-                                                className="text-2xl font-bold text-white">{card.title}</CardTitle>
-                                            <CardDescription className="mt-2 text-gray-400">
+                                                className="text-2xl font-bold text-electricBlue dark:text-blue-950">{card.title}</CardTitle>
+                                            <CardDescription
+                                                className="mt-2 text-alabasterWhite dark:text-alabasterWhite">
                                                 {card.description}
                                             </CardDescription>
                                         </CardHeader>
@@ -624,7 +629,8 @@ const Obliczenia = () => {
                                             className="flex flex-col items-center justify-center flex-grow">
                                             <Image src={card.image} alt={card.title} width={128} height={128}
                                                    className="mt-4 object-cover rounded-full"/>
-                                            <Button onClick={zapiszDanedoTablicy} className="mt-4" variant={'tan'}>
+                                            <Button onClick={zapiszDanedoTablicy}
+                                                    className="mt-4 bg-electricBlue text-white px-6 py-3 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200">
                                                 {card.button}
                                             </Button>
                                         </CardContent>
@@ -633,33 +639,31 @@ const Obliczenia = () => {
                             </CarouselItem>
                         ))}
                     </CarouselContent>
-                    <CarouselPrevious />
-                    <CarouselNext />
+                    <CarouselPrevious/>
+                    <CarouselNext/>
                 </Carousel>
             </div>
 
-            <div className="bg-white rounded-lg animate-fade-in">
+            <div className="bg-coolGray dark:bg-electricBlue/10 rounded-custom-lg animate-fade-in py-8">
                 {[licznikWalidacja1, licznikWalidacja2, licznikWalidacja3, licznikWalidacja4, licznikWalidacja5, licznikWalidacja6, licznikWalidacja7, licznikWalidacja8].every(val => val === 1) ? (
-                    <div className="flex justify-center items-center mt-8 space-x-4">
+                    <div className="flex justify-center items-center space-x-4 flex-col gap-4 sm:flex-row">
                         <Button
                             ref={buttonRef}
                             onClick={handleSearch}
-                            variant="tan"
-                            className="px-6 py-3 text-white rounded-md shadow-lg hover:bg-tan-600 transition duration-300 transform hover:-translate-y-1"
+                            className="px-6 py-3 bg-electricBlue text-white rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200 transform hover:-translate-y-1"
                         >
                             SEARCH FOR COMPUTER CONFIGURATIONS
                         </Button>
                         <Button
                             onClick={handleRandomClick}
-                            variant="default"
-                            className="px-6 py-3 text-white rounded-md shadow-lg bg-yellow-500 transition duration-300 transform hover:-translate-y-1"
+                            className="px-6 py-3 bg-yellow-500 text-white rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200 transform hover:-translate-y-1"
                         >
                             RANDOM
                         </Button>
                     </div>
                 ) : (
-                    <Tabs defaultValue="tab0" value={verticalActive} className="w-full">
-                        <TabsList className="flex flex-col md:flex-row md:space-x-4 h-full whitespace-nowrap">
+                    <Tabs defaultValue="tab0" value={verticalActive} className="w-full px-8">
+                        <TabsList className="flex flex-col md:flex-row md:space-x-4 h-full whitespace-nowrap bg-white">
                             {['Processor', 'Graphics Card', 'Motherboard', 'RAM', 'Power Supply', 'SSD', 'HDD', 'Case'].map((label, index) => (
                                 <TabsTrigger
                                     key={index}
@@ -667,7 +671,7 @@ const Obliczenia = () => {
                                     ref={(el) => {
                                         tabRefs.current[index] = el;
                                     }}
-                                    className="p-2"
+                                    className="p-2 text-electricBlue dark:text-alabasterWhite"
                                 >
                                     {label}
                                 </TabsTrigger>
@@ -675,46 +679,56 @@ const Obliczenia = () => {
                         </TabsList>
                         <TabsContent value="tab0" className="mt-4">
                             <div>
-                                <h2 className="text-2xl font-semibold">Processor</h2>
+                                <h2 className="text-2xl font-semibold text-electricBlue dark:text-electricBlue/90">Processor</h2>
                                 <div className="mt-4">
-                                    <Label>How much do you care about the number of cores?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about the number of cores?</Label>
                                     <Slider defaultValue={[DaneIloscRdzeniProcesor]} max={100} step={1}
-                                            onValueChange={(e) => setDaneIloscRdzeniProcesor(e[0])} className={'my-2'} />
-                                    <p>{DaneIloscRdzeniProcesor / 10}/10</p>
+                                            onValueChange={(e) => setDaneIloscRdzeniProcesor(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneIloscRdzeniProcesor / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How much do you care about the processor having an integrated graphics
-                                        card?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about the processor having an integrated graphics card?</Label>
                                     <Slider defaultValue={[DaneIntegraProcesor]} max={100} step={1}
-                                            onValueChange={(e) => setDaneIntegraProcesor(e[0])} className={'my-2'} />
-                                    <p>{DaneIntegraProcesor / 10}/10</p>
+                                            onValueChange={(e) => setDaneIntegraProcesor(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneIntegraProcesor / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How much do you care about overclocking your processor?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about overclocking your processor?</Label>
                                     <Slider defaultValue={[DanePodkrecanieProcesor]} max={100} step={1}
-                                            onValueChange={(e) => setDanePodkrecanieProcesor(e[0])} className={'my-2'} />
-                                    <p>{DanePodkrecanieProcesor / 10}/10</p>
+                                            onValueChange={(e) => setDanePodkrecanieProcesor(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DanePodkrecanieProcesor / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How important is saving CPU power to you?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is
+                                        saving CPU power to you?</Label>
                                     <Slider defaultValue={[DaneOszczednoscProcesor]} max={100} step={1}
-                                            onValueChange={(e) => setDaneOszczednoscProcesor(e[0])} className={'my-2'} />
-                                    <p>{DaneOszczednoscProcesor / 10}/10</p>
+                                            onValueChange={(e) => setDaneOszczednoscProcesor(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneOszczednoscProcesor / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>Select the maximum processor price</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                        processor price</Label>
                                     <Slider defaultValue={[DaneCenaProcesor]} min={MINCenaProcesor}
                                             max={MAXCenaProcesor} step={1}
-                                            onValueChange={(e) => setDaneCenaProcesor(e[0])} className={'my-2'} />
-                                    <p>{DaneCenaProcesor} zł</p>
+                                            onValueChange={(e) => setDaneCenaProcesor(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaProcesor} zł</p>
                                 </div>
-                                <div className="flex mt-4">
-                                    <Button onClick={() => handleVerticalClick2('tab1')} disabled={licznikWalidacja1 !== 0}
-                                            className={`mt-4 ${licznikWalidacja1 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                <div className="flex mt-4 gap-4">
+                                    <Button onClick={() => handleVerticalClick2('tab1')}
+                                            disabled={licznikWalidacja1 !== 0}
+                                            className={`mt-4 ${licznikWalidacja1 !== 0 ? 'bg-gray-500' : 'bg-electricBlue'} text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         {licznikWalidacja1 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
                                     <Button onClick={handleRandomClick}
-                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         RANDOM
                                     </Button>
                                 </div>
@@ -722,49 +736,57 @@ const Obliczenia = () => {
                         </TabsContent>
                         <TabsContent value="tab1" className="mt-4">
                             <div>
-                                <h2 className="text-2xl font-semibold">Graphics Card</h2>
+                                <h2 className="text-2xl font-semibold text-electricBlue dark:text-electricBlue/90">Graphics
+                                    Card</h2>
                                 <div className="mt-4">
-                                    <Label>How much do you care about the number of CUDA cores?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about the number of CUDA cores?</Label>
                                     <Slider defaultValue={[DaneIloscRdzeniKartaGraficzna]} max={100} step={1}
                                             onValueChange={(e) => setDaneIloscRdzeniKartaGraficzna(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DaneIloscRdzeniKartaGraficzna / 10}/10</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneIloscRdzeniKartaGraficzna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How much do you care about your graphics card supporting Ray Tracing?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about your graphics card supporting Ray Tracing?</Label>
                                     <Slider defaultValue={[DaneRayTracingKartaGraficzna]} max={100} step={1}
                                             onValueChange={(e) => setDaneRayTracingKartaGraficzna(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DaneRayTracingKartaGraficzna / 10}/10</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneRayTracingKartaGraficzna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How much do you care about VRAM?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about VRAM?</Label>
                                     <Slider defaultValue={[DanePamiecVRAMKartaGraficzna]} max={100} step={1}
                                             onValueChange={(e) => setDanePamiecVRAMKartaGraficzna(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DanePamiecVRAMKartaGraficzna / 10}/10</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DanePamiecVRAMKartaGraficzna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How important is graphics card power saving to you?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is
+                                        graphics card power saving to you?</Label>
                                     <Slider defaultValue={[DaneOszczednoscKartaGraficzna]} max={100} step={1}
                                             onValueChange={(e) => setDaneOszczednoscKartaGraficzna(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DaneOszczednoscKartaGraficzna / 10}/10</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneOszczednoscKartaGraficzna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>Select the maximum graphics card price</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                        graphics card price</Label>
                                     <Slider defaultValue={[DaneCenaKartaGraficzna]} min={MINCenaKartaGraficzna}
                                             max={MAXCenaKartaGraficzna} step={1}
-                                            onValueChange={(e) => setDaneCenaKartaGraficzna(e[0])} className={'my-2'} />
-                                    <p>{DaneCenaKartaGraficzna} zł</p>
+                                            onValueChange={(e) => setDaneCenaKartaGraficzna(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaKartaGraficzna} zł</p>
                                 </div>
-                                <div className="flex mt-4">
-                                    <Button onClick={() => handleVerticalClick3('tab2')} disabled={licznikWalidacja2 !== 0}
-                                            className={`mt-4 ${licznikWalidacja2 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                <div className="flex mt-4 gap-4">
+                                    <Button onClick={() => handleVerticalClick3('tab2')}
+                                            disabled={licznikWalidacja2 !== 0}
+                                            className={`mt-4 ${licznikWalidacja2 !== 0 ? 'bg-gray-500' : 'bg-electricBlue'} text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         {licznikWalidacja2 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
                                     <Button onClick={handleRandomClick}
-                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         RANDOM
                                     </Button>
                                 </div>
@@ -772,35 +794,40 @@ const Obliczenia = () => {
                         </TabsContent>
                         <TabsContent value="tab2" className="mt-4">
                             <div>
-                                <h2 className="text-2xl font-semibold">Motherboard</h2>
+                                <h2 className="text-2xl font-semibold text-electricBlue dark:text-electricBlue/90">Motherboard</h2>
                                 <div className="mt-4">
-                                    <Label>How much do you care about the number of RAM slots?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about the number of RAM slots?</Label>
                                     <Slider defaultValue={[DaneIloscGniazdRamPlytaGlowna]} max={100} step={1}
                                             onValueChange={(e) => setDaneIloscGniazdRamPlytaGlowna(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DaneIloscGniazdRamPlytaGlowna / 10}/10</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneIloscGniazdRamPlytaGlowna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How much do you care about the number of SATA connectors?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about the number of SATA connectors?</Label>
                                     <Slider defaultValue={[DaneIloscZlaczSataPlytaGlowna]} max={100} step={1}
                                             onValueChange={(e) => setDaneIloscZlaczSataPlytaGlowna(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DaneIloscZlaczSataPlytaGlowna / 10}/10</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneIloscZlaczSataPlytaGlowna / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>Select the maximum motherboard price</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                        motherboard price</Label>
                                     <Slider defaultValue={[DaneCenaPlytaGlowna]} min={MINCenaPlytaGlowna}
                                             max={MAXCenaPlytaGlowna} step={1}
-                                            onValueChange={(e) => setDaneCenaPlytaGlowna(e[0])} className={'my-2'} />
-                                    <p>{DaneCenaPlytaGlowna} zł</p>
+                                            onValueChange={(e) => setDaneCenaPlytaGlowna(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaPlytaGlowna} zł</p>
                                 </div>
-                                <div className="flex mt-4">
-                                    <Button onClick={() => handleVerticalClick4('tab3')} disabled={licznikWalidacja3 !== 0}
-                                            className={`mt-4 ${licznikWalidacja3 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                <div className="flex mt-4 gap-4">
+                                    <Button onClick={() => handleVerticalClick4('tab3')}
+                                            disabled={licznikWalidacja3 !== 0}
+                                            className={`mt-4 ${licznikWalidacja3 !== 0 ? 'bg-gray-500' : 'bg-electricBlue'} text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         {licznikWalidacja3 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
                                     <Button onClick={handleRandomClick}
-                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         RANDOM
                                     </Button>
                                 </div>
@@ -808,39 +835,48 @@ const Obliczenia = () => {
                         </TabsContent>
                         <TabsContent value="tab3" className="mt-4">
                             <div>
-                                <h2 className="text-2xl font-semibold">RAM</h2>
+                                <h2 className="text-2xl font-semibold text-electricBlue dark:text-electricBlue/90">RAM</h2>
                                 <div className="mt-4">
-                                    <Label>How much do you care about the amount of RAM?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about the amount of RAM?</Label>
                                     <Slider defaultValue={[DaneIloscPamieciRam]} max={100} step={1}
-                                            onValueChange={(e) => setDaneIloscPamieciRam(e[0])} className={'my-2'} />
-                                    <p>{DaneIloscPamieciRam / 10}/10</p>
+                                            onValueChange={(e) => setDaneIloscPamieciRam(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneIloscPamieciRam / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How much do you care about RAM latency speed?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about RAM latency speed?</Label>
                                     <Slider defaultValue={[DaneOpoznieniePamiecRam]} max={100} step={1}
-                                            onValueChange={(e) => setDaneOpoznieniePamiecRam(e[0])} className={'my-2'} />
-                                    <p>{DaneOpoznieniePamiecRam / 10}/10</p>
+                                            onValueChange={(e) => setDaneOpoznieniePamiecRam(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneOpoznieniePamiecRam / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How much do you care about RAM clock speeds?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about RAM clock speeds?</Label>
                                     <Slider defaultValue={[DaneTaktowaniePamiecRam]} max={100} step={1}
-                                            onValueChange={(e) => setDaneTaktowaniePamiecRam(e[0])} className={'my-2'} />
-                                    <p>{DaneTaktowaniePamiecRam / 10}/10</p>
+                                            onValueChange={(e) => setDaneTaktowaniePamiecRam(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneTaktowaniePamiecRam / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>Select the maximum RAM price</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum RAM
+                                        price</Label>
                                     <Slider defaultValue={[DaneCenaPamiecRam]} min={MINCenaPamiecRam}
                                             max={MAXCenaPamiecRam} step={1}
-                                            onValueChange={(e) => setDaneCenaPamiecRam(e[0])} className={'my-2'} />
-                                    <p>{DaneCenaPamiecRam} zł</p>
+                                            onValueChange={(e) => setDaneCenaPamiecRam(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaPamiecRam} zł</p>
                                 </div>
-                                <div className="flex mt-4">
-                                    <Button onClick={() => handleVerticalClick5('tab4')} disabled={licznikWalidacja4 !== 0}
-                                            className={`mt-4 ${licznikWalidacja4 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                <div className="flex mt-4 gap-4">
+                                    <Button onClick={() => handleVerticalClick5('tab4')}
+                                            disabled={licznikWalidacja4 !== 0}
+                                            className={`mt-4 ${licznikWalidacja4 !== 0 ? 'bg-gray-500' : 'bg-electricBlue'} text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         {licznikWalidacja4 !== 0 ? 'DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
                                     <Button onClick={handleRandomClick}
-                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         RANDOM
                                     </Button>
                                 </div>
@@ -848,33 +884,41 @@ const Obliczenia = () => {
                         </TabsContent>
                         <TabsContent value="tab4" className="mt-4">
                             <div>
-                                <h2 className="text-2xl font-semibold">Power Supply</h2>
+                                <h2 className="text-2xl font-semibold text-electricBlue dark:text-electricBlue/90">Power
+                                    Supply</h2>
                                 <div className="mt-4">
-                                    <Label>How important is the efficiency of your power supply to you?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is the
+                                        efficiency of your power supply to you?</Label>
                                     <Slider defaultValue={[DaneSprawnoscZasilacz]} max={100} step={1}
-                                            onValueChange={(e) => setDaneSprawnoscZasilacz(e[0])} className={'my-2'} />
-                                    <p>{DaneSprawnoscZasilacz / 10}/10</p>
+                                            onValueChange={(e) => setDaneSprawnoscZasilacz(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneSprawnoscZasilacz / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How much do you care about the maximum power of the power supply?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How much do you care
+                                        about the maximum power of the power supply?</Label>
                                     <Slider defaultValue={[DaneMocZasilacz]} max={100} step={1}
-                                            onValueChange={(e) => setDaneMocZasilacz(e[0])} className={'my-2'} />
-                                    <p>{DaneMocZasilacz / 10}/10</p>
+                                            onValueChange={(e) => setDaneMocZasilacz(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneMocZasilacz / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>Select the maximum power supply price</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                        power supply price</Label>
                                     <Slider defaultValue={[DaneCenaZasilacz]} min={MINCenaZasilacz}
                                             max={MAXCenaZasilacz} step={1}
-                                            onValueChange={(e) => setDaneCenaZasilacz(e[0])} className={'my-2'} />
-                                    <p>{DaneCenaZasilacz} zł</p>
+                                            onValueChange={(e) => setDaneCenaZasilacz(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaZasilacz} zł</p>
                                 </div>
-                                <div className="flex mt-4">
-                                    <Button onClick={() => handleVerticalClick6('tab5')} disabled={licznikWalidacja5 !== 0}
-                                            className={`mt-4 ${licznikWalidacja5 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                <div className="flex mt-4 gap-4">
+                                    <Button onClick={() => handleVerticalClick6('tab5')}
+                                            disabled={licznikWalidacja5 !== 0}
+                                            className={`mt-4 ${licznikWalidacja5 !== 0 ? 'bg-gray-500' : 'bg-electricBlue'} text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         {licznikWalidacja5 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
                                     <Button onClick={handleRandomClick}
-                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         RANDOM
                                     </Button>
                                 </div>
@@ -882,33 +926,39 @@ const Obliczenia = () => {
                         </TabsContent>
                         <TabsContent value="tab5" className="mt-4">
                             <div>
-                                <h2 className="text-2xl font-semibold">SSD</h2>
+                                <h2 className="text-2xl font-semibold text-electricBlue dark:text-electricBlue/90">SSD</h2>
                                 <div className="mt-4">
-                                    <Label>How important is disk capacity to you?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is disk
+                                        capacity to you?</Label>
                                     <Slider defaultValue={[DanePojemnoscDyskSSD]} max={100} step={1}
-                                            onValueChange={(e) => setDanePojemnoscDyskSSD(e[0])} className={'my-2'} />
-                                    <p>{DanePojemnoscDyskSSD / 10}/10</p>
+                                            onValueChange={(e) => setDanePojemnoscDyskSSD(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DanePojemnoscDyskSSD / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How important is disk performance to you?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is disk
+                                        performance to you?</Label>
                                     <Slider defaultValue={[DaneWydajnoscDyskSSD]} max={100} step={1}
-                                            onValueChange={(e) => setDaneWydajnoscDyskSSD(e[0])} className={'my-2'} />
-                                    <p>{DaneWydajnoscDyskSSD / 10}/10</p>
+                                            onValueChange={(e) => setDaneWydajnoscDyskSSD(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneWydajnoscDyskSSD / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>Select the maximum SSD price</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum SSD
+                                        price</Label>
                                     <Slider defaultValue={[DaneCenaDyskSSD]} min={MINCenaDyskSSD} max={MAXCenaDyskSSD}
                                             step={1} onValueChange={(e) => setDaneCenaDyskSSD(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DaneCenaDyskSSD} zł</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaDyskSSD} zł</p>
                                 </div>
-                                <div className="flex mt-4">
-                                    <Button onClick={() => handleVerticalClick7('tab6')} disabled={licznikWalidacja6 !== 0}
-                                            className={`mt-4 ${licznikWalidacja6 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                <div className="flex mt-4 gap-4">
+                                    <Button onClick={() => handleVerticalClick7('tab6')}
+                                            disabled={licznikWalidacja6 !== 0}
+                                            className={`mt-4 ${licznikWalidacja6 !== 0 ? 'bg-gray-500' : 'bg-electricBlue'} text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         {licznikWalidacja6 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
                                     <Button onClick={handleRandomClick}
-                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         RANDOM
                                     </Button>
                                 </div>
@@ -916,33 +966,39 @@ const Obliczenia = () => {
                         </TabsContent>
                         <TabsContent value="tab6" className="mt-4">
                             <div>
-                                <h2 className="text-2xl font-semibold">HDD</h2>
+                                <h2 className="text-2xl font-semibold text-electricBlue dark:text-electricBlue/90">HDD</h2>
                                 <div className="mt-4">
-                                    <Label>How important is disk capacity to you?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is disk
+                                        capacity to you?</Label>
                                     <Slider defaultValue={[DanePojemnoscDyskHDD]} max={100} step={1}
-                                            onValueChange={(e) => setDanePojemnoscDyskHDD(e[0])} className={'my-2'} />
-                                    <p>{DanePojemnoscDyskHDD / 10}/10</p>
+                                            onValueChange={(e) => setDanePojemnoscDyskHDD(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DanePojemnoscDyskHDD / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How important is disk performance to you?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is disk
+                                        performance to you?</Label>
                                     <Slider defaultValue={[DaneWydajnoscDyskHDD]} max={100} step={1}
-                                            onValueChange={(e) => setDaneWydajnoscDyskHDD(e[0])} className={'my-2'} />
-                                    <p>{DaneWydajnoscDyskHDD / 10}/10</p>
+                                            onValueChange={(e) => setDaneWydajnoscDyskHDD(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneWydajnoscDyskHDD / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>Select the maximum HDD price</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum HDD
+                                        price</Label>
                                     <Slider defaultValue={[DaneCenaDyskHDD]} min={MINCenaDyskHDD} max={MAXCenaDyskHDD}
                                             step={1} onValueChange={(e) => setDaneCenaDyskHDD(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DaneCenaDyskHDD} zł</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaDyskHDD} zł</p>
                                 </div>
-                                <div className="flex mt-4">
-                                    <Button onClick={() => handleVerticalClick8('tab7')} disabled={licznikWalidacja7 !== 0}
-                                            className={`mt-4 ${licznikWalidacja7 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                <div className="flex mt-4 gap-4">
+                                    <Button onClick={() => handleVerticalClick8('tab7')}
+                                            disabled={licznikWalidacja7 !== 0}
+                                            className={`mt-4 ${licznikWalidacja7 !== 0 ? 'bg-gray-500' : 'bg-electricBlue'} text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         {licznikWalidacja7 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
                                     <Button onClick={handleRandomClick}
-                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         RANDOM
                                     </Button>
                                 </div>
@@ -950,53 +1006,63 @@ const Obliczenia = () => {
                         </TabsContent>
                         <TabsContent value="tab7" className="mt-4">
                             <div>
-                                <h2 className="text-2xl font-semibold">Case</h2>
+                                <h2 className="text-2xl font-semibold text-electricBlue dark:text-electricBlue/90">Case</h2>
                                 <div className="mt-4">
-                                    <Label>How important is the number of fans in the case to you?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is the
+                                        number of fans in the case to you?</Label>
                                     <Slider defaultValue={[DaneWentylatoryObudowa]} max={100} step={1}
-                                            onValueChange={(e) => setDaneWentylatoryObudowa(e[0])} className={'my-2'} />
-                                    <p>{DaneWentylatoryObudowa / 10}/10</p>
+                                            onValueChange={(e) => setDaneWentylatoryObudowa(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneWentylatoryObudowa / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How important is it to you that the case is illuminated?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is it to
+                                        you that the case is illuminated?</Label>
                                     <Slider defaultValue={[DanePodswietlenieObudowa]} max={100} step={1}
                                             onValueChange={(e) => setDanePodswietlenieObudowa(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DanePodswietlenieObudowa / 10}/10</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DanePodswietlenieObudowa / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How important is it to you to be able to upgrade your case?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is it to
+                                        you to be able to upgrade your case?</Label>
                                     <Slider defaultValue={[DaneMAXWentylatoryObudowa]} max={100} step={1}
                                             onValueChange={(e) => setDaneMAXWentylatoryObudowa(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DaneMAXWentylatoryObudowa / 10}/10</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneMAXWentylatoryObudowa / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How important is it to you that the case has a glass side panel?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is it to
+                                        you that the case has a glass side panel?</Label>
                                     <Slider defaultValue={[DaneSzkloObudowa]} max={100} step={1}
-                                            onValueChange={(e) => setDaneSzkloObudowa(e[0])} className={'my-2'} />
-                                    <p>{DaneSzkloObudowa / 10}/10</p>
+                                            onValueChange={(e) => setDaneSzkloObudowa(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneSzkloObudowa / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>How important is it for you that the housing is large?</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">How important is it
+                                        for you that the housing is large?</Label>
                                     <Slider defaultValue={[DaneWielkoscObudowa]} max={100} step={1}
-                                            onValueChange={(e) => setDaneWielkoscObudowa(e[0])} className={'my-2'} />
-                                    <p>{DaneWielkoscObudowa / 10}/10</p>
+                                            onValueChange={(e) => setDaneWielkoscObudowa(e[0])}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneWielkoscObudowa / 10}/10</p>
                                 </div>
                                 <div className="mt-4">
-                                    <Label>Select the maximum case price</Label>
+                                    <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                        case price</Label>
                                     <Slider defaultValue={[DaneCenaObudowa]} min={MINCenaObudowa} max={MAXCenaObudowa}
                                             step={1} onValueChange={(e) => setDaneCenaObudowa(e[0])}
-                                            className={'my-2'} />
-                                    <p>{DaneCenaObudowa} zł</p>
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"/>
+                                    <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaObudowa} zł</p>
                                 </div>
-                                <div className="flex mt-4">
-                                    <Button onClick={() => handleVerticalClick9('tab8')} disabled={licznikWalidacja8 !== 0}
-                                            className={`mt-4 ${licznikWalidacja8 !== 0 ? 'bg-gray-500' : 'bg-cyan-700'} text-white px-4 py-2 rounded mr-4`}>
+                                <div className="flex mt-4 gap-4">
+                                    <Button onClick={() => handleVerticalClick9('tab8')}
+                                            disabled={licznikWalidacja8 !== 0}
+                                            className={`mt-4 ${licznikWalidacja8 !== 0 ? 'bg-gray-500' : 'bg-electricBlue'} text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         {licznikWalidacja8 !== 0 ? 'THE DATA HAS BEEN APPROVED' : 'CONFIRM DATA'}
                                     </Button>
                                     <Button onClick={handleRandomClick}
-                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded`}>
+                                            className={`mt-4 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200`}>
                                         RANDOM
                                     </Button>
                                 </div>
@@ -1010,14 +1076,14 @@ const Obliczenia = () => {
                 {czyWyszukano && (
                     <div className="flex flex-col lg:flex-row">
                         {ileWynikow !== 0 && (
-                            <Card className="mb-3 bg-gray-100 w-full lg:w-1/4 lg:mr-4">
+                            <Card
+                                className="mb-3 bg-coolGray dark:bg-midnightBlue w-full lg:w-1/4 lg:mr-4 shadow-custom-light hover:shadow-custom-dark transition-shadow duration-200 rounded-custom-lg">
                                 <CardHeader
                                     className={`tytulKarta ${
                                         ileWynikow !== 8
                                             ? "bg-red-500 text-white animate-pulse"
-                                            : "bg-cyan-700 text-black"
-                                    }`}
-                                >
+                                            : "bg-electricBlue text-alabasterWhite"
+                                    } rounded-t-custom-lg`}>
                                     <CardTitle className="flex items-center">
                                         {ileWynikow !== 8 && (
                                             <svg
@@ -1042,101 +1108,109 @@ const Obliczenia = () => {
                                 </CardHeader>
                                 <CardContent className="tekstKarta" id="kartaFINAL">
                                     <div className="mt-4">
-                                        <Label>Select the maximum processor price</Label>
+                                        <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                            processor price</Label>
                                         <Slider
                                             defaultValue={[DaneCenaProcesor]}
                                             min={MINCenaProcesor}
                                             max={MAXCenaProcesor}
                                             step={1}
                                             onValueChange={(e) => setDaneCenaProcesor(e[0])}
-                                            className={'my-2'}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"
                                         />
-                                        <p>{DaneCenaProcesor} zł</p>
+                                        <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaProcesor} zł</p>
                                     </div>
 
                                     <div className="mt-4">
-                                        <Label>Select the maximum graphics card price</Label>
+                                        <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                            graphics card price</Label>
                                         <Slider
                                             defaultValue={[DaneCenaKartaGraficzna]}
                                             min={MINCenaKartaGraficzna}
                                             max={MAXCenaKartaGraficzna}
                                             step={1}
                                             onValueChange={(e) => setDaneCenaKartaGraficzna(e[0])}
-                                            className={'my-2'}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"
                                         />
-                                        <p>{DaneCenaKartaGraficzna} zł</p>
+                                        <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaKartaGraficzna} zł</p>
                                     </div>
                                     <div className="mt-4">
-                                        <Label>Select the maximum motherboard price</Label>
+                                        <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                            motherboard price</Label>
                                         <Slider
                                             defaultValue={[DaneCenaPlytaGlowna]}
                                             min={MINCenaPlytaGlowna}
                                             max={MAXCenaPlytaGlowna}
                                             step={1}
                                             onValueChange={(e) => setDaneCenaPlytaGlowna(e[0])}
-                                            className={'my-2'}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"
                                         />
-                                        <p>{DaneCenaPlytaGlowna} zł</p>
+                                        <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaPlytaGlowna} zł</p>
                                     </div>
                                     <div className="mt-4">
-                                        <Label>Select the maximum RAM price</Label>
+                                        <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                            RAM price</Label>
                                         <Slider
                                             defaultValue={[DaneCenaPamiecRam]}
                                             min={MINCenaPamiecRam}
                                             max={MAXCenaPamiecRam}
                                             step={1}
                                             onValueChange={(e) => setDaneCenaPamiecRam(e[0])}
-                                            className={'my-2'}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"
                                         />
-                                        <p>{DaneCenaPamiecRam} zł</p>
+                                        <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaPamiecRam} zł</p>
                                     </div>
                                     <div className="mt-4">
-                                        <Label>Select the maximum power supply price</Label>
+                                        <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                            power supply price</Label>
                                         <Slider
                                             defaultValue={[DaneCenaZasilacz]}
                                             min={MINCenaZasilacz}
                                             max={MAXCenaZasilacz}
                                             step={1}
                                             onValueChange={(e) => setDaneCenaZasilacz(e[0])}
-                                            className={'my-2'}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"
                                         />
-                                        <p>{DaneCenaZasilacz} zł</p>
+                                        <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaZasilacz} zł</p>
                                     </div>
                                     <div className="mt-4">
-                                        <Label>Select the maximum SSD price</Label>
+                                        <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                            SSD price</Label>
                                         <Slider
                                             defaultValue={[DaneCenaDyskSSD]}
                                             min={MINCenaDyskSSD}
                                             max={MAXCenaDyskSSD}
                                             step={1}
                                             onValueChange={(e) => setDaneCenaDyskSSD(e[0])}
-                                            className={'my-2'}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"
                                         />
-                                        <p>{DaneCenaDyskSSD} zł</p>
+                                        <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaDyskSSD} zł</p>
                                     </div>
                                     <div className="mt-4">
-                                        <Label>Select the maximum HDD price</Label>
+                                        <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                            HDD price</Label>
                                         <Slider
                                             defaultValue={[DaneCenaDyskHDD]}
                                             min={MINCenaDyskHDD}
                                             max={MAXCenaDyskHDD}
                                             step={1}
                                             onValueChange={(e) => setDaneCenaDyskHDD(e[0])}
-                                            className={'my-2'}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"
                                         />
-                                        <p>{DaneCenaDyskHDD} zł</p>
+                                        <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaDyskHDD} zł</p>
                                     </div>
                                     <div className="mt-4">
-                                        <Label>Select the maximum case price</Label>
+                                        <Label className="text-midnightBlue dark:text-alabasterWhite">Select the maximum
+                                            case price</Label>
                                         <Slider
                                             defaultValue={[DaneCenaObudowa]}
                                             min={MINCenaObudowa}
                                             max={MAXCenaObudowa}
                                             step={1}
                                             onValueChange={(e) => setDaneCenaObudowa(e[0])}
-                                            className={'my-2'}
+                                            className="my-2 text-electricBlue dark:text-electricBlue/90"
                                         />
-                                        <p>{DaneCenaObudowa} zł</p>
+                                        <p className="text-midnightBlue dark:text-alabasterWhite">{DaneCenaObudowa} zł</p>
                                     </div>
                                 </CardContent>
                             </Card>
@@ -1158,7 +1232,7 @@ const Obliczenia = () => {
                 <div className="text-center mt-4">
                     <Button
                         onClick={() => window.location.reload()}
-                        className="bg-cyan-700 text-white px-4 py-2 rounded"
+                        className="bg-electricBlue text-white px-4 py-2 rounded-lg shadow-custom-light hover:shadow-custom-dark transition duration-200"
                     >
                         CONFIGURE AGAIN
                     </Button>

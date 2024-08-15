@@ -7,7 +7,7 @@ const config = {
     './components/**/*.{ts,tsx}',
     './app/**/*.{ts,tsx}',
     './src/**/*.{ts,tsx}',
-	],
+  ],
   prefix: "",
   theme: {
     container: {
@@ -52,11 +52,27 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+
+        // Dodane kolory dla stylu "Tech Elegance"
+        midnightBlue: '#2C3E50',
+        electricBlue: '#3498DB',
+        coolGray: '#ECF0F1',
+        alabasterWhite: '#F7F9F9',
+        silver: '#BDC3C7',
+      },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        montserrat: ['Montserrat', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        'custom-lg': '12px',  // Dodane niestandardowe zaokrąglenie
+      },
+      boxShadow: {
+        'custom-light': '0 0 10px rgba(0, 0, 0, 0.1)',
+        'custom-dark': '0 0 20px rgba(0, 0, 0, 0.3)',
       },
       keyframes: {
         "accordion-down": {
