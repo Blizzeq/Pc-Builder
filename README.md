@@ -1,36 +1,47 @@
 # PC Builder
 
-PC Builder is an application that helps users build a fully functional computer that meets their preferences. This tool
-is useful for both advanced users and those who are less experienced in building computers.
+PC Builder is a Supabase-backed PC component configurator. It ranks compatible parts from a shared Supabase project using `pc_builder_*` table prefixes, so the database can also host unrelated projects safely.
 
-## Technologies
+## Stack
 
-The project is built with:
-
-- Next.js
+- Next.js App Router
 - React
 - Tailwind CSS
+- shadcn/Radix primitives
+- Supabase catalog tables
 
-## Getting Started
+## Local Setup
 
-To run the project locally, follow these steps:
-
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/Blizzeq/Pc-Builder.git
-2. Install the dependencies:
+1. Install dependencies:
    ```sh
    npm install
-3. Run the development server:
+   ```
+2. Create `.env.local` from `.env.example` and fill in:
    ```sh
-    npm run dev
+   NEXT_PUBLIC_SUPABASE_URL=
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=
+   ```
+3. Run the app:
+   ```sh
+   npm run dev
+   ```
+
+## Supabase
+
+This app expects these public-read catalog tables:
+
+- `pc_builder_processors`
+- `pc_builder_graphics_cards`
+- `pc_builder_motherboards`
+- `pc_builder_ram_kits`
+- `pc_builder_power_supplies`
+- `pc_builder_ssds`
+- `pc_builder_hdds`
+- `pc_builder_cases`
+
+The catalog is read-only from the browser. Writes should be handled through controlled migrations or admin tooling only.
 
 ## Usage
 
-The application allows users to select various computer components using sliders and then suggests the best-matched
-computer configurations.
-
-## Contact
-
-Jakub Krasuski - [LinkedIn](https://www.linkedin.com/in/krasuski-jakub99/) - Email: kj.krasuski.mail@gmail.com
+Adjust total budget, per-component price caps, and priority sliders. The app then recommends a compatible build, shows category alternatives, and explains impossible or too-tight constraints.
 

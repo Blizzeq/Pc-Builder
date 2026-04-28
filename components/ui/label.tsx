@@ -7,7 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const labelVariants = cva(
-    "text-sm font-medium leading-none text-[#5c8491] dark:text-[#c0b3a0] peer-disabled:cursor-not-allowed peer-disabled:opacity-70" // Blue Gray color for light mode, Khaki for dark mode
+    "text-sm font-medium leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
 );
 
 const Label = React.forwardRef<

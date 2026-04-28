@@ -1,74 +1,33 @@
-'use client';
+import type { Metadata } from "next";
+import { Inter, Manrope } from "next/font/google";
+import { ThemeToggle } from "@/components/theme-toggle";
+import "./globals.css";
 
-import { ReactNode, useState, useEffect } from 'react';
-import { Inter, Montserrat } from 'next/font/google';
-import './globals.css';
-import { Moon, Sun } from "lucide-react";
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 
-const inter = Inter({ subsets: ['latin'] });
-const montserrat = Montserrat({ subsets: ['latin'], weight: '700' });
-
-interface LayoutProps {
-    children: ReactNode;
-}
-
-const Layout = ({ children }: LayoutProps) => {
-    const [theme, setTheme] = useState<'light' | 'dark'>('light');
-
-    useEffect(() => {
-        const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
-        if (savedTheme) {
-            setTheme(savedTheme);
-            document.documentElement.classList.add(savedTheme);
-        } else {
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (prefersDark) {
-                setTheme('dark');
-                document.documentElement.classList.add('dark');
-            }
-        }
-    }, []);
-
-    const toggleTheme = () => {
-        const newTheme = theme === 'light' ? 'dark' : 'light';
-        setTheme(newTheme);
-        document.documentElement.classList.remove('light', 'dark');
-        document.documentElement.classList.add(newTheme);
-        localStorage.setItem('theme', newTheme);
-    };
-
-    return (
-        <html lang="en" className={theme}>
-        <body className={`${inter.className} min-h-screen bg-coolGray text-midnightBlue dark:bg-midnightBlue dark:text-alabasterWhite antialiased transition-colors duration-300`}>
-        <div className="flex flex-col min-h-screen">
-            <header className="sticky top-0 bg-electricBlue/80 dark:bg-electricBlue/90 shadow-custom-dark backdrop-blur-sm z-50">
-                <div className="container mx-auto p-4 flex justify-between items-center">
-                    <h1 className={`${montserrat.className} text-2xl font-bold`}>PC Builder</h1>
-                    <button
-                        onClick={toggleTheme}
-                        className="p-2 rounded-lg bg-electricBlue text-white hover:bg-electricBlue/90 dark:bg-alabasterWhite dark:text-midnightBlue dark:hover:bg-alabasterWhite/90 transition-colors duration-300"
-                        aria-label="Toggle Theme"
-                    >
-                        {theme === 'light' ? (
-                            <Moon className="h-6 w-6 text-alabasterWhite" />
-                        ) : (
-                            <Sun className="h-6 w-6 text-electricBlue" />
-                        )}
-                    </button>
-                </div>
-            </header>
-            <main className="flex-growcontainer">
-                {children}
-            </main>
-            <footer className="bg-electricBlue/80 dark:bg-electricBlue/90 shadow-custom-dark backdrop-blur-sm">
-                <div className="container mx-auto p-4 text-center">
-                    <p className="text-sm text-midnightBlue dark:text-alabasterWhite">&copy; 2024 Jakub Krasuski. All rights reserved.</p>
-                </div>
-            </footer>
-        </div>
-        </body>
-        </html>
-    );
+export const metadata: Metadata = {
+  title: "PC Builder",
+  description: "A Supabase-backed PC component configurator.",
 };
 
-export default Layout;
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${inter.variable} ${manrope.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
+        <div className="min-h-screen">
+          <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur">
+            <div className="mx-auto flex h-16 w-full max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+              <div className="min-w-0">
+                <div className="truncate font-heading text-lg font-semibold">PC Builder</div>
+                <div className="hidden text-xs text-muted-foreground sm:block">Supabase catalog: pc_builder_*</div>
+              </div>
+              <ThemeToggle />
+            </div>
+          </header>
+          <main>{children}</main>
+        </div>
+      </body>
+    </html>
+  );
+}
