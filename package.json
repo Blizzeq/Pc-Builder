@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "recommend:report": "tsx scripts/recommendation-scenarios.ts report",
+    "recommend:check": "tsx scripts/recommendation-scenarios.ts check",
+    "recommend:update-baseline": "tsx scripts/recommendation-scenarios.ts update-baseline"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.0",
@@ -20,7 +23,7 @@
     "embla-carousel-react": "^8.1.8",
     "framer-motion": "^11.3.21",
     "lucide-react": "^0.424.0",
-    "next": "^14.2.35",
+    "next": "16.3.0-canary.7",
     "react": "^18",
     "react-dom": "^18",
     "sharp": "^0.33.4",
@@ -31,10 +34,11 @@
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "^14.2.35",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "16.3.0-canary.7",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
+    "tsx": "^4.21.0",
     "typescript": "^5"
   }
 }

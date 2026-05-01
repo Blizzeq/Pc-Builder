@@ -43,6 +43,7 @@ export type RamKit = {
   id: number;
   manufacturer: string;
   model: string;
+  memory_type?: string;
   clock_mhz: number;
   latency_cl: number;
   sticks: number;
@@ -117,7 +118,15 @@ export type PartKey =
 
 export type BudgetCaps = Record<PartKey, number>;
 
+export type LockedPartIds = Partial<Record<PartKey, number>>;
+
+export type BuildProfile = "balanced" | "gaming" | "workstation" | "creator" | "budget" | "quiet";
+
+export type StorageMode = "profile" | "ssd-only" | "ssd-hdd";
+
 export type Preferences = {
+  profile: BuildProfile;
+  storageMode: StorageMode;
   totalBudget: number;
   performance: number;
   workstation: number;
@@ -158,6 +167,24 @@ export type Recommendation = {
   alternatives: Alternatives;
   totalPrice: number;
   compatibilityScore: number;
+  diagnostics: RecommendationDiagnostics;
   issues: string[];
   warnings: string[];
+};
+
+export type RecommendationDiagnostics = {
+  profile: BuildProfile;
+  storageMode: StorageMode;
+  requiredPartKeys: PartKey[];
+  optionalPartKeys: PartKey[];
+  budgetUtilization: number;
+  budgetFitScore: number;
+  profileFitScore: number;
+  valueScore: number;
+  balanceScore: number;
+  performanceScore: number;
+  gpuBudgetShare: number;
+  cpuBudgetShare: number;
+  psuHeadroomWatts: number;
+  why: string[];
 };

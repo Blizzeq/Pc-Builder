@@ -1,0 +1,165 @@
+{
+  "updatedAt": "2026-05-01T20:56:57.597Z",
+  "scenarios": {
+    "gaming_5000": {
+      "profile": "gaming",
+      "totalBudget": 5000,
+      "totalPrice": 4865,
+      "parts": {
+        "processor": "AMD Ryzen 5 9600X",
+        "graphicsCard": "NVIDIA GeForce RTX 5060 Ti 16GB",
+        "motherboard": "Gigabyte B650E Aorus Master",
+        "ram": "G.SKILL Flare X5 DDR5",
+        "powerSupply": "MSI MAG A850GL PCIE5",
+        "ssd": "Samsung 990 PRO",
+        "hdd": null,
+        "case": "Genesis Titan 660 Plus"
+      },
+      "profileFitScore": 100,
+      "valueScore": 82,
+      "budgetUtilization": 97.3,
+      "gpuBudgetShare": 40,
+      "psuHeadroomWatts": 300
+    },
+    "gaming_8500": {
+      "profile": "gaming",
+      "totalBudget": 8500,
+      "totalPrice": 8125,
+      "parts": {
+        "processor": "AMD Ryzen 5 9600X",
+        "graphicsCard": "NVIDIA GeForce RTX 5070 Ti",
+        "motherboard": "Gigabyte B650E Aorus Master",
+        "ram": "Corsair Vengeance DDR5",
+        "powerSupply": "MSI MAG A1000GL PCIE5",
+        "ssd": "Lexar NM790",
+        "hdd": null,
+        "case": "SilentiumPC Armis AR6X EVO TG ARGB"
+      },
+      "profileFitScore": 100,
+      "valueScore": 84,
+      "budgetUtilization": 95.6,
+      "gpuBudgetShare": 47,
+      "psuHeadroomWatts": 250
+    },
+    "gaming_12000": {
+      "profile": "gaming",
+      "totalBudget": 12000,
+      "totalPrice": 11874,
+      "parts": {
+        "processor": "INTEL Core Ultra 7 265K",
+        "graphicsCard": "NVIDIA GeForce RTX 5080",
+        "motherboard": "ASRock B860M Pro RS WiFi",
+        "ram": "Kingston FURY Renegade DDR5",
+        "powerSupply": "be quiet! Straight Power 12 1200W",
+        "ssd": "Lexar NM790",
+        "hdd": null,
+        "case": "SilentiumPC Armis AR6X EVO TG ARGB"
+      },
+      "profileFitScore": 100,
+      "valueScore": 84,
+      "budgetUtilization": 99,
+      "gpuBudgetShare": 49.2,
+      "psuHeadroomWatts": 350
+    },
+    "workstation_8500": {
+      "profile": "workstation",
+      "totalBudget": 8500,
+      "totalPrice": 8284,
+      "parts": {
+        "processor": "INTEL Core Ultra 7 265K",
+        "graphicsCard": "NVIDIA GeForce RTX 5060 Ti 16GB",
+        "motherboard": "ASRock B860M Pro RS WiFi",
+        "ram": "Corsair Vengeance DDR5",
+        "powerSupply": "Seasonic Focus PX-850",
+        "ssd": "Lexar NM790",
+        "hdd": "WD Gold",
+        "case": "SilentiumPC Armis AR6X EVO TG ARGB"
+      },
+      "profileFitScore": 99,
+      "valueScore": 86,
+      "budgetUtilization": 97.5,
+      "gpuBudgetShare": 23.5,
+      "psuHeadroomWatts": 300
+    },
+    "creator_10000": {
+      "profile": "creator",
+      "totalBudget": 10000,
+      "totalPrice": 9884,
+      "parts": {
+        "processor": "INTEL Core Ultra 7 265K",
+        "graphicsCard": "NVIDIA GeForce RTX 5070 Ti",
+        "motherboard": "ASRock B860M Pro RS WiFi",
+        "ram": "Corsair Vengeance DDR5",
+        "powerSupply": "Seasonic Focus PX-850",
+        "ssd": "Sabrent Rocket 4 Plus",
+        "hdd": "WD Gold",
+        "case": "SilentiumPC Armis AR6X EVO TG ARGB"
+      },
+      "profileFitScore": 97,
+      "valueScore": 85,
+      "budgetUtilization": 98.8,
+      "gpuBudgetShare": 40,
+      "psuHeadroomWatts": 100
+    },
+    "quiet_7000": {
+      "profile": "quiet",
+      "totalBudget": 7000,
+      "totalPrice": 6726,
+      "parts": {
+        "processor": "AMD Ryzen 7 9700X",
+        "graphicsCard": "NVIDIA GeForce RTX 5060 Ti 16GB",
+        "motherboard": "Gigabyte B650E Aorus Master",
+        "ram": "Corsair Vengeance DDR5",
+        "powerSupply": "Seasonic Focus PX-850",
+        "ssd": "Lexar NM790",
+        "hdd": null,
+        "case": "SilentiumPC Armis AR6X EVO TG ARGB"
+      },
+      "profileFitScore": 100,
+      "valueScore": 89,
+      "budgetUtilization": 96.1,
+      "gpuBudgetShare": 28.6,
+      "psuHeadroomWatts": 300
+    },
+    "budget_4000": {
+      "profile": "budget",
+      "totalBudget": 4000,
+      "totalPrice": 3843,
+      "parts": {
+        "processor": "AMD Ryzen 5 Pro 2400GE",
+        "graphicsCard": "AMD Radeon RX 9060 XT 16GB",
+        "motherboard": "Gigabyte B450",
+        "ram": "GOODRAM IRDM",
+        "powerSupply": "Gigabyte P750GM",
+        "ssd": "Silicon Power US75",
+        "hdd": null,
+        "case": "Genesis Titan 660 Plus"
+      },
+      "profileFitScore": 96,
+      "valueScore": 80,
+      "budgetUtilization": 96.1,
+      "gpuBudgetShare": 42.5,
+      "psuHeadroomWatts": 200
+    },
+    "balanced_default": {
+      "profile": "balanced",
+      "totalBudget": 8500,
+      "totalPrice": 8486,
+      "parts": {
+        "processor": "AMD Ryzen 7 9700X",
+        "graphicsCard": "NVIDIA GeForce RTX 5070 Ti",
+        "motherboard": "Gigabyte B650E Aorus Master",
+        "ram": "Kingston FURY Renegade DDR5",
+        "powerSupply": "SilverStone SX1000",
+        "ssd": "Sabrent Rocket 4 Plus",
+        "hdd": null,
+        "case": "Silver Monkey X Cage"
+      },
+      "profileFitScore": 100,
+      "valueScore": 83,
+      "budgetUtilization": 99.8,
+      "gpuBudgetShare": 47,
+      "psuHeadroomWatts": 250
+    }
+  }
+}

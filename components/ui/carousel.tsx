@@ -206,7 +206,7 @@ const CarouselPrevious = React.forwardRef<
             variant={variant}
             size={size}
             className={cn(
-                "absolute bg-[#5c8491] text-white hover:bg-[#35454c] h-8 w-8 rounded-full", // Blue Gray to Charcoal on hover
+                "absolute h-8 w-8 rounded-full bg-foreground text-background hover:bg-foreground/85",
                 orientation === "horizontal"
                     ? "-left-12 top-1/2 -translate-y-1/2"
                     : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -235,7 +235,7 @@ const CarouselNext = React.forwardRef<
             variant={variant}
             size={size}
             className={cn(
-                "absolute bg-[#5c8491] text-white hover:bg-[#35454c] h-8 w-8 rounded-full", // Blue Gray to Charcoal on hover
+                "absolute h-8 w-8 rounded-full bg-foreground text-background hover:bg-foreground/85",
                 orientation === "horizontal"
                     ? "-right-12 top-1/2 -translate-y-1/2"
                     : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",

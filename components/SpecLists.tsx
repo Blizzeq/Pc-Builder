@@ -27,7 +27,7 @@ export const listaKartaGraficzna = (tablicaTOPKartaGraficzna: GraphicsCard[], Da
 
     const details = [
         `Manufacturer: ${karta.Producent} ${karta.UkladGraficzny}`,
-        `Number of CUDA cores: ${karta.RdzenieCUDA}`,
+        `Number of GPU cores: ${karta.RdzenieCUDA}`,
         `RayTracing support: ${karta.RayTracing == 1 ? "Yes" : "No"}`,
         `VRAM size: ${karta.Pamiec}GB`,
         `Memory type: ${karta.RodzajPamieci}`,
