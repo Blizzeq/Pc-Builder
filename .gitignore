@@ -19,6 +19,7 @@
 # misc
 .DS_Store
 *.pem
+.idea/
 
 # debug
 npm-debug.log*
@@ -29,7 +30,8 @@ pc-builder-*.png
 .recommendation-report.json
 
 # local env files
-.env*.local
+.env*
+!.env.example
 
 # vercel
 .vercel
