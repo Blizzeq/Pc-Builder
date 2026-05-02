@@ -621,6 +621,7 @@ function ConfiguratorPanel({
           step={100}
           icon={DollarSign}
           displayValue={formatPrice(preferences.totalBudget, currency)}
+          formatDisplayValue={(value) => formatPrice(value, currency)}
           disabled={isLoading}
           onChange={(value) => onPreferenceChange("totalBudget", value)}
         />
@@ -645,6 +646,7 @@ function ConfiguratorPanel({
                 step={1}
                 icon={item.icon}
                 displayValue={`${preferences[item.key]}%`}
+                formatDisplayValue={(value) => `${value}%`}
                 helper={item.helper}
                 disabled={isLoading}
                 onChange={(value) => onPreferenceChange(item.key, value)}
@@ -666,6 +668,7 @@ function ConfiguratorPanel({
                 step={10}
                 icon={part.icon}
                 displayValue={formatPrice(preferences.budgetCaps[part.key], currency)}
+                formatDisplayValue={(value) => formatPrice(value, currency)}
                 disabled={isLoading}
                 onChange={(value) => onBudgetCapChange(part.key, value)}
               />
@@ -817,6 +820,7 @@ function ControlBlock({
   step,
   icon: Icon,
   displayValue,
+  formatDisplayValue,
   helper,
   disabled,
   onChange,
@@ -828,10 +832,25 @@ function ControlBlock({
   step: number;
   icon: LucideIcon;
   displayValue: string;
+  formatDisplayValue?: (value: number) => string;
   helper?: string;
   disabled?: boolean;
   onChange: (value: number) => void;
 }) {
+  const [draftValue, setDraftValue] = useState(value);
+  const liveDisplayValue = formatDisplayValue ? formatDisplayValue(draftValue) : displayValue;
+
+  useEffect(() => {
+    setDraftValue(value);
+  }, [value]);
+
+  const commitValue = (nextValue: number) => {
+    setDraftValue(nextValue);
+    if (nextValue !== value) {
+      onChange(nextValue);
+    }
+  };
+
   return (
     <div className="flex min-w-0 flex-col gap-2 rounded-md border border-border bg-card/70 p-3">
       <div className="grid min-w-0 grid-cols-1 gap-2 min-[430px]:grid-cols-[minmax(0,1fr)_auto] min-[430px]:items-center">
@@ -840,17 +859,18 @@ function ControlBlock({
           <span className="truncate">{label}</span>
         </Label>
         <span className="w-fit min-w-0 rounded border border-border bg-background/75 px-2 py-1 text-left font-mono text-xs font-medium tabular-nums text-foreground min-[430px]:justify-self-end min-[430px]:text-right">
-          {displayValue}
+          {liveDisplayValue}
         </span>
       </div>
       <Slider
         aria-label={label}
-        value={[value]}
+        value={[draftValue]}
         min={min}
         max={max}
         step={step}
         disabled={disabled}
-        onValueChange={(nextValue) => onChange(nextValue[0])}
+        onValueChange={(nextValue) => setDraftValue(nextValue[0])}
+        onValueCommit={(nextValue) => commitValue(nextValue[0])}
       />
       {helper ? <p className="text-xs leading-5 text-muted-foreground">{helper}</p> : null}
     </div>
