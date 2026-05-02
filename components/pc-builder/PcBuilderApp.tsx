@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
@@ -280,6 +281,12 @@ function formatPriceDelta(valuePln: number, currency: CurrencyCode) {
   return `${valuePln > 0 ? "+" : ""}${formatPrice(valuePln, currency)}`;
 }
 
+function getScoreTone(score: number) {
+  if (score >= 90) return "success";
+  if (score >= 70) return "warning";
+  return "danger";
+}
+
 function hasCatalogData(catalog: Catalog | null) {
   return catalog ? Object.values(catalog).every((items) => items.length > 0) : false;
 }
@@ -361,6 +368,14 @@ function formatBuildText(recommendation: Recommendation, totalBudget: number, cu
   }
 
   return lines.join("\n");
+}
+
+function BrandMark({ className = "" }: { className?: string }) {
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-primary text-primary-foreground ring-1 ring-primary/20 ${className}`}>
+      <Image src="/brand/pc-builder-logo.png" alt="" width={96} height={96} className="h-full w-full object-contain p-1" priority />
+    </span>
+  );
 }
 
 export function PcBuilderApp() {
@@ -471,10 +486,10 @@ export function PcBuilderApp() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background pb-24 text-foreground lg:pb-0">
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-[420px] border-b border-border/40 bg-[linear-gradient(180deg,hsl(var(--secondary)/0.62)_0%,hsl(var(--background)/0)_82%)]" />
-      <div className="quiet-grid pointer-events-none fixed inset-x-0 top-16 h-72 opacity-70" />
-      <div className="relative mx-auto grid w-full max-w-[1880px] min-w-0 gap-5 px-3 py-4 min-[380px]:px-4 sm:gap-6 sm:px-6 sm:py-5 lg:px-8 2xl:px-10">
+    <div className="min-h-screen overflow-x-hidden bg-background pb-28 text-foreground lg:pb-8">
+      <div className="pointer-events-none fixed inset-x-0 top-0 h-[360px] border-b border-border/60 bg-[linear-gradient(180deg,hsl(var(--card))_0%,hsl(var(--secondary)/0.36)_44%,hsl(var(--background)/0)_100%)]" />
+      <div className="quiet-grid pointer-events-none fixed inset-x-0 top-20 h-80 opacity-80" />
+      <div className="relative mx-auto grid w-full max-w-[1880px] min-w-0 gap-5 px-3 py-4 min-[380px]:px-4 sm:gap-6 sm:px-6 sm:py-6 lg:px-8 2xl:px-10">
         <SummaryStrip
           isLoading={isLoading}
           recommendation={recommendation}
@@ -484,7 +499,7 @@ export function PcBuilderApp() {
           hasError={Boolean(error)}
         />
 
-        <section className="grid min-w-0 gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_392px] 2xl:grid-cols-[minmax(0,1fr)_420px]">
+        <section className="grid min-w-0 gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_408px] 2xl:grid-cols-[minmax(0,1fr)_424px]">
           <main className="order-2 flex min-w-0 flex-col gap-5 sm:gap-6 lg:order-1">
             {isLoading ? <LoadingState /> : null}
             {!isLoading && error ? <ErrorState message={error} onRetry={loadCatalog} /> : null}
@@ -499,10 +514,10 @@ export function PcBuilderApp() {
                   onCopyBuild={copyBuild}
                   copyStatus={copyStatus}
                 />
-                <section className="flex min-w-0 flex-col gap-6">
+                <section className="flex min-w-0 flex-col gap-5 sm:gap-6">
                   <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                     <div className="min-w-0">
-                      <h2 className="font-heading text-xl font-semibold tracking-normal">Your parts</h2>
+                      <h2 className="font-heading text-2xl font-semibold tracking-normal">Component roster</h2>
                       <p className="mt-1 text-sm text-muted-foreground">
                         A complete set of compatible parts, ready to compare and adjust.
                       </p>
@@ -575,24 +590,24 @@ function ConfiguratorPanel({
   onRandomize: () => void;
 }) {
   return (
-    <div className="cozy-surface premium-card premium-enter min-w-0 overflow-hidden rounded-lg ring-1 ring-border/70 backdrop-blur">
-      <div className="cozy-panel border-b border-border/60 p-3 min-[380px]:p-4">
+    <div className="cozy-surface premium-card premium-enter min-w-0 overflow-hidden rounded-lg border border-border backdrop-blur">
+      <div className="cozy-panel border-b border-border p-4 sm:p-5">
         <div className="flex min-w-0 flex-col gap-3 min-[430px]:flex-row min-[430px]:items-center min-[430px]:justify-between">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+            <div className="technical-label flex items-center gap-2 text-primary">
               <SlidersHorizontal className="h-4 w-4 shrink-0" />
               <span className="truncate">Build controls</span>
             </div>
-            <h2 className="mt-1 font-heading text-xl font-semibold tracking-normal">Shape the build</h2>
+            <h2 className="mt-2 font-heading text-2xl font-semibold tracking-normal">Shape the build</h2>
           </div>
-          <div className="w-fit rounded-md bg-background/70 px-3 py-2 text-left ring-1 ring-border/60 min-[430px]:text-right">
-            <div className="text-[10px] uppercase text-muted-foreground">Budget</div>
-            <div className="font-mono text-sm font-semibold">{formatPrice(preferences.totalBudget, currency)}</div>
+          <div className="w-fit rounded-md border border-primary/30 bg-primary px-3 py-2 text-left text-primary-foreground shadow-sm min-[430px]:text-right">
+            <div className="text-[10px] uppercase opacity-75">Budget</div>
+            <div className="font-mono text-sm font-semibold tabular-nums">{formatPrice(preferences.totalBudget, currency)}</div>
           </div>
         </div>
       </div>
 
-      <div className="grid gap-4 p-3 min-[380px]:p-4 sm:gap-5">
+      <div className="grid gap-4 p-4 sm:gap-5 sm:p-5">
         <ProfileSelector profile={preferences.profile} disabled={isLoading} onProfileChange={onProfileChange} />
         <StorageModeSelector storageMode={preferences.storageMode} disabled={isLoading} onStorageModeChange={onStorageModeChange} />
         <CurrencySelector currency={currency} disabled={isLoading} onCurrencyChange={onCurrencyChange} />
@@ -611,13 +626,13 @@ function ConfiguratorPanel({
         />
 
         <Tabs defaultValue="priorities" className="min-w-0">
-          <TabsList className="grid h-11 w-full grid-cols-2 bg-secondary/60 p-1">
+          <TabsList className="grid h-11 w-full grid-cols-2">
             <TabsTrigger value="priorities">Priorities</TabsTrigger>
             <TabsTrigger value="caps">Caps</TabsTrigger>
           </TabsList>
           <TabsContent value="priorities" className="mt-4 flex flex-col gap-4">
             <div>
-              <h3 className="text-sm font-semibold">What matters most</h3>
+              <h3 className="technical-label text-foreground">What matters most</h3>
               <p className="text-xs leading-5 text-muted-foreground">Move the sliders toward the kind of PC you want to build.</p>
             </div>
             {preferenceSliders.map((item) => (
@@ -638,7 +653,7 @@ function ConfiguratorPanel({
           </TabsContent>
           <TabsContent value="caps" className="mt-4 flex flex-col gap-4">
             <div>
-              <h3 className="text-sm font-semibold">Part price limits</h3>
+              <h3 className="technical-label text-foreground">Part price limits</h3>
               <p className="text-xs leading-5 text-muted-foreground">Keep each component inside a comfortable spending range.</p>
             </div>
             {partDefinitions.map((part) => (
@@ -684,11 +699,11 @@ function ProfileSelector({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <Label className="flex min-w-0 items-center gap-2 text-sm font-medium text-foreground">
+      <Label className="technical-label flex min-w-0 items-center gap-2 text-foreground">
         <Gauge className="h-4 w-4 shrink-0 text-primary" />
         <span className="truncate">Build profile</span>
       </Label>
-      <div className="grid grid-cols-2 gap-1 rounded-md bg-secondary/55 p-1 ring-1 ring-border/60 min-[430px]:grid-cols-3" role="group" aria-label="Build profile">
+      <div className="grid grid-cols-2 gap-1 rounded-md border border-border bg-card p-1 min-[430px]:grid-cols-3" role="group" aria-label="Build profile">
         {profileOptions.map((option) => {
           const isSelected = option.code === profile;
 
@@ -696,8 +711,8 @@ function ProfileSelector({
             <button
               key={option.code}
               type="button"
-              className={`rounded px-2 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                isSelected ? "bg-background text-foreground shadow-sm ring-1 ring-border/50" : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
+              className={`rounded px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                isSelected ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-secondary/60 hover:text-primary"
               }`}
               aria-pressed={isSelected}
               disabled={disabled}
@@ -725,11 +740,11 @@ function StorageModeSelector({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <Label className="flex min-w-0 items-center gap-2 text-sm font-medium text-foreground">
+      <Label className="technical-label flex min-w-0 items-center gap-2 text-foreground">
         <Database className="h-4 w-4 shrink-0 text-primary" />
         <span className="truncate">Storage plan</span>
       </Label>
-      <div className="grid grid-cols-3 rounded-md bg-secondary/55 p-1 ring-1 ring-border/60" role="group" aria-label="Storage plan">
+      <div className="grid grid-cols-3 gap-1 rounded-md border border-border bg-card p-1" role="group" aria-label="Storage plan">
         {storageModeOptions.map((option) => {
           const isSelected = option.code === storageMode;
 
@@ -737,8 +752,8 @@ function StorageModeSelector({
             <button
               key={option.code}
               type="button"
-              className={`rounded px-2 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                isSelected ? "bg-background text-foreground shadow-sm ring-1 ring-border/50" : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
+              className={`rounded px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                isSelected ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-secondary/60 hover:text-primary"
               }`}
               aria-pressed={isSelected}
               disabled={disabled}
@@ -766,11 +781,11 @@ function CurrencySelector({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <Label className="flex min-w-0 items-center gap-2 text-sm font-medium text-foreground">
+      <Label className="technical-label flex min-w-0 items-center gap-2 text-foreground">
         <DollarSign className="h-4 w-4 shrink-0 text-primary" />
         <span className="truncate">Currency</span>
       </Label>
-      <div className="grid grid-cols-3 rounded-md bg-secondary/55 p-1 ring-1 ring-border/60" role="group" aria-label="Currency">
+      <div className="grid grid-cols-3 gap-1 rounded-md border border-border bg-card p-1" role="group" aria-label="Currency">
         {currencyOptions.map((option) => {
           const isSelected = option.code === currency;
 
@@ -778,8 +793,8 @@ function CurrencySelector({
             <button
               key={option.code}
               type="button"
-              className={`rounded px-2 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[380px]:px-3 min-[380px]:text-sm ${
-                isSelected ? "bg-background text-foreground shadow-sm ring-1 ring-border/50" : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
+              className={`rounded px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[380px]:px-3 min-[380px]:text-sm ${
+                isSelected ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-secondary/60 hover:text-primary"
               }`}
               aria-pressed={isSelected}
               disabled={disabled}
@@ -818,13 +833,13 @@ function ControlBlock({
   onChange: (value: number) => void;
 }) {
   return (
-    <div className="flex min-w-0 flex-col gap-2 rounded-md bg-background/45 p-3 ring-1 ring-border/45">
+    <div className="flex min-w-0 flex-col gap-2 rounded-md border border-border bg-card/70 p-3">
       <div className="grid min-w-0 grid-cols-1 gap-2 min-[430px]:grid-cols-[minmax(0,1fr)_auto] min-[430px]:items-center">
-        <Label className="flex min-w-0 items-center gap-2 text-sm font-medium text-foreground">
+        <Label className="flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground">
           <Icon className="h-4 w-4 shrink-0 text-primary" />
           <span className="truncate">{label}</span>
         </Label>
-        <span className="w-fit min-w-0 rounded-md bg-card/80 px-2 py-1 text-left font-mono text-xs text-foreground ring-1 ring-border/50 min-[430px]:justify-self-end min-[430px]:text-right">
+        <span className="w-fit min-w-0 rounded border border-border bg-background/75 px-2 py-1 text-left font-mono text-xs font-medium tabular-nums text-foreground min-[430px]:justify-self-end min-[430px]:text-right">
           {displayValue}
         </span>
       </div>
@@ -864,22 +879,20 @@ function SummaryStrip({
   const budgetDeltaLabel = budgetDelta >= 0 ? "Headroom" : "Over budget";
 
   return (
-    <div className="cozy-surface premium-card premium-enter min-w-0 overflow-hidden rounded-lg ring-1 ring-border/70 backdrop-blur">
-      <div className="grid min-w-0 gap-4 p-4 sm:gap-5 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(340px,520px)] lg:items-center xl:p-6">
+    <div className="cozy-surface premium-card premium-enter min-w-0 overflow-hidden rounded-lg border border-border backdrop-blur">
+      <div className="grid min-w-0 gap-4 p-4 sm:gap-5 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(360px,560px)] lg:items-center xl:p-6">
         <div className="min-w-0">
           <div className="flex min-w-0 items-start justify-between gap-3">
             <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-semibold text-primary">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary font-heading text-xs font-bold text-primary-foreground shadow-sm">
-                PC
-              </span>
-              <span>PC Builder</span>
+              <BrandMark className="h-9 w-9" />
+              <span className="font-heading text-base font-bold">PC Builder</span>
               <Badge variant="secondary">Modern catalog</Badge>
             </div>
             <div className="shrink-0 lg:hidden">
               <ThemeToggle />
             </div>
           </div>
-          <h1 className="mt-3 max-w-4xl font-heading text-[1.7rem] font-semibold leading-tight tracking-normal min-[380px]:text-3xl lg:text-4xl">
+          <h1 className="mt-4 max-w-4xl font-heading text-[1.7rem] font-semibold leading-tight tracking-normal min-[380px]:text-3xl lg:text-4xl">
             Build a PC that feels ready
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
@@ -887,11 +900,11 @@ function SummaryStrip({
           </p>
         </div>
 
-        <div className="grid min-w-0 grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:grid-cols-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]">
-          <Metric icon={DollarSign} label="Total" value={isLoading ? "..." : formatPrice(totalPrice, currency)} tone={overBudget ? "warning" : "default"} />
+        <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]">
+          <Metric icon={DollarSign} label="Total" value={isLoading ? "..." : formatPrice(totalPrice, currency)} tone={isLoading || !overBudget ? "default" : "warning"} />
           <Metric icon={SlidersHorizontal} label="Budget" value={formatPrice(totalBudget, currency)} tone="default" />
-          <Metric icon={TrendingUp} label={budgetDeltaLabel} value={isLoading ? "..." : formatPrice(Math.abs(budgetDelta), currency)} tone={budgetDelta >= 0 ? "success" : "warning"} />
-          <Metric icon={CheckCircle2} label="Fit" value={isLoading ? "..." : `${score}%`} tone={score >= 90 ? "success" : score >= 70 ? "warning" : "danger"} />
+          <Metric icon={TrendingUp} label={budgetDeltaLabel} value={isLoading ? "..." : formatPrice(Math.abs(budgetDelta), currency)} tone={isLoading ? "default" : budgetDelta >= 0 ? "success" : "warning"} />
+          <Metric icon={CheckCircle2} label="Fit" value={isLoading ? "..." : `${score}%`} tone={isLoading ? "default" : getScoreTone(score)} />
           <div className="hidden lg:flex lg:items-start lg:justify-end">
             <ThemeToggle />
           </div>
@@ -899,7 +912,7 @@ function SummaryStrip({
       </div>
 
       {hasError ? (
-        <div className="mx-5 mb-5 flex flex-col gap-3 rounded-md bg-destructive/10 p-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-5 mb-5 flex flex-col gap-3 rounded-md border border-destructive/30 bg-[hsl(var(--danger-soft))] p-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between">
           <span>Catalog connection failed. Check environment variables or network access.</span>
           <Button type="button" size="sm" variant="outline" onClick={onRetry}>
             Retry
@@ -922,19 +935,19 @@ function Metric({
   tone: "default" | "success" | "warning" | "danger";
 }) {
   const toneClass = {
-    default: "bg-background/50 text-foreground ring-border/50",
-    success: "bg-secondary/75 text-foreground ring-border/60",
-    warning: "bg-secondary/70 text-foreground ring-border/60",
-    danger: "bg-secondary/75 text-foreground ring-border/60",
+    default: "border-border bg-card text-foreground",
+    success: "border-[hsl(var(--success))] bg-[hsl(var(--success-soft))] text-[hsl(var(--success))]",
+    warning: "border-[hsl(var(--warning))] bg-[hsl(var(--warning-soft))] text-[hsl(var(--warning))]",
+    danger: "border-destructive bg-[hsl(var(--danger-soft))] text-destructive",
   }[tone];
 
   return (
-    <div className={`min-w-0 rounded-lg p-3 shadow-sm ring-1 ${toneClass}`}>
-      <div className="flex min-w-0 items-center gap-2 text-xs text-current/70">
+    <div className={`min-w-0 rounded-lg border p-3 shadow-sm ${toneClass}`}>
+      <div className="flex min-w-0 items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.05em] text-current/75">
         <Icon className="h-3.5 w-3.5 shrink-0" />
         <span className="truncate">{label}</span>
       </div>
-      <div className="mt-2 truncate font-mono text-base font-semibold sm:text-lg">{value}</div>
+      <div className="mt-2 truncate text-right font-mono text-base font-semibold tabular-nums sm:text-lg">{value}</div>
     </div>
   );
 }
@@ -959,24 +972,24 @@ function ResultsHeader({
   const profileLabel = getProfileOption(recommendation.diagnostics.profile).label;
 
   return (
-    <div id="recommended-build" className="cozy-surface premium-card premium-enter scroll-mt-20 overflow-hidden rounded-lg ring-1 ring-border/70">
-      <div className="grid min-w-0 gap-4 p-4 min-[560px]:grid-cols-[minmax(0,1fr)_auto] min-[560px]:items-center">
+    <div id="recommended-build" className="cozy-surface premium-card premium-enter scroll-mt-20 overflow-hidden rounded-lg border border-border">
+      <div className="grid min-w-0 gap-4 p-4 min-[560px]:grid-cols-[minmax(0,1fr)_auto] min-[560px]:items-center sm:p-5">
         <div className="flex min-w-0 flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-heading text-lg font-semibold">Your {profileLabel.toLowerCase()} build</h2>
-            <Badge variant={recommendation.compatibilityScore >= 90 ? "default" : "secondary"}>
+            <h2 className="font-heading text-2xl font-semibold leading-tight">Your <span className="text-primary">{profileLabel.toLowerCase()}</span> build</h2>
+            <Badge variant={getScoreTone(recommendation.compatibilityScore)}>
               {recommendation.compatibilityScore}% compatible
             </Badge>
-            <Badge variant="secondary">{recommendation.diagnostics.profileFitScore}% profile fit</Badge>
+            <Badge variant="outline">{recommendation.diagnostics.profileFitScore}% profile fit</Badge>
           </div>
           <p className="text-sm leading-6 text-muted-foreground">
             {selectedCount} of {activeCount} active categories are selected from compatible catalog records.
           </p>
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-2 min-[560px]:justify-end">
-          <div className="rounded-md bg-background/60 px-3 py-2 text-left ring-1 ring-border/60 min-[560px]:text-right">
-            <div className="text-[10px] uppercase text-muted-foreground">Total</div>
-            <div className="font-mono text-lg font-semibold">{formatPrice(recommendation.totalPrice, currency)}</div>
+          <div className="rounded-md border border-border bg-background/75 px-3 py-2 text-left min-[560px]:text-right">
+            <div className="technical-label">Total</div>
+            <div className="font-mono text-lg font-semibold tabular-nums">{formatPrice(recommendation.totalPrice, currency)}</div>
           </div>
           <Button type="button" size="sm" variant="outline" onClick={onCopyBuild} aria-live="polite">
             <Copy className="h-4 w-4" />
@@ -985,17 +998,17 @@ function ResultsHeader({
         </div>
       </div>
       <Separator />
-      <div className="grid gap-3 p-4 min-[560px]:grid-cols-3">
-        <InsightMeter label="Budget comfort" value={`${budgetUsage}%`} progress={budgetProgress} />
-        <InsightMeter label="Part coverage" value={`${selectedCount}/${activeCount}`} progress={selectedProgress} />
-        <InsightMeter label="Value score" value={`${recommendation.diagnostics.valueScore}%`} progress={recommendation.diagnostics.valueScore} />
+      <div className="grid gap-3 p-4 sm:p-5 min-[560px]:grid-cols-3">
+        <InsightMeter label="Budget comfort" value={`${budgetUsage}/100`} progress={budgetProgress} tone={budgetUsage > 100 ? "warning" : "primary"} />
+        <InsightMeter label="Part coverage" value={`${selectedCount}/${activeCount}`} progress={selectedProgress} tone="success" />
+        <InsightMeter label="Value score" value={`${recommendation.diagnostics.valueScore}/100`} progress={recommendation.diagnostics.valueScore} tone="primary" />
       </div>
       {recommendation.diagnostics.why.length > 0 ? (
         <>
           <Separator />
-          <div className="grid gap-2 p-4 text-sm text-muted-foreground sm:grid-cols-2">
+          <div className="grid gap-2 p-4 text-sm text-muted-foreground sm:grid-cols-2 sm:p-5">
             {recommendation.diagnostics.why.map((reason) => (
-              <div key={reason} className="rounded-md bg-background/45 p-3 leading-5 ring-1 ring-border/45">
+              <div key={reason} className="rounded-md border border-border bg-background/60 p-3 leading-5">
                 {reason}
               </div>
             ))}
@@ -1006,14 +1019,30 @@ function ResultsHeader({
   );
 }
 
-function InsightMeter({ label, value, progress }: { label: string; value: string; progress: number }) {
+function InsightMeter({
+  label,
+  value,
+  progress,
+  tone,
+}: {
+  label: string;
+  value: string;
+  progress: number;
+  tone: "primary" | "success" | "warning";
+}) {
+  const progressClass = {
+    primary: "",
+    success: "[&>div]:bg-[hsl(var(--success))]",
+    warning: "[&>div]:bg-[hsl(var(--warning))]",
+  }[tone];
+
   return (
-    <div className="rounded-md bg-background/45 p-3 ring-1 ring-border/45">
+    <div className="rounded-md border border-border bg-background/60 p-3">
       <div className="mb-2 flex min-w-0 items-center justify-between gap-2 text-xs">
-        <span className="truncate text-muted-foreground">{label}</span>
-        <span className="font-mono font-medium text-foreground">{value}</span>
+        <span className="technical-label truncate">{label}</span>
+        <span className="font-mono font-medium tabular-nums text-foreground">{value}</span>
       </div>
-      <Progress value={progress} />
+      <Progress value={progress} className={progressClass} />
     </div>
   );
 }
@@ -1021,22 +1050,25 @@ function InsightMeter({ label, value, progress }: { label: string; value: string
 function Issues({ recommendation }: { recommendation: Recommendation }) {
   if (recommendation.issues.length === 0 && recommendation.warnings.length === 0) {
     return (
-      <div className="cozy-surface flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-foreground ring-1 ring-border/70">
-        <CheckCircle2 className="h-4 w-4 shrink-0" />
+      <div className="flex items-center gap-3 rounded-lg border border-[hsl(var(--success))] bg-[hsl(var(--success-soft))] px-4 py-3 text-sm text-foreground">
+        <CheckCircle2 className="h-4 w-4 shrink-0 text-[hsl(var(--success))]" />
         This build is compatible and tuned for the {getProfileOption(recommendation.diagnostics.profile).label.toLowerCase()} profile.
       </div>
     );
   }
 
   return (
-    <div className="cozy-surface rounded-lg px-4 py-3 text-sm text-foreground ring-1 ring-border/70">
-      <div className="flex items-center gap-2 font-semibold">
+    <div className="rounded-lg border border-[hsl(var(--warning))] bg-[hsl(var(--warning-soft))] px-4 py-3 text-sm text-foreground">
+      <div className="flex items-center gap-2 font-semibold text-[hsl(var(--warning))]">
         <AlertTriangle className="h-4 w-4 shrink-0" />
         Impossible or tight constraints
       </div>
-      <ul className="mt-2 grid gap-1">
+      <ul className="mt-2 grid gap-1 text-sm leading-6">
         {[...recommendation.issues, ...recommendation.warnings].map((issue) => (
-          <li key={issue}>{issue}</li>
+          <li key={issue} className="flex gap-2">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
+            <span>{issue}</span>
+          </li>
         ))}
       </ul>
     </div>
@@ -1063,16 +1095,18 @@ function ComponentCard({
 
   if (!part) {
     return (
-      <Card className="cozy-surface premium-enter min-w-0 sm:min-h-[240px]" style={enterStyle}>
+      <Card className="premium-enter min-w-0 border-dashed bg-card/72 sm:min-h-[240px]" style={enterStyle}>
         <CardHeader className="pb-3">
           <CardTitle className="flex min-w-0 items-center gap-2 text-base">
-            <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+              <Icon className="h-4 w-4" />
+            </span>
             <span className="truncate">{definition.title}</span>
           </CardTitle>
           <CardDescription>{isOptional ? "Skipped by the current profile." : "No compatible part found under the current cap."}</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="rounded-md bg-secondary/70 p-3 text-sm text-foreground ring-1 ring-border/60">
+          <div className="rounded-md border border-border bg-background/70 p-3 text-sm leading-5 text-muted-foreground">
             {isOptional
               ? "Switch storage to SSD + HDD or choose an HDD alternative if you need archive space."
               : `Raise the ${definition.capLabel.toLowerCase()} or loosen dependent compatibility constraints.`}
@@ -1083,16 +1117,16 @@ function ComponentCard({
   }
 
   return (
-    <Card className="cozy-surface premium-card premium-enter group min-w-0 overflow-hidden transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-foreground/15 min-[520px]:min-h-[270px]" style={enterStyle}>
-      <CardHeader className="cozy-panel border-b border-border/55 pb-4">
+    <Card className="cozy-surface premium-card premium-enter group min-w-0 overflow-hidden transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-[0_8px_24px_hsl(230_15%_8%/0.10)] min-[520px]:min-h-[270px]" style={enterStyle}>
+      <CardHeader className="cozy-panel border-b border-border pb-4">
         <div className="flex min-w-0 items-center justify-between gap-3">
           <CardTitle className="flex min-w-0 items-center gap-2 text-base">
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-background/70 text-primary ring-1 ring-border/60">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-secondary text-primary">
               <Icon className="h-4 w-4" />
             </span>
             <span className="truncate">{definition.title}</span>
           </CardTitle>
-          <span className="shrink-0 rounded-md bg-background/70 px-2 py-1 font-mono text-sm font-semibold ring-1 ring-border/55 min-[380px]:text-base">
+          <span className="shrink-0 rounded border border-border bg-background/75 px-2 py-1 font-mono text-sm font-semibold tabular-nums min-[380px]:text-base">
             {formatPrice(part.price_pln, currency)}
           </span>
         </div>
@@ -1104,15 +1138,15 @@ function ComponentCard({
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
           <ScoreBar score={part.score} />
           <div className="flex shrink-0 flex-wrap justify-end gap-1">
-            {isLocked ? <Badge variant="secondary">Chosen</Badge> : null}
-            <Badge>Fits</Badge>
+            {isLocked ? <Badge variant="outline">Chosen</Badge> : null}
+            <Badge variant="success">Fits</Badge>
           </div>
         </div>
         <div className="grid min-w-0 grid-cols-1 gap-2 min-[360px]:grid-cols-2">
           {definition.details(part).map(([label, value]) => (
-            <div key={label} className="min-w-0 rounded-md bg-background/48 p-2.5 ring-1 ring-border/35">
-              <div className="text-[11px] uppercase text-muted-foreground">{label}</div>
-              <div className="mt-1 break-words text-sm font-medium leading-5">{value}</div>
+            <div key={label} className="min-w-0 rounded-md border border-border bg-background/60 p-2.5">
+              <div className="technical-label">{label}</div>
+              <div className="mt-1 break-words font-mono text-sm font-medium leading-5 tabular-nums">{value}</div>
             </div>
           ))}
         </div>
@@ -1125,8 +1159,8 @@ function ScoreBar({ score }: { score: number }) {
   return (
     <div className="min-w-[130px] flex-1">
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="text-muted-foreground">Score</span>
-        <span className="font-mono font-medium text-foreground">{score}</span>
+        <span className="technical-label">Score</span>
+        <span className="font-mono font-medium tabular-nums text-foreground">{score}</span>
       </div>
       <Progress value={score} className="mt-2 h-1.5" />
     </div>
@@ -1143,13 +1177,15 @@ function AlternativesPanel({
   onSelectPart: (key: PartKey, id: number) => void;
 }) {
   return (
-    <div className="cozy-surface premium-card premium-enter min-w-0 overflow-hidden rounded-lg ring-1 ring-border/70">
-      <div className="cozy-panel border-b border-border/60 p-4 sm:p-5">
+    <div className="cozy-surface premium-card premium-enter min-w-0 overflow-hidden rounded-lg border border-border">
+      <div className="cozy-panel border-b border-border p-4 sm:p-5">
         <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <div className="flex min-w-0 items-center gap-2">
-              <Fan className="h-4 w-4 shrink-0 text-primary" />
-              <h2 className="truncate font-heading text-lg font-semibold">Swap options</h2>
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-secondary text-primary">
+                <Fan className="h-4 w-4" />
+              </span>
+              <h2 className="truncate font-heading text-2xl font-semibold">Swap options</h2>
             </div>
             <p className="mt-1 text-sm text-muted-foreground">Nearby choices for each part when you want to nudge the build.</p>
           </div>
@@ -1164,33 +1200,40 @@ function AlternativesPanel({
           const selected = getBuildPart(recommendation, definition.key);
 
           return (
-            <section key={definition.key} className="flex min-w-0 flex-col gap-2 rounded-md bg-background/45 p-3 ring-1 ring-border/45">
+            <section key={definition.key} className="flex min-w-0 flex-col gap-2 rounded-md border border-border bg-background/60 p-3">
               <div className="flex min-w-0 items-center justify-between gap-3">
-                <h3 className="text-sm font-semibold">{definition.title}</h3>
-                <span className="shrink-0 text-xs text-muted-foreground">{alternatives.length} options</span>
+                <h3 className="technical-label text-foreground">{definition.title}</h3>
+                <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">{alternatives.length} options</span>
               </div>
               {alternatives.length > 0 ? (
                 <div className="grid gap-2">
-                  {alternatives.map((part) => (
-                    <button
-                      key={part.id}
-                      type="button"
-                      className="min-w-0 rounded-md bg-card/85 p-3 text-left ring-1 ring-border/55 transition-[background-color,box-shadow,border-color] hover:bg-background/75 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      onClick={() => onSelectPart(definition.key, part.id)}
-                    >
-                      <div className="flex min-w-0 items-start justify-between gap-2">
-                        <div className="line-clamp-2 text-sm font-medium">{definition.name(part)}</div>
-                        <Badge className="shrink-0">Use</Badge>
-                      </div>
-                      <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-                        <span>{formatPrice(part.price_pln, currency)}</span>
-                        <span className="shrink-0">{selected ? formatPriceDelta(part.price_pln - selected.price_pln, currency) : "No base"}</span>
-                      </div>
-                    </button>
-                  ))}
+                  {alternatives.map((part) => {
+                    const delta = selected ? part.price_pln - selected.price_pln : null;
+                    const deltaClass = delta === null || delta === 0 ? "text-muted-foreground" : delta > 0 ? "text-primary" : "text-[hsl(var(--success))]";
+
+                    return (
+                      <button
+                        key={part.id}
+                        type="button"
+                        className="min-w-0 rounded-md border border-border bg-card p-3 text-left transition-[background-color,box-shadow,border-color] hover:border-primary/45 hover:bg-secondary/25 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        onClick={() => onSelectPart(definition.key, part.id)}
+                      >
+                        <div className="flex min-w-0 items-start justify-between gap-2">
+                          <div className="line-clamp-2 text-sm font-semibold">{definition.name(part)}</div>
+                          <Badge className="shrink-0">Use</Badge>
+                        </div>
+                        <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-2 text-xs">
+                          <span className="font-mono tabular-nums text-foreground">{formatPrice(part.price_pln, currency)}</span>
+                          <span className={`shrink-0 font-mono tabular-nums ${deltaClass}`}>
+                            {delta === null ? "No base" : formatPriceDelta(delta, currency)}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               ) : (
-                <div className="rounded-md bg-background/70 p-3 text-sm text-muted-foreground ring-1 ring-border/55">
+                <div className="rounded-md border border-dashed border-border bg-card/70 p-3 text-sm text-muted-foreground">
                   No extra compatible alternatives for the current cap.
                 </div>
               )}
@@ -1210,16 +1253,19 @@ function MobileStickySummary({
   currency: CurrencyCode;
 }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-card/95 p-2 shadow-lg backdrop-blur-xl min-[380px]:p-3 lg:hidden">
+    <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 p-2 shadow-[0_-8px_24px_hsl(230_15%_8%/0.10)] backdrop-blur-xl min-[380px]:p-3 lg:hidden">
       <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-2 min-[380px]:gap-3">
-        <div className="min-w-0">
-          <div className="text-[11px] uppercase text-muted-foreground">Current build</div>
-          <div className="truncate font-mono text-sm font-semibold text-foreground">
+        <div className="flex min-w-0 items-center gap-2">
+          <BrandMark className="h-9 w-9" />
+          <div className="min-w-0">
+          <div className="technical-label">Current build</div>
+          <div className="truncate font-mono text-sm font-semibold tabular-nums text-foreground">
             {formatPrice(recommendation.totalPrice, currency)}
+          </div>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <Badge variant={recommendation.compatibilityScore >= 90 ? "default" : "secondary"}>{recommendation.compatibilityScore}%</Badge>
+          <Badge variant={getScoreTone(recommendation.compatibilityScore)}>{recommendation.compatibilityScore}%</Badge>
           <Button type="button" size="sm" className="px-2 min-[380px]:px-3" asChild>
             <a href="#recommended-build">View build</a>
           </Button>
@@ -1235,11 +1281,14 @@ function LoadingState() {
       {Array.from({ length: 8 }).map((_, index) => (
         <Card key={index} className="cozy-surface min-w-0 min-[520px]:min-h-[240px]">
           <CardHeader className="flex flex-col gap-3">
-            <Skeleton className="h-4 w-24" />
+            <div className="flex items-center justify-between">
+              <Skeleton className="h-9 w-9" />
+              <Skeleton className="h-7 w-24" />
+            </div>
             <Skeleton className="h-5 w-4/5" />
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
-            <Skeleton className="h-8 w-28" />
+            <Skeleton className="h-2 w-full" />
             <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
               {Array.from({ length: 4 }).map((__, itemIndex) => (
                 <Skeleton key={itemIndex} className="h-14" />
@@ -1254,7 +1303,7 @@ function LoadingState() {
 
 function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <div className="cozy-surface rounded-lg p-6 ring-1 ring-destructive/30">
+    <div className="cozy-surface rounded-lg border border-destructive/30 bg-[hsl(var(--danger-soft))] p-6">
       <div className="flex items-start gap-3">
         <AlertTriangle className="mt-1 h-5 w-5 shrink-0 text-destructive" />
         <div>
@@ -1271,7 +1320,7 @@ function ErrorState({ message, onRetry }: { message: string; onRetry: () => void
 
 function EmptyCatalogState() {
   return (
-    <div className="cozy-surface rounded-lg p-6 ring-1 ring-border/60">
+    <div className="cozy-surface rounded-lg border border-border p-6">
       <div className="flex items-start gap-3">
         <Database className="mt-1 h-5 w-5 shrink-0 text-primary" />
         <div>

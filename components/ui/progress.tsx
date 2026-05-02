@@ -15,14 +15,14 @@ const Progress = React.forwardRef<
   return (
     <div
       ref={ref}
-      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-secondary ring-1 ring-border/40", className)}
+      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-muted ring-1 ring-border/70", className)}
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={max}
       aria-valuenow={clampedValue}
       {...props}
     >
-      <div className="h-full w-full flex-1 bg-primary transition-all duration-700 ease-out" style={{ transform: `translateX(-${100 - percentage}%)` }} />
+      <div className="h-full w-full flex-1 bg-primary transition-transform duration-700 ease-out" style={{ transform: `translateX(-${100 - percentage}%)` }} />
     </div>
   );
 });

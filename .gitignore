@@ -27,6 +27,7 @@ yarn-debug.log*
 yarn-error.log*
 .next-dev.*.log
 pc-builder-*.png
+!public/brand/pc-builder-logo.png
 .recommendation-report.json
 
 # local env files

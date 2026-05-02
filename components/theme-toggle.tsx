@@ -5,11 +5,11 @@ import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("pc-builder-theme") as "light" | "dark" | null;
-    const nextTheme = saved ?? "dark";
+    const nextTheme = saved ?? "light";
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
     setTheme(nextTheme);
   }, []);
