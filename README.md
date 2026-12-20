@@ -125,8 +125,8 @@ Covered scenarios:
 ## Production Notes
 
 - Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in the hosting provider before deployment.
-- `npm audit --json` should report `0` vulnerabilities.
-- Next.js is currently pinned to `16.3.0-canary.7` because the available stable releases still included a vulnerable transitive `postcss` version. Move back to a stable Next.js release once the patched dependency is available there.
+- Run `npm audit` and keep Next.js and transitive dependencies on patched releases.
+- Uses stable Next.js App Router with React, TypeScript, Tailwind CSS, and Supabase JS client.
 - Supabase security advisors should be reviewed before treating the whole shared project as production-safe. The `pc_builder_*` catalog tables are intentionally readable with the public anonymous key only if the catalog is meant to be public.
 
 ## Scripts
